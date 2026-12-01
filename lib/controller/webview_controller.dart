@@ -389,7 +389,7 @@ observer.observe(document.body, { childList: true, subtree: true });
 }
 })();
 ''');
-} catch () {}
+} catch (e) {}
 }
 void _initConnectivityListener() {
 _connectivitySubscription = Connectivity()
