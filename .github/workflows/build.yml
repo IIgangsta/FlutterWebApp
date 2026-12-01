@@ -1,9 +1,12 @@
-name: Build Flutter APK (Debug)
+name: Build Navigator DO APK
 
 on:
   push:
     branches: [ "master" ]
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -27,12 +30,18 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
-      - name: Build APK (Debug)
-        run: flutter build apk --debug
+      - name: Build Release APK (arm64)
+        run: flutter build apk --release --target-platform android-arm64
 
-      - name: Upload Artifact
-        uses: actions/upload-artifact@v4
+      - name: Rename APK
+        run: mv build/app/outputs/flutter-apk/app-release.apk build/app/outputs/flutter-apk/Navigator-DO.apk
+
+      - name: Publish to GitHub Releases
+        uses: softprops/action-gh-release@v2
         with:
-          name: app-debug
-          path: build/app/outputs/flutter-apk/*.apk
-
+          tag_name: latest
+          name: Навигатор ДО (актуальная сборка)
+          files: build/app/outputs/flutter-apk/Navigator-DO.apk
+          overwrite: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -78,7 +78,6 @@ class WebViewerController extends GetxController {
             return NavigationDecision.prevent;
           }
 
-          // Открываем документы (PDF, DOCX, XLSX, ZIP) во внешнем браузере/загрузчике
           final path = targetUri.path.toLowerCase();
           if (path.endsWith('.pdf') ||
               path.endsWith('.doc') ||
@@ -90,12 +89,10 @@ class WebViewerController extends GetxController {
             return NavigationDecision.prevent;
           }
 
-          // Внутренняя навигация (включая Госуслуги и поддомены edu.orb.ru)
           if (AppConfig.isInternalUrl(targetUri, baseUri)) {
             return NavigationDecision.navigate;
           }
 
-          // Внешние ссылки и схемы (tel, mailto и т.д.)
           await launchExternalUrl(request.url);
           return NavigationDecision.prevent;
         },
@@ -137,7 +134,6 @@ class WebViewerController extends GetxController {
         },
       ));
 
-    // Настройки для iOS и Android (включая выбор файлов с устройства)
     if (controller.platform is WebKitWebViewController) {
       (controller.platform as WebKitWebViewController)
           .setAllowsBackForwardNavigationGestures(true);
@@ -164,16 +160,13 @@ class WebViewerController extends GetxController {
     webViewController = controller;
   }
 
-  /// Инъекция адаптации верстки под экран смартфона (для dop.edu.orb.ru)
   Future<void> _injectMobileAdaptation(WebViewController controller) async {
-    // Не применяем агрессивные правки верстки к странице авторизации Госуслуг,
-    // так как у ЕСИА уже есть своя мобильная версия
     if (currentUrl.value.contains('gosuslugi.ru')) return;
 
     try {
       await controller.runJavaScript('''
 (function() {
-  // 1. Настройка viewport с возможностью зума пальцами при необходимости
+  // 1. Настройка viewport
   var meta = document.querySelector('meta[name="viewport"]');
   if (!meta) {
     meta = document.createElement('meta');
@@ -182,8 +175,11 @@ class WebViewerController extends GetxController {
   }
   meta.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes');
 
-  // 2. Внедрение стилей (однократно)
-  var styleId = 'navigator-do-mobile-fix';
+  // 2. Внедрение точечных стилей для dop.edu.orb.ru
+  var styleId = 'navigator-do-mobile-fix-v2';
+  var oldStyle = document.getElementById('navigator-do-mobile-fix');
+  if (oldStyle) oldStyle.remove();
+
   if (!document.getElementById(styleId)) {
     var style = document.createElement('style');
     style.id = styleId;
@@ -198,35 +194,66 @@ class WebViewerController extends GetxController {
         box-sizing: border-box !important;
       }
 
-      /* Сброс жесткой ширины десктопных контейнеров */
+      /* Исправление обрезанной левой части шапки */
+      header, .header, nav, .navbar {
+        padding-left: 8px !important;
+        padding-right: 8px !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        width: 100% !important;
+        max-width: 100vw !important;
+      }
+      header *, .header * {
+        margin-left: 0 !important;
+      }
+      header a, .header a, .logo, [class*="logo"] {
+        max-width: 75vw !important;
+        font-size: 11px !important;
+        line-height: 1.2 !important;
+        white-space: normal !important;
+        word-break: normal !important;
+      }
+
+      /* Контейнеры */
       body > div, #app, #root, .wrapper, .container, .container-fluid,
-      header, footer, main, section, article, aside, nav {
+      main, section, article, aside {
         min-width: 0 !important;
         max-width: 100% !important;
+        padding-left: 10px !important;
+        padding-right: 10px !important;
       }
 
-      /* Перенос строк в flex-контейнерах и шапке сайта */
-      header, nav, .navbar, .header, .top-bar, .row, .flex, [class*="row"], [class*="grid"] {
-        flex-wrap: wrap !important;
-      }
-
-      /* Горизонтальный скролл для широких таблиц (расписание, заявки, группы) */
-      table {
+      /* Таблицы (Дети, Сертификаты, Заявки): нормальная ширина столбцов + горизонтальный скролл */
+      .dataTables_wrapper, .table-responsive, table {
         display: block !important;
         width: 100% !important;
         max-width: 100% !important;
         overflow-x: auto !important;
         -webkit-overflow-scrolling: touch !important;
-        border-collapse: collapse !important;
+      }
+      table th, table td {
+        white-space: nowrap !important;
+        word-break: normal !important;
+        padding: 8px 10px !important;
+        font-size: 13px !important;
       }
 
-      th, td {
+      /* Кнопки над таблицами (Добавить учащегося / Предоставить доступ) */
+      .btn-group, [class*="actions"], [class*="buttons"], .row {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 8px !important;
+      }
+      button, .btn, a.btn, [role="button"] {
+        max-width: 100% !important;
         white-space: normal !important;
-        word-break: break-word !important;
-        min-width: 90px !important;
+        height: auto !important;
+        min-height: 38px !important;
+        font-size: 13px !important;
+        padding: 8px 12px !important;
       }
 
-      /* Адаптация форм, полей поиска и кнопок под палец */
+      /* Поля ввода */
       input:not([type="checkbox"]):not([type="radio"]),
       select,
       textarea {
@@ -234,62 +261,140 @@ class WebViewerController extends GetxController {
         font-size: 16px !important;
       }
 
-      button, .btn, [role="button"] {
-        max-width: 100% !important;
-        white-space: normal !important;
-        height: auto !important;
-        min-height: 40px !important;
+      /* Компактные информационные блоки на главной ("Что такое сертификат?" и др.) */
+      [class*="cert"], [class*="info-card"], [class*="banner"] {
+        padding: 12px !important;
+        min-height: auto !important;
+      }
+      [class*="cert"] img, [class*="info-card"] img {
+        max-width: 70px !important;
+        max-height: 70px !important;
+        object-fit: contain !important;
       }
 
-      /* Модальные окна и фильтры */
-      .modal, .modal-dialog, .modal-content, .popup, .drawer {
-        width: 95vw !important;
-        max-width: 95vw !important;
-        margin-left: auto !important;
-        margin-right: auto !important;
-        left: 0 !important;
-        right: 0 !important;
+      /* Скрываем громоздкие карточки направлений на главной, чтобы не мешали */
+      a[href*="/directivities/"], [class*="direction-card"], [class*="directivity"] {
+        display: none !important;
       }
 
-      img, video, svg, iframe {
-        max-width: 100% !important;
-        height: auto !important;
+      /* Панель быстрого доступа в личном кабинете */
+      #custom-parent-quick-nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        background: #eef4ff;
+        padding: 8px;
+        border-radius: 10px;
+        margin: 8px 0 12px 0;
+        border: 1px solid #cfe0fc;
       }
-    `;
-    document.head.appendChild(style);
-  }
-
-  // 3. Принудительное снятие жестких inline-стилей ширины (например, style="width: 1200px")
-  var wideElements = document.querySelectorAll('[style*="width"]');
-  wideElements.forEach(function(el) {
-    if (el.tagName !== 'TABLE' && el.tagName !== 'TD' && el.tagName !== 'TH' && el.tagName !== 'IMG') {
-      var w = parseInt(el.style.width, 10);
-      if (!isNaN(w) && w > window.innerWidth) {
-        el.style.width = '100%';
-        el.style.maxWidth = '100%';
-      }
-      if (el.style.minWidth) {
-        el.style.minWidth = '0px';
-      }
-    }
-  });
+      #custom-parent-quick-nav a {
+        flex: 1 1 calc(33.33% - 6px);
+        text-align: center;
+        background: #ffffff;
+        color: #1a56db;
+        border: 1px solid #d1e0ff;
+        border-radius: 8px;
+padding: 7px 4px;
+font-size: 12px;
+font-weight: 600;
+text-decoration: none;
+box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+}
+#custom-parent-quick-nav a.active {
+background: #1a56db;
+color: #ffffff;
+}
+img, video, svg, iframe {
+max-width: 100% !important;
+height: auto !important;
+}
+`;
+document.head.appendChild(style);
+}
+// 3. Выводим разделы профиля родителя прямо на экран (быстрая панель + компактная сетка 3 в ряд)
+var isLoggedIn = window.location.pathname.indexOf('/acc') !== -1 ||
+window.location.pathname.indexOf('/parent') !== -1 ||
+document.querySelector('a[href*="/parent/children"], a[href*="/acc/index"]');
+if (isLoggedIn && !document.getElementById('custom-parent-quick-nav')) {
+var mainContainer = document.querySelector('main') || document.querySelector('.container') || document.body;
+if (mainContainer) {
+var nav = document.createElement('div');
+nav.id = 'custom-parent-quick-nav';
+var links = [
+{ title: 'Кабинет', url: '/acc/index' },
+{ title: 'Профиль', url: '/acc/profile' },
+{ title: 'Дети', url: '/parent/children' },
+{ title: 'Сертификаты', url: '/parent/certificates' },
+{ title: 'Заявки', url: '/parent/applications' },
+{ title: 'Избранное', url: '/parent/favorites' }
+];
+var currentPath = window.location.pathname;
+links.forEach(function(item) {
+var a = document.createElement('a');
+a.href = item.url;
+a.textContent = item.title;
+if (currentPath.indexOf(item.url) !== -1) {
+a.className = 'active';
+}
+nav.appendChild(a);
+});
+mainContainer.insertBefore(nav, mainContainer.firstChild);
+}
+}
+// 4. Компактная сетка плиток в Личном кабинете (3 плитки в ряд вместо 1 огромной)
+if (window.location.pathname.indexOf('/acc/index') !== -1) {
+var tiles = document.querySelectorAll('a[href*="/acc/"], a[href*="/parent/"]');
+tiles.forEach(function(tile) {
+if (tile.closest('#custom-parent-quick-nav') || tile.closest('header') || tile.closest('nav')) return;
+var card = tile.closest('div[class*="col"], div[class*="card"], div[class*="item"]') || tile;
+if (card && card.parentElement) {
+card.parentElement.style.display = 'grid';
+card.parentElement.style.gridTemplateColumns = 'repeat(3, 1fr)';
+card.parentElement.style.gap = '8px';
+card.style.width = '100%';
+card.style.maxWidth = '100%';
+card.style.minHeight = '85px';
+card.style.padding = '8px 4px';
+card.style.margin = '0';
+card.style.display = 'flex';
+card.style.flexDirection = 'column';
+card.style.alignItems = 'center';
+card.style.justifyContent = 'center';
+card.style.textAlign = 'center';
+card.style.fontSize = '11px';
+}
+});
+}
+// 5. Компактные блоки "Наши контакты", "Часто задаваемые вопросы", "Информация..." по 3 в ряд
+var infoLinks = document.querySelectorAll('a[href*="/contacts"], a[href*="/faq"], a[href*="/info"]');
+infoLinks.forEach(function(link) {
+var box = link.closest('div');
+if (box && box.parentElement && box.parentElement.children.length >= 2) {
+box.parentElement.style.display = 'grid';
+box.parentElement.style.gridTemplateColumns = 'repeat(3, 1fr)';
+box.parentElement.style.gap = '6px';
+box.style.padding = '8px 4px';
+box.style.margin = '0';
+box.style.fontSize = '11px';
+box.style.minHeight = '70px';
+}
+});
 })();
 ''');
-    } catch (_) {}
-  }
-
-  void _initConnectivityListener() {
-    _connectivitySubscription = Connectivity()
-        .onConnectivityChanged
-        .listen((List<ConnectivityResult> results) {
-      final isOnline = results.any((r) => r != ConnectivityResult.none);
-      if (isOnline && !hasInternetConnection.value) {
-        retryConnection();
-      }
-    });
-  }
-
-  Future<void> _updateHistoryState() async {
+} catch (_) {}
+}
+void _initConnectivityListener() {
+_connectivitySubscription = Connectivity()
+.onConnectivityChanged
+.listen((List results) {
+final isOnline = results.any((r) => r != ConnectivityResult.none);
+if (isOnline && !hasInternetConnection.value) {
+retryConnection();
+}
+});
+}
+Future _updateHistoryState() async {
 canGoBackHistory.value = await webViewController.canGoBack();
 canGoForwardHistory.value = await webViewController.canGoForward();
 }
