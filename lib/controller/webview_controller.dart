@@ -192,14 +192,9 @@ class WebViewerController extends GetxController {
         box-sizing: border-box !important;
       }
 
-      body > div, #app, #root, main, section {
-        max-width: 100vw !important;
-        min-width: 0 !important;
-      }
-
-      /* Узкая и компактная шапка по вертикали */
+      /* Узкая и аккуратная шапка */
       header, nav {
-        width: 100vw !important;
+        width: 100% !important;
         max-width: 100vw !important;
         padding: 4px 10px !important;
         min-height: 44px !important;
@@ -208,7 +203,7 @@ class WebViewerController extends GetxController {
         left: 0 !important;
       }
       header img, nav img {
-        max-height: 30px !important;
+        max-height: 28px !important;
         width: auto !important;
       }
 
@@ -242,7 +237,7 @@ class WebViewerController extends GetxController {
         font-size: 16px !important;
       }
 
-      /* Компактная сетка 3 в ряд (контакты, плитки кабинета) без разрыва слов */
+      /* Безопасная сетка 3 в ряд (контакты, плитки кабинета) */
       .nd-grid-3 {
         display: grid !important;
         grid-template-columns: repeat(3, 1fr) !important;
@@ -255,7 +250,7 @@ class WebViewerController extends GetxController {
         min-width: 0 !important;
         margin: 0 !important;
         padding: 6px 4px !important;
-        min-height: 58px !important;
+        min-height: 56px !important;
         height: auto !important;
         display: flex !important;
         flex-direction: column !important;
@@ -276,7 +271,7 @@ class WebViewerController extends GetxController {
         margin-bottom: 3px !important;
       }
 
-      /* Сетка 2 в ряд для направлений деятельности (Художественная и др.) */
+      /* Безопасная сетка 2 в ряд для направлений деятельности */
       .nd-grid-2-dirs {
         display: grid !important;
         grid-template-columns: repeat(2, 1fr) !important;
@@ -305,26 +300,33 @@ class WebViewerController extends GetxController {
         word-break: normal !important;
       }
 
-      /* Компактные карточки сертификатов и синего баннера */
+      /* Компактные карточки сертификатов и баннера */
       .nd-card-compact {
-        padding: 12px 14px !important;
+        padding: 10px 12px !important;
         min-height: auto !important;
         height: auto !important;
         margin-bottom: 8px !important;
       }
       .nd-card-compact img {
-        max-width: 52px !important;
-        max-height: 52px !important;
+        max-width: 48px !important;
+        max-height: 48px !important;
         opacity: 0.85 !important;
       }
       .nd-card-compact * {
         font-size: 14px !important;
-        line-height: 1.25 !important;
-        position: relative !important;
-        z-index: 2 !important;
+        line-height: 1.2 !important;
       }
     `;
     document.head.appendChild(style);
+  }
+
+  function isRootOrUnsafe(el) {
+    if (!el) return true;
+    var tag = el.tagName;
+    if (tag === 'BODY' || tag === 'HTML' || tag === 'MAIN' || tag === 'HEADER' || tag === 'NAV' || tag === 'FOOTER') return true;
+    if (el.id === 'app' || el.id === 'root' || el.id === '__nuxt' || el.id === '__next') return true;
+    if (el.offsetHeight > 900) return true;
+    return false;
   }
 
   function adaptNavigatorLayout() {
@@ -332,23 +334,25 @@ class WebViewerController extends GetxController {
     document.querySelectorAll('header div, header a, header span, nav div, nav a, nav span').forEach(function(el) {
       if (el.textContent && el.textContent.indexOf('Оренбургская область') !== -1 && el.textContent.length < 120) {
         var cur = el;
-        while (cur && cur.tagName !== 'BODY') {
+        var depth = 0;
+        while (cur && depth < 4) {
           cur.style.marginLeft = '0px';
           cur.style.left = '0px';
-          cur.style.paddingTop = '2px';
-          cur.style.paddingBottom = '2px';
+          cur.style.paddingTop = '1px';
+          cur.style.paddingBottom = '1px';
           cur.style.minHeight = '0px';
           if (cur.tagName === 'HEADER' || cur.tagName === 'NAV') break;
           cur = cur.parentElement;
+          depth++;
         }
-        el.style.fontSize = '10.5px';
+        el.style.fontSize = '10px';
         el.style.lineHeight = '1.15';
         el.style.whiteSpace = 'normal';
         el.style.maxWidth = '220px';
       }
     });
 
-    // 2. Карточки сертификатов и синий баннер "Записаться на программу..."
+    // 2. Карточки сертификатов и синий баннер
     var compactTitles = [
       'Что такое сертификат?',
       'Как получить сертификат?',
@@ -357,30 +361,27 @@ class WebViewerController extends GetxController {
     ];
     compactTitles.forEach(function(title) {
       document.querySelectorAll('a, div, h2, h3, p, span').forEach(function(el) {
-        if (el.textContent && el.textContent.trim().indexOf(title) !== -1 && el.textContent.length < 120) {
-          var card = el.closest('a') || el.closest('div[class]');
-          while (card && card.parentElement && card.offsetHeight < 140) {
-            card = card.parentElement;
-          }
-          if (card && card.offsetHeight >= 140 && card.offsetHeight < 500) {
+        if (el.textContent && el.textContent.trim().indexOf(title) !== -1 && el.textContent.length < 100) {
+          var card = el.closest('a') || el.parentElement;
+          if (card && !isRootOrUnsafe(card) && card.offsetHeight >= 110 && card.offsetHeight < 350) {
             card.classList.add('nd-card-compact');
           }
         }
       });
     });
 
-    // 3. Карточки направлений (Художественная, Физкультурно-спортивная и др.) -> 2 в ряд, высота 68px
+    // 3. Карточки направлений -> 2 в ряд (максимум 2 уровня вверх от ссылки/карточки)
     var dirTitles = ['Художественная', 'Физкультурно-спортивная', 'Техническая', 'Естественнонаучная', 'Туристско-краеведческая'];
     dirTitles.forEach(function(title) {
       document.querySelectorAll('a, div, span, p').forEach(function(el) {
         if (el.textContent && el.textContent.trim() === title) {
-          var p = el.parentElement;
-          while (p && p.parentElement && p.tagName !== 'BODY') {
-            if (p.parentElement.children.length >= 4 && p.parentElement.children.length <= 8) {
-              p.parentElement.classList.add('nd-grid-2-dirs');
-              break;
-            }
-            p = p.parentElement;
+          var card = el.closest('a') || el.parentElement;
+          if (!card) return;
+          var gridParent = card.parentElement;
+          if (gridParent && !isRootOrUnsafe(gridParent) && gridParent.children.length >= 4 && gridParent.children.length <= 8) {
+            gridParent.classList.add('nd-grid-2-dirs');
+          } else if (gridParent && gridParent.parentElement && !isRootOrUnsafe(gridParent.parentElement) && gridParent.parentElement.children.length >= 4 && gridParent.parentElement.children.length <= 8) {
+            gridParent.parentElement.classList.add('nd-grid-2-dirs');
           }
         }
       });
@@ -391,13 +392,13 @@ class WebViewerController extends GetxController {
     infoTitles.forEach(function(title) {
       document.querySelectorAll('a, div, span').forEach(function(el) {
         if (el.textContent && el.textContent.indexOf(title) !== -1 && el.textContent.length < 100) {
-          var p = el.parentElement;
-          while (p && p.parentElement && p.tagName !== 'BODY') {
-            if (p.parentElement.children.length === 3) {
-              p.parentElement.classList.add('nd-grid-3');
-              break;
-            }
-            p = p.parentElement;
+          var card = el.closest('a') || el.parentElement;
+          if (!card) return;
+          var gridParent = card.parentElement;
+          if (gridParent && !isRootOrUnsafe(gridParent) && gridParent.children.length === 3) {
+            gridParent.classList.add('nd-grid-3');
+          } else if (gridParent && gridParent.parentElement && !isRootOrUnsafe(gridParent.parentElement) && gridParent.parentElement.children.length === 3) {
+            gridParent.parentElement.classList.add('nd-grid-3');
           }
         }
       });
@@ -410,13 +411,11 @@ class WebViewerController extends GetxController {
         document.querySelectorAll('a, div, span').forEach(function(el) {
           if (el.textContent && el.textContent.trim() === title) {
             if (el.closest('header') || el.closest('nav')) return;
-            var p = el.parentElement;
-            while (p && p.parentElement && p.tagName !== 'BODY') {
-              if (p.parentElement.children.length >= 2 && p.parentElement.children.length <= 20) {
-                p.parentElement.classList.add('nd-grid-3');
-                break;
-              }
-              p = p.parentElement;
+            var card = el.closest('a') || el.parentElement;
+            if (!card) return;
+            var gridParent = card.parentElement;
+            if (gridParent && !isRootOrUnsafe(gridParent) && gridParent.children.length >= 2 && gridParent.children.length <= 20) {
+              gridParent.classList.add('nd-grid-3');
             }
           }
         });
@@ -426,7 +425,7 @@ class WebViewerController extends GetxController {
     // 6. Кнопки над таблицами ("Добавить учащегося", "Предоставить доступ")
     document.querySelectorAll('a, button').forEach(function(btn) {
       if (btn.textContent && (btn.textContent.indexOf('Добавить учащегося') !== -1 || btn.textContent.indexOf('Предоставить доступ') !== -1)) {
-        if (btn.parentElement) {
+        if (btn.parentElement && !isRootOrUnsafe(btn.parentElement)) {
           btn.parentElement.style.display = 'flex';
           btn.parentElement.style.flexWrap = 'wrap';
           btn.parentElement.style.gap = '8px';
