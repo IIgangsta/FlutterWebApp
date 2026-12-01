@@ -1,10 +1,10 @@
 name: flutterwebapp
-description: "A WebView app for Android and iOS in Flutter."
-publish_to: "none"
+description: "Мобильное приложение для Навигатора дополнительного образования (dop.edu.orb.ru)."
+publish_to: 'none'
 version: 1.0.0+1
 
 environment:
-  sdk: ^3.5.2
+  sdk: ">=3.3.0 <4.0.0"
 
 dependencies:
   flutter:
@@ -16,24 +16,12 @@ dependencies:
   get: ^4.7.3
   connectivity_plus: ^7.3.2
   share_plus: ^11.0.0
+  file_picker: ^8.1.7
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
-  flutter_native_splash: ^2.4.7
-
-flutter_native_splash:
-  color: "#ffffff"
-  image: lib/images/android.png
-  android: true
-  ios: true
-  web: false
-  android_gravity: center
-  ios_content_mode: center
-  fullscreen: true
 
 flutter:
   uses-material-design: true
-dependency_overrides:
-  webview_flutter_wkwebview: 3.25.0

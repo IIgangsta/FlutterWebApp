@@ -1,3 +1,4 @@
+```dart
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
@@ -11,7 +12,6 @@ class WebViewerScreen extends StatelessWidget {
 
   WebViewerScreen({super.key, String? url})
       : url = url ?? AppConfig.initialUrl {
-    // If controller is already registered via binding, find it; otherwise put it
     if (Get.isRegistered<WebViewerController>()) {
       controller = Get.find<WebViewerController>();
     } else {
@@ -90,7 +90,7 @@ class WebViewerScreen extends StatelessWidget {
           scrolledUnderElevation: 2,
           titleSpacing: 0,
           leading: IconButton(
-            tooltip: 'Back',
+            tooltip: 'Назад',
             icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 20),
             onPressed:
                 controller.canGoBackHistory.value ? controller.goBack : null,
@@ -105,14 +105,14 @@ class WebViewerScreen extends StatelessWidget {
           ),
           actions: [
             IconButton(
-              tooltip: 'Forward',
+              tooltip: 'Вперёд',
               icon: const Icon(Icons.arrow_forward_ios_rounded, size: 20),
               onPressed: controller.canGoForwardHistory.value
                   ? controller.goForward
                   : null,
             ),
             IconButton(
-              tooltip: 'Refresh',
+              tooltip: 'Обновить',
               icon: controller.isLoading.value
                   ? SizedBox(
                       width: 18,
@@ -128,12 +128,12 @@ class WebViewerScreen extends StatelessWidget {
               onPressed: controller.pullToRefresh,
             ),
             IconButton(
-              tooltip: 'Share',
+              tooltip: 'Поделиться',
               icon: const Icon(Icons.share_rounded, size: 20),
               onPressed: controller.shareCurrentUrl,
             ),
             PopupMenuButton<String>(
-              tooltip: 'More options',
+              tooltip: 'Меню',
               icon: const Icon(Icons.more_vert_rounded, size: 22),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(12),
@@ -160,7 +160,7 @@ class WebViewerScreen extends StatelessWidget {
                     children: [
                       Icon(Icons.home_outlined, size: 20),
                       SizedBox(width: 12),
-                      Text('Home'),
+                      Text('На главную'),
                     ],
                   ),
                 ),
@@ -170,7 +170,7 @@ class WebViewerScreen extends StatelessWidget {
                     children: [
                       Icon(Icons.copy_rounded, size: 20),
                       SizedBox(width: 12),
-                      Text('Copy link'),
+                      Text('Копировать ссылку'),
                     ],
                   ),
                 ),
@@ -180,7 +180,7 @@ class WebViewerScreen extends StatelessWidget {
                     children: [
                       Icon(Icons.open_in_browser_rounded, size: 20),
                       SizedBox(width: 12),
-                      Text('Open in browser'),
+                      Text('Открыть в браузере'),
                     ],
                   ),
                 ),
@@ -215,7 +215,7 @@ class WebViewerScreen extends StatelessWidget {
             ),
             const SizedBox(height: 24),
             Text(
-              'Connection Error',
+              'Нет подключения к сети',
               style: theme.textTheme.titleLarge?.copyWith(
                 fontWeight: FontWeight.bold,
               ),
@@ -223,7 +223,7 @@ class WebViewerScreen extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             Text(
-              'No internet connection found. Please check your network and try again.',
+              'Проверьте соединение с интернетом и попробуйте снова.',
               style: theme.textTheme.bodyMedium?.copyWith(
                 color:
                     theme.textTheme.bodyMedium?.color?.withValues(alpha: 0.75),
@@ -234,7 +234,7 @@ class WebViewerScreen extends StatelessWidget {
             FilledButton.icon(
               onPressed: controller.retryConnection,
               icon: const Icon(Icons.refresh_rounded),
-              label: const Text('Try Again'),
+              label: const Text('Повторить'),
               style: FilledButton.styleFrom(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 28,
