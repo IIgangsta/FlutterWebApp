@@ -166,7 +166,6 @@ class WebViewerController extends GetxController {
     try {
       await controller.runJavaScript('''
 (function() {
-  // 1. Настройка viewport
   var meta = document.querySelector('meta[name="viewport"]');
   if (!meta) {
     meta = document.createElement('meta');
@@ -175,8 +174,10 @@ class WebViewerController extends GetxController {
   }
   meta.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes');
 
-  // 2. Базовый CSS для мобильной адаптации dop.edu.orb.ru
-  var styleId = 'navigator-do-mobile-fix-v3';
+  var styleId = 'navigator-do-mobile-fix-v5';
+  var oldStyle = document.getElementById('navigator-do-mobile-fix-v4');
+  if (oldStyle) oldStyle.remove();
+
   if (!document.getElementById(styleId)) {
     var style = document.createElement('style');
     style.id = styleId;
@@ -191,23 +192,27 @@ class WebViewerController extends GetxController {
         box-sizing: border-box !important;
       }
 
-      /* Убираем вылезание контейнеров за пределы экрана */
       body > div, #app, #root, main, section {
         max-width: 100vw !important;
         min-width: 0 !important;
       }
 
-      /* Исправляем обрезанную шапку */
+      /* Узкая и компактная шапка по вертикали */
       header, nav {
         width: 100vw !important;
         max-width: 100vw !important;
-        padding-left: 10px !important;
-        padding-right: 10px !important;
+        padding: 4px 10px !important;
+        min-height: 44px !important;
+        height: auto !important;
         margin-left: 0 !important;
         left: 0 !important;
       }
+      header img, nav img {
+        max-height: 30px !important;
+        width: auto !important;
+      }
 
-      /* Таблицы (Дети, Сертификаты, Заявки): запрещаем перенос по одной букве и даём скролл */
+      /* Таблицы (Дети, Сертификаты, Заявки): без разрыва слов по буквам */
       .dataTables_wrapper, .table-responsive, table {
         display: block !important;
         width: 100% !important;
@@ -223,7 +228,6 @@ class WebViewerController extends GetxController {
         font-size: 13px !important;
       }
 
-      /* Кнопки над таблицами и в формах */
       button, .btn, a.btn, [role="button"] {
         max-width: 100% !important;
         white-space: normal !important;
@@ -238,7 +242,7 @@ class WebViewerController extends GetxController {
         font-size: 16px !important;
       }
 
-      /* Стили для компактных сеток, которые мы назначаем через JS */
+      /* Компактная сетка 3 в ряд (контакты, плитки кабинета) без разрыва слов */
       .nd-grid-3 {
         display: grid !important;
         grid-template-columns: repeat(3, 1fr) !important;
@@ -250,236 +254,306 @@ class WebViewerController extends GetxController {
         max-width: 100% !important;
         min-width: 0 !important;
         margin: 0 !important;
-        padding: 8px 4px !important;
-        min-height: 75px !important;
+        padding: 6px 4px !important;
+        min-height: 58px !important;
         height: auto !important;
         display: flex !important;
         flex-direction: column !important;
         align-items: center !important;
         justify-content: center !important;
         text-align: center !important;
-        font-size: 11px !important;
-        line-height: 1.2 !important;
-        word-break: break-word !important;
+      }
+      .nd-grid-3 * {
+        font-size: 10px !important;
+        line-height: 1.15 !important;
+        word-break: normal !important;
+        overflow-wrap: break-word !important;
+        hyphens: auto !important;
       }
       .nd-grid-3 > * img, .nd-grid-3 > * svg {
-        max-width: 28px !important;
-        max-height: 28px !important;
-        margin-bottom: 4px !important;
+        max-width: 22px !important;
+        max-height: 22px !important;
+        margin-bottom: 3px !important;
       }
 
-      /* Компактные карточки сертификатов */
-      .nd-cert-compact {
-        padding: 10px 12px !important;
+      /* Сетка 2 в ряд для направлений деятельности (Художественная и др.) */
+      .nd-grid-2-dirs {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 8px !important;
+        width: 100% !important;
+      }
+      .nd-grid-2-dirs > * {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+        height: 68px !important;
+        min-height: 68px !important;
+        max-height: 68px !important;
+        overflow: hidden !important;
+        border-radius: 10px !important;
+      }
+      .nd-grid-2-dirs > * img {
+        height: 68px !important;
+        width: 100% !important;
+        object-fit: cover !important;
+      }
+      .nd-grid-2-dirs * {
+        font-size: 11.5px !important;
+        line-height: 1.15 !important;
+        word-break: normal !important;
+      }
+
+      /* Компактные карточки сертификатов и синего баннера */
+      .nd-card-compact {
+        padding: 12px 14px !important;
         min-height: auto !important;
         height: auto !important;
         margin-bottom: 8px !important;
-        display: flex !important;
-        flex-direction: row !important;
-        align-items: center !important;
-        justify-content: space-between !important;
       }
-      .nd-cert-compact img {
-        max-width: 55px !important;
-        max-height: 55px !important;
-        position: static !important;
-        flex-shrink: 0 !important;
+      .nd-card-compact img {
+        max-width: 52px !important;
+        max-height: 52px !important;
+        opacity: 0.85 !important;
+      }
+      .nd-card-compact * {
+        font-size: 14px !important;
+        line-height: 1.25 !important;
+        position: relative !important;
+        z-index: 2 !important;
       }
     `;
     document.head.appendChild(style);
   }
 
-  // 3. Функция точечной перестройки блоков по их реальному тексту
   function adaptNavigatorLayout() {
-    // А. Лечим левую часть шапки ("Оренбургская область...")
-    var allElements = document.querySelectorAll('header div, header a, header span, nav div, nav a, nav span');
-    allElements.forEach(function(el) {
-if (el.textContent && el.textContent.indexOf('Оренбургская область') !== -1 && el.textContent.length < 120) {
-var cur = el;
-while (cur && cur.tagName !== 'BODY') {
-cur.style.marginLeft = '0px';
-cur.style.left = '0px';
-cur.style.transform = 'none';
-cur.style.maxWidth = '100%';
-if (cur.tagName === 'HEADER' || cur.tagName === 'NAV') break;
-cur = cur.parentElement;
-}
-el.style.fontSize = '11px';
-el.style.lineHeight = '1.15';
-el.style.whiteSpace = 'normal';
-el.style.maxWidth = '210px';
-}
-});
-// Б. Компактные карточки "Что такое сертификат?", "Как получить сертификат?", "На что использовать сертификат?"
-var certTitles = ['Что такое сертификат?', 'Как получить сертификат?', 'На что использовать сертификат?'];
-certTitles.forEach(function(title) {
-document.querySelectorAll('a, div').forEach(function(el) {
-if (el.textContent && el.textContent.trim() === title) {
-var card = el.closest('a') || el.parentElement;
-if (card && !card.classList.contains('nd-cert-compact') && card.offsetHeight > 90) {
-card.classList.add('nd-cert-compact');
-}
-}
-});
-});
-// В. Блоки направлений (Художественная, Физкультурно-спортивная и др.) -> 3 в ряд
-var dirTitles = ['Художественная', 'Физкультурно-спортивная', 'Техническая', 'Естественнонаучная', 'Туристско-краеведческая', 'Социально-гуманитарное'];
-dirTitles.forEach(function(title) {
-document.querySelectorAll('a, div, span').forEach(function(el) {
-if (el.textContent && el.textContent.trim() === title) {
-var card = el.closest('a') || el.closest('div[class]');
-if (card && card.parentElement && card.parentElement.children.length >= 4) {
-card.parentElement.classList.add('nd-grid-3');
-}
-}
-});
-});
-// Г. Блоки "Наши контакты", "Часто задаваемые вопросы", "Информация о работе..." -> 3 в ряд
-var infoTitles = ['Наши контакты', 'Часто задаваемые вопросы', 'Информация о работе навигатора дополнительного образования'];
-infoTitles.forEach(function(title) {
-document.querySelectorAll('a, div, span').forEach(function(el) {
-if (el.textContent && el.textContent.indexOf(title) !== -1 && el.textContent.length < 100) {
-var card = el.closest('a') || el.parentElement;
-if (card && card.parentElement && card.parentElement.children.length === 3) {
-card.parentElement.classList.add('nd-grid-3');
-}
-}
-});
-});
-// Д. Плитки в Личном кабинете ("Профиль", "Дети", "Сертификаты", "Заявки" и др.) -> 3 в ряд
-if (window.location.pathname.indexOf('/acc') !== -1) {
-var cabinetTiles = ['Профиль', 'Дети', 'Сертификаты', 'Заявки', 'Избранное', 'Инвентаризация', 'Мои программы', 'Журналы ДО'];
-cabinetTiles.forEach(function(title) {
-document.querySelectorAll('a, div, span').forEach(function(el) {
-if (el.textContent && el.textContent.trim() === title) {
-var card = el.closest('a') || el.parentElement;
-if (card && card.parentElement && card.parentElement.children.length >= 2) {
-// Проверяем, что это не выпадающее меню в шапке
-if (!card.closest('header') && !card.closest('nav')) {
-card.parentElement.classList.add('nd-grid-3');
-}
-}
-}
-});
-});
-}
-// Е. Кнопки над таблицами ("Добавить учащегося", "Предоставить доступ") -> перенос строк
-document.querySelectorAll('a, button').forEach(function(btn) {
-if (btn.textContent && (btn.textContent.indexOf('Добавить учащегося') !== -1 || btn.textContent.indexOf('Предоставить доступ') !== -1)) {
-if (btn.parentElement) {
-btn.parentElement.style.display = 'flex';
-btn.parentElement.style.flexWrap = 'wrap';
-btn.parentElement.style.gap = '8px';
-}
-btn.style.flex = '1 1 auto';
-btn.style.maxWidth = '100%';
-}
-});
-}
-adaptNavigatorLayout();
-// 4. Следим за динамической сменой страниц внутри SPA-сайта
-if (!window._ndObserverAttached) {
-window.ndObserverAttached = true;
-var timer = null;
-var observer = new MutationObserver(function() {
-clearTimeout(timer);
-timer = setTimeout(adaptNavigatorLayout, 250);
-});
-observer.observe(document.body, { childList: true, subtree: true });
-}
+    // 1. Шапка ("Оренбургская область...")
+    document.querySelectorAll('header div, header a, header span, nav div, nav a, nav span').forEach(function(el) {
+      if (el.textContent && el.textContent.indexOf('Оренбургская область') !== -1 && el.textContent.length < 120) {
+        var cur = el;
+        while (cur && cur.tagName !== 'BODY') {
+          cur.style.marginLeft = '0px';
+          cur.style.left = '0px';
+          cur.style.paddingTop = '2px';
+          cur.style.paddingBottom = '2px';
+          cur.style.minHeight = '0px';
+          if (cur.tagName === 'HEADER' || cur.tagName === 'NAV') break;
+          cur = cur.parentElement;
+        }
+        el.style.fontSize = '10.5px';
+        el.style.lineHeight = '1.15';
+        el.style.whiteSpace = 'normal';
+        el.style.maxWidth = '220px';
+      }
+    });
+
+    // 2. Карточки сертификатов и синий баннер "Записаться на программу..."
+    var compactTitles = [
+      'Что такое сертификат?',
+      'Как получить сертификат?',
+      'На что использовать сертификат?',
+      'Записаться на программу дополнительного образования'
+    ];
+    compactTitles.forEach(function(title) {
+      document.querySelectorAll('a, div, h2, h3, p, span').forEach(function(el) {
+        if (el.textContent && el.textContent.trim().indexOf(title) !== -1 && el.textContent.length < 120) {
+          var card = el.closest('a') || el.closest('div[class]');
+          while (card && card.parentElement && card.offsetHeight < 140) {
+            card = card.parentElement;
+          }
+          if (card && card.offsetHeight >= 140 && card.offsetHeight < 500) {
+            card.classList.add('nd-card-compact');
+          }
+        }
+      });
+    });
+
+    // 3. Карточки направлений (Художественная, Физкультурно-спортивная и др.) -> 2 в ряд, высота 68px
+    var dirTitles = ['Художественная', 'Физкультурно-спортивная', 'Техническая', 'Естественнонаучная', 'Туристско-краеведческая'];
+    dirTitles.forEach(function(title) {
+      document.querySelectorAll('a, div, span, p').forEach(function(el) {
+        if (el.textContent && el.textContent.trim() === title) {
+          var p = el.parentElement;
+          while (p && p.parentElement && p.tagName !== 'BODY') {
+            if (p.parentElement.children.length >= 4 && p.parentElement.children.length <= 8) {
+              p.parentElement.classList.add('nd-grid-2-dirs');
+              break;
+            }
+            p = p.parentElement;
+          }
+        }
+      });
+    });
+
+    // 4. Блоки "Наши контакты", "Часто задаваемые вопросы", "Информация..." -> 3 в ряд
+    var infoTitles = ['Наши контакты', 'Часто задаваемые вопросы', 'Информация о работе навигатора'];
+    infoTitles.forEach(function(title) {
+      document.querySelectorAll('a, div, span').forEach(function(el) {
+        if (el.textContent && el.textContent.indexOf(title) !== -1 && el.textContent.length < 100) {
+          var p = el.parentElement;
+          while (p && p.parentElement && p.tagName !== 'BODY') {
+            if (p.parentElement.children.length === 3) {
+              p.parentElement.classList.add('nd-grid-3');
+              break;
+            }
+            p = p.parentElement;
+          }
+        }
+      });
+    });
+
+    // 5. Плитки в Личном кабинете -> 3 в ряд
+    if (window.location.pathname.indexOf('/acc') !== -1) {
+      var cabinetTiles = ['Профиль', 'Дети', 'Сертификаты', 'Заявки', 'Избранное', 'Инвентаризация', 'Мои программы', 'Журналы ДО'];
+      cabinetTiles.forEach(function(title) {
+        document.querySelectorAll('a, div, span').forEach(function(el) {
+          if (el.textContent && el.textContent.trim() === title) {
+            if (el.closest('header') || el.closest('nav')) return;
+            var p = el.parentElement;
+            while (p && p.parentElement && p.tagName !== 'BODY') {
+              if (p.parentElement.children.length >= 2 && p.parentElement.children.length <= 20) {
+                p.parentElement.classList.add('nd-grid-3');
+                break;
+              }
+              p = p.parentElement;
+            }
+          }
+        });
+      });
+    }
+
+    // 6. Кнопки над таблицами ("Добавить учащегося", "Предоставить доступ")
+    document.querySelectorAll('a, button').forEach(function(btn) {
+      if (btn.textContent && (btn.textContent.indexOf('Добавить учащегося') !== -1 || btn.textContent.indexOf('Предоставить доступ') !== -1)) {
+        if (btn.parentElement) {
+          btn.parentElement.style.display = 'flex';
+          btn.parentElement.style.flexWrap = 'wrap';
+          btn.parentElement.style.gap = '8px';
+        }
+        btn.style.flex = '1 1 auto';
+        btn.style.maxWidth = '100%';
+      }
+    });
+  }
+
+  adaptNavigatorLayout();
+
+  if (!window._ndObserverAttached) {
+    window._ndObserverAttached = true;
+    var timer = null;
+    var observer = new MutationObserver(function() {
+      clearTimeout(timer);
+      timer = setTimeout(adaptNavigatorLayout, 250);
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+  }
 })();
 ''');
-} catch (e) {}
-}
-void _initConnectivityListener() {
-_connectivitySubscription = Connectivity()
-.onConnectivityChanged
-.listen((List results) {
-final isOnline = results.any((r) => r != ConnectivityResult.none);
-if (isOnline && !hasInternetConnection.value) {
-retryConnection();
-}
-});
-}
-Future _updateHistoryState() async {
-canGoBackHistory.value = await webViewController.canGoBack();
-canGoForwardHistory.value = await webViewController.canGoForward();
-}
-Future retryConnection() async {
-hasInternetConnection.value = true;
-loadingPercentage.value = 0;
-isLoading.value = true;
-await webViewController.reload();
-}
-Future pullToRefresh() async {
-hasInternetConnection.value = true;
-await webViewController.reload();
-}
-Future launchExternalUrl(String targetUrl) async {
-final uri = Uri.tryParse(targetUrl);
-if (uri != null) {
-try {
-if (await canLaunchUrl(uri)) {
-await launchUrl(uri, mode: LaunchMode.externalApplication);
-return;
-}
-} catch (_) {}
-}
-Get.snackbar(
-'Ошибка',
-'Не удалось открыть ссылку',
-snackPosition: SnackPosition.BOTTOM,
-);
-}
-Future canGoBack() async => await webViewController.canGoBack();
-Future goBack() async {
-if (await canGoBack()) {
-await webViewController.goBack();
-await _updateHistoryState();
-}
-}
-Future goForward() async {
-if (await webViewController.canGoForward()) {
-await webViewController.goForward();
-await _updateHistoryState();
-}
-}
-Future shareCurrentUrl() async {
-final urlToShare = currentUrl.value.isNotEmpty ? currentUrl.value : url;
-final title =
-currentTitle.value.isNotEmpty ? currentTitle.value : AppConfig.appName;
-await Share.share(urlToShare, subject: title);
-}
-Future copyCurrentUrl() async {
-final urlToCopy = currentUrl.value.isNotEmpty ? currentUrl.value : url;
-await Clipboard.setData(ClipboardData(text: urlToCopy));
-Get.snackbar(
-'Скопировано',
-'Ссылка скопирована в буфер обмена',
-snackPosition: SnackPosition.BOTTOM,
-duration: const Duration(seconds: 2),
-margin: const EdgeInsets.all(16),
-);
-}
-Future openInExternalBrowser() async {
-final urlToOpen = currentUrl.value.isNotEmpty ? currentUrl.value : url;
-await launchExternalUrl(urlToOpen);
-}
-bool handleExitPress() {
-if (!AppConfig.enableDoubleTapExit) return true;
-final now = DateTime.now();
-if (_lastBackPressTime == null ||
-now.difference(_lastBackPressTime!) > AppConfig.doubleTapExitDuration) {
-_lastBackPressTime = now;
-Get.rawSnackbar(
-message: 'Нажмите «Назад» ещё раз для выхода',
-duration: AppConfig.doubleTapExitDuration,
-snackPosition: SnackPosition.BOTTOM,
-margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
-borderRadius: 12,
-);
-return false;
-}
-return true;
-}
+    } catch (e) {}
+  }
+
+  void _initConnectivityListener() {
+    _connectivitySubscription = Connectivity()
+        .onConnectivityChanged
+        .listen((List<ConnectivityResult> results) {
+      final isOnline = results.any((r) => r != ConnectivityResult.none);
+      if (isOnline && !hasInternetConnection.value) {
+        retryConnection();
+      }
+    });
+  }
+
+  Future<void> _updateHistoryState() async {
+    canGoBackHistory.value = await webViewController.canGoBack();
+    canGoForwardHistory.value = await webViewController.canGoForward();
+  }
+
+  Future<void> retryConnection() async {
+    hasInternetConnection.value = true;
+    loadingPercentage.value = 0;
+    isLoading.value = true;
+    await webViewController.reload();
+  }
+
+  Future<void> pullToRefresh() async {
+    hasInternetConnection.value = true;
+    await webViewController.reload();
+  }
+
+  Future<void> launchExternalUrl(String targetUrl) async {
+    final uri = Uri.tryParse(targetUrl);
+    if (uri != null) {
+      try {
+        if (await canLaunchUrl(uri)) {
+          await launchUrl(uri, mode: LaunchMode.externalApplication);
+          return;
+        }
+      } catch (e) {}
+    }
+    Get.snackbar(
+      'Ошибка',
+      'Не удалось открыть ссылку',
+      snackPosition: SnackPosition.BOTTOM,
+    );
+  }
+
+  Future<bool> canGoBack() async => await webViewController.canGoBack();
+
+  Future<void> goBack() async {
+    if (await canGoBack()) {
+      await webViewController.goBack();
+      await _updateHistoryState();
+    }
+  }
+
+  Future<void> goForward() async {
+    if (await webViewController.canGoForward()) {
+      await webViewController.goForward();
+      await _updateHistoryState();
+    }
+  }
+
+  Future<void> shareCurrentUrl() async {
+    final urlToShare = currentUrl.value.isNotEmpty ? currentUrl.value : url;
+    final title =
+        currentTitle.value.isNotEmpty ? currentTitle.value : AppConfig.appName;
+    await Share.share(urlToShare, subject: title);
+  }
+
+  Future<void> copyCurrentUrl() async {
+    final urlToCopy = currentUrl.value.isNotEmpty ? currentUrl.value : url;
+    await Clipboard.setData(ClipboardData(text: urlToCopy));
+    Get.snackbar(
+      'Скопировано',
+      'Ссылка скопирована в буфер обмена',
+      snackPosition: SnackPosition.BOTTOM,
+      duration: const Duration(seconds: 2),
+      margin: const EdgeInsets.all(16),
+    );
+  }
+
+  Future<void> openInExternalBrowser() async {
+    final urlToOpen = currentUrl.value.isNotEmpty ? currentUrl.value : url;
+    await launchExternalUrl(urlToOpen);
+  }
+
+  bool handleExitPress() {
+    if (!AppConfig.enableDoubleTapExit) return true;
+
+    final now = DateTime.now();
+    if (_lastBackPressTime == null ||
+        now.difference(_lastBackPressTime!) > AppConfig.doubleTapExitDuration) {
+      _lastBackPressTime = now;
+      Get.rawSnackbar(
+        message: 'Нажмите «Назад» ещё раз для выхода',
+        duration: AppConfig.doubleTapExitDuration,
+        snackPosition: SnackPosition.BOTTOM,
+        margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+        borderRadius: 12,
+      );
+      return false;
+    }
+    return true;
+  }
 }
