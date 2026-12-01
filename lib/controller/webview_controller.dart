@@ -175,11 +175,8 @@ class WebViewerController extends GetxController {
   }
   meta.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes');
 
-  // 2. Внедрение точечных стилей для dop.edu.orb.ru
-  var styleId = 'navigator-do-mobile-fix-v2';
-  var oldStyle = document.getElementById('navigator-do-mobile-fix');
-  if (oldStyle) oldStyle.remove();
-
+  // 2. Базовый CSS для мобильной адаптации dop.edu.orb.ru
+  var styleId = 'navigator-do-mobile-fix-v3';
   if (!document.getElementById(styleId)) {
     var style = document.createElement('style');
     style.id = styleId;
@@ -194,36 +191,23 @@ class WebViewerController extends GetxController {
         box-sizing: border-box !important;
       }
 
-      /* Исправление обрезанной левой части шапки */
-      header, .header, nav, .navbar {
-        padding-left: 8px !important;
-        padding-right: 8px !important;
-        margin-left: 0 !important;
-        margin-right: 0 !important;
-        width: 100% !important;
+      /* Убираем вылезание контейнеров за пределы экрана */
+      body > div, #app, #root, main, section {
         max-width: 100vw !important;
-      }
-      header *, .header * {
-        margin-left: 0 !important;
-      }
-      header a, .header a, .logo, [class*="logo"] {
-        max-width: 75vw !important;
-        font-size: 11px !important;
-        line-height: 1.2 !important;
-        white-space: normal !important;
-        word-break: normal !important;
+        min-width: 0 !important;
       }
 
-      /* Контейнеры */
-      body > div, #app, #root, .wrapper, .container, .container-fluid,
-      main, section, article, aside {
-        min-width: 0 !important;
-        max-width: 100% !important;
+      /* Исправляем обрезанную шапку */
+      header, nav {
+        width: 100vw !important;
+        max-width: 100vw !important;
         padding-left: 10px !important;
         padding-right: 10px !important;
+        margin-left: 0 !important;
+        left: 0 !important;
       }
 
-      /* Таблицы (Дети, Сертификаты, Заявки): нормальная ширина столбцов + горизонтальный скролл */
+      /* Таблицы (Дети, Сертификаты, Заявки): запрещаем перенос по одной букве и даём скролл */
       .dataTables_wrapper, .table-responsive, table {
         display: block !important;
         width: 100% !important;
@@ -234,26 +218,19 @@ class WebViewerController extends GetxController {
       table th, table td {
         white-space: nowrap !important;
         word-break: normal !important;
+        overflow-wrap: normal !important;
         padding: 8px 10px !important;
         font-size: 13px !important;
       }
 
-      /* Кнопки над таблицами (Добавить учащегося / Предоставить доступ) */
-      .btn-group, [class*="actions"], [class*="buttons"], .row {
-        display: flex !important;
-        flex-wrap: wrap !important;
-        gap: 8px !important;
-      }
+      /* Кнопки над таблицами и в формах */
       button, .btn, a.btn, [role="button"] {
         max-width: 100% !important;
         white-space: normal !important;
         height: auto !important;
-        min-height: 38px !important;
         font-size: 13px !important;
-        padding: 8px 12px !important;
       }
 
-      /* Поля ввода */
       input:not([type="checkbox"]):not([type="radio"]),
       select,
       textarea {
@@ -261,128 +238,158 @@ class WebViewerController extends GetxController {
         font-size: 16px !important;
       }
 
-      /* Компактные информационные блоки на главной ("Что такое сертификат?" и др.) */
-      [class*="cert"], [class*="info-card"], [class*="banner"] {
-        padding: 12px !important;
+      /* Стили для компактных сеток, которые мы назначаем через JS */
+      .nd-grid-3 {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 6px !important;
+        width: 100% !important;
+      }
+      .nd-grid-3 > * {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+        padding: 8px 4px !important;
+        min-height: 75px !important;
+        height: auto !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        text-align: center !important;
+        font-size: 11px !important;
+        line-height: 1.2 !important;
+        word-break: break-word !important;
+      }
+      .nd-grid-3 > * img, .nd-grid-3 > * svg {
+        max-width: 28px !important;
+        max-height: 28px !important;
+        margin-bottom: 4px !important;
+      }
+
+      /* Компактные карточки сертификатов */
+      .nd-cert-compact {
+        padding: 10px 12px !important;
         min-height: auto !important;
+        height: auto !important;
+        margin-bottom: 8px !important;
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between !important;
       }
-      [class*="cert"] img, [class*="info-card"] img {
-        max-width: 70px !important;
-        max-height: 70px !important;
-        object-fit: contain !important;
+      .nd-cert-compact img {
+        max-width: 55px !important;
+        max-height: 55px !important;
+        position: static !important;
+        flex-shrink: 0 !important;
       }
+    `;
+    document.head.appendChild(style);
+  }
 
-      /* Скрываем громоздкие карточки направлений на главной, чтобы не мешали */
-      a[href*="/directivities/"], [class*="direction-card"], [class*="directivity"] {
-        display: none !important;
-      }
-
-      /* Панель быстрого доступа в личном кабинете */
-      #custom-parent-quick-nav {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
-        background: #eef4ff;
-        padding: 8px;
-        border-radius: 10px;
-        margin: 8px 0 12px 0;
-        border: 1px solid #cfe0fc;
-      }
-      #custom-parent-quick-nav a {
-        flex: 1 1 calc(33.33% - 6px);
-        text-align: center;
-        background: #ffffff;
-        color: #1a56db;
-        border: 1px solid #d1e0ff;
-        border-radius: 8px;
-padding: 7px 4px;
-font-size: 12px;
-font-weight: 600;
-text-decoration: none;
-box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+  // 3. Функция точечной перестройки блоков по их реальному тексту
+  function adaptNavigatorLayout() {
+    // А. Лечим левую часть шапки ("Оренбургская область...")
+    var allElements = document.querySelectorAll('header div, header a, header span, nav div, nav a, nav span');
+    allElements.forEach(function(el) {
+if (el.textContent && el.textContent.indexOf('Оренбургская область') !== -1 && el.textContent.length < 120) {
+var cur = el;
+while (cur && cur.tagName !== 'BODY') {
+cur.style.marginLeft = '0px';
+cur.style.left = '0px';
+cur.style.transform = 'none';
+cur.style.maxWidth = '100%';
+if (cur.tagName === 'HEADER' || cur.tagName === 'NAV') break;
+cur = cur.parentElement;
 }
-#custom-parent-quick-nav a.active {
-background: #1a56db;
-color: #ffffff;
+el.style.fontSize = '11px';
+el.style.lineHeight = '1.15';
+el.style.whiteSpace = 'normal';
+el.style.maxWidth = '210px';
 }
-img, video, svg, iframe {
-max-width: 100% !important;
-height: auto !important;
-}
-`;
-document.head.appendChild(style);
-}
-// 3. Выводим разделы профиля родителя прямо на экран (быстрая панель + компактная сетка 3 в ряд)
-var isLoggedIn = window.location.pathname.indexOf('/acc') !== -1 ||
-window.location.pathname.indexOf('/parent') !== -1 ||
-document.querySelector('a[href*="/parent/children"], a[href*="/acc/index"]');
-if (isLoggedIn && !document.getElementById('custom-parent-quick-nav')) {
-var mainContainer = document.querySelector('main') || document.querySelector('.container') || document.body;
-if (mainContainer) {
-var nav = document.createElement('div');
-nav.id = 'custom-parent-quick-nav';
-var links = [
-{ title: 'Кабинет', url: '/acc/index' },
-{ title: 'Профиль', url: '/acc/profile' },
-{ title: 'Дети', url: '/parent/children' },
-{ title: 'Сертификаты', url: '/parent/certificates' },
-{ title: 'Заявки', url: '/parent/applications' },
-{ title: 'Избранное', url: '/parent/favorites' }
-];
-var currentPath = window.location.pathname;
-links.forEach(function(item) {
-var a = document.createElement('a');
-a.href = item.url;
-a.textContent = item.title;
-if (currentPath.indexOf(item.url) !== -1) {
-a.className = 'active';
-}
-nav.appendChild(a);
 });
-mainContainer.insertBefore(nav, mainContainer.firstChild);
+// Б. Компактные карточки "Что такое сертификат?", "Как получить сертификат?", "На что использовать сертификат?"
+var certTitles = ['Что такое сертификат?', 'Как получить сертификат?', 'На что использовать сертификат?'];
+certTitles.forEach(function(title) {
+document.querySelectorAll('a, div').forEach(function(el) {
+if (el.textContent && el.textContent.trim() === title) {
+var card = el.closest('a') || el.parentElement;
+if (card && !card.classList.contains('nd-cert-compact') && card.offsetHeight > 90) {
+card.classList.add('nd-cert-compact');
 }
 }
-// 4. Компактная сетка плиток в Личном кабинете (3 плитки в ряд вместо 1 огромной)
-if (window.location.pathname.indexOf('/acc/index') !== -1) {
-var tiles = document.querySelectorAll('a[href*="/acc/"], a[href*="/parent/"]');
-tiles.forEach(function(tile) {
-if (tile.closest('#custom-parent-quick-nav') || tile.closest('header') || tile.closest('nav')) return;
-var card = tile.closest('div[class*="col"], div[class*="card"], div[class*="item"]') || tile;
-if (card && card.parentElement) {
-card.parentElement.style.display = 'grid';
-card.parentElement.style.gridTemplateColumns = 'repeat(3, 1fr)';
-card.parentElement.style.gap = '8px';
-card.style.width = '100%';
-card.style.maxWidth = '100%';
-card.style.minHeight = '85px';
-card.style.padding = '8px 4px';
-card.style.margin = '0';
-card.style.display = 'flex';
-card.style.flexDirection = 'column';
-card.style.alignItems = 'center';
-card.style.justifyContent = 'center';
-card.style.textAlign = 'center';
-card.style.fontSize = '11px';
+});
+});
+// В. Блоки направлений (Художественная, Физкультурно-спортивная и др.) -> 3 в ряд
+var dirTitles = ['Художественная', 'Физкультурно-спортивная', 'Техническая', 'Естественнонаучная', 'Туристско-краеведческая', 'Социально-гуманитарное'];
+dirTitles.forEach(function(title) {
+document.querySelectorAll('a, div, span').forEach(function(el) {
+if (el.textContent && el.textContent.trim() === title) {
+var card = el.closest('a') || el.closest('div[class]');
+if (card && card.parentElement && card.parentElement.children.length >= 4) {
+card.parentElement.classList.add('nd-grid-3');
+}
+}
+});
+});
+// Г. Блоки "Наши контакты", "Часто задаваемые вопросы", "Информация о работе..." -> 3 в ряд
+var infoTitles = ['Наши контакты', 'Часто задаваемые вопросы', 'Информация о работе навигатора дополнительного образования'];
+infoTitles.forEach(function(title) {
+document.querySelectorAll('a, div, span').forEach(function(el) {
+if (el.textContent && el.textContent.indexOf(title) !== -1 && el.textContent.length < 100) {
+var card = el.closest('a') || el.parentElement;
+if (card && card.parentElement && card.parentElement.children.length === 3) {
+card.parentElement.classList.add('nd-grid-3');
+}
+}
+});
+});
+// Д. Плитки в Личном кабинете ("Профиль", "Дети", "Сертификаты", "Заявки" и др.) -> 3 в ряд
+if (window.location.pathname.indexOf('/acc') !== -1) {
+var cabinetTiles = ['Профиль', 'Дети', 'Сертификаты', 'Заявки', 'Избранное', 'Инвентаризация', 'Мои программы', 'Журналы ДО'];
+cabinetTiles.forEach(function(title) {
+document.querySelectorAll('a, div, span').forEach(function(el) {
+if (el.textContent && el.textContent.trim() === title) {
+var card = el.closest('a') || el.parentElement;
+if (card && card.parentElement && card.parentElement.children.length >= 2) {
+// Проверяем, что это не выпадающее меню в шапке
+if (!card.closest('header') && !card.closest('nav')) {
+card.parentElement.classList.add('nd-grid-3');
+}
+}
+}
+});
+});
+}
+// Е. Кнопки над таблицами ("Добавить учащегося", "Предоставить доступ") -> перенос строк
+document.querySelectorAll('a, button').forEach(function(btn) {
+if (btn.textContent && (btn.textContent.indexOf('Добавить учащегося') !== -1 || btn.textContent.indexOf('Предоставить доступ') !== -1)) {
+if (btn.parentElement) {
+btn.parentElement.style.display = 'flex';
+btn.parentElement.style.flexWrap = 'wrap';
+btn.parentElement.style.gap = '8px';
+}
+btn.style.flex = '1 1 auto';
+btn.style.maxWidth = '100%';
 }
 });
 }
-// 5. Компактные блоки "Наши контакты", "Часто задаваемые вопросы", "Информация..." по 3 в ряд
-var infoLinks = document.querySelectorAll('a[href*="/contacts"], a[href*="/faq"], a[href*="/info"]');
-infoLinks.forEach(function(link) {
-var box = link.closest('div');
-if (box && box.parentElement && box.parentElement.children.length >= 2) {
-box.parentElement.style.display = 'grid';
-box.parentElement.style.gridTemplateColumns = 'repeat(3, 1fr)';
-box.parentElement.style.gap = '6px';
-box.style.padding = '8px 4px';
-box.style.margin = '0';
-box.style.fontSize = '11px';
-box.style.minHeight = '70px';
-}
+adaptNavigatorLayout();
+// 4. Следим за динамической сменой страниц внутри SPA-сайта
+if (!window._ndObserverAttached) {
+window.ndObserverAttached = true;
+var timer = null;
+var observer = new MutationObserver(function() {
+clearTimeout(timer);
+timer = setTimeout(adaptNavigatorLayout, 250);
 });
+observer.observe(document.body, { childList: true, subtree: true });
+}
 })();
 ''');
-} catch (_) {}
+} catch () {}
 }
 void _initConnectivityListener() {
 _connectivitySubscription = Connectivity()
