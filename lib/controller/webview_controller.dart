@@ -334,9 +334,10 @@ nav button i,
 transform: scale(1.35) !important;
 font-size: 20px !important;
 }
-/* 2. Скрываем направления деятельности и синий баннер "Записаться..." */
+/* 2. Скрываем направления деятельности, синий баннер "Записаться...", боковое меню новостей и пустые распорки */
 .nd-hidden-dirs,
-.nd-hidden-block {
+.nd-hidden-block,
+.nd-empty-spacer {
 display: none !important;
 height: 0 !important;
 min-height: 0 !important;
@@ -871,7 +872,90 @@ block.classList.add('nd-header-root');
 }
 }
 });
-// 2. Блок поиска ("Начните вводить..." сверху на всю ширину + кнопки "в картотеке" / "на карте" снизу в 1 строку)
+// 2. Скрываем блоки направлений деятельности
+var elArt = null;
+var elSport = null;
+document.querySelectorAll('a, div, span, p, h2, h3, h4').forEach(function(el) {
+var t = (el.textContent || '').trim();
+if (t === 'Художественная') elArt = el;
+if (t === 'Физкультурно-спортивная' || t === 'Физкультурно-спортивное') elSport = el;
+});
+if (elArt && elSport) {
+var dirsGrid = findCommonAncestor(elArt, elSport);
+if (dirsGrid && dirsGrid.children.length >= 2) {
+var outer = dirsGrid;
+while (outer.parentElement && !isRootOrUnsafe(outer.parentElement) && outer.parentElement.children.length === 1) {
+outer = outer.parentElement;
+}
+outer.classList.add('nd-hidden-dirs');
+dirsGrid.classList.add('nd-hidden-dirs');
+compactAncestors(outer, 5);
+}
+}
+// 3. Скрываем синий баннер "Записаться на программу дополнительного образования" и его пустую секцию-обёртку
+document.querySelectorAll('div, section, a').forEach(function(el) {
+var txt = (el.textContent || '').trim();
+if (txt.indexOf('Записаться на программу дополнительного образования') !== -1 && txt.length < 120) {
+var box = el;
+for (var i = 0; i < 4 && box; i++) {
+if (!isRootOrUnsafe(box) && box.offsetHeight >= 50 && box.offsetHeight <= 480 && box.querySelector('a, button')) {
+while (box.parentElement && !isRootOrUnsafe(box.parentElement) && box.parentElement.children.length === 1) {
+box = box.parentElement;
+}
+box.classList.add('nd-hidden-block');
+compactAncestors(box, 5);
+break;
+}
+box = box.parentElement;
+}
+}
+});
+// 4. Карточки сертификатов -> 3 в ряд
+var certsGrid = null;
+var elCert1 = null;
+var elCert2 = null;
+document.querySelectorAll('a, div, h2, h3, p, span').forEach(function(el) {
+var t = (el.textContent || '').replace(/\s+/g, ' ').trim();
+if (t.indexOf('Что такое сертификат') !== -1 && t.length < 60) {
+if (!elCert1 || el.textContent.length < elCert1.textContent.length) elCert1 = el;
+}
+if (t.indexOf('Как получить сертификат') !== -1 && t.length < 60) {
+if (!elCert2 || el.textContent.length < elCert2.textContent.length) elCert2 = el;
+}
+});
+if (elCert1 && elCert2) {
+certsGrid = findCommonAncestor(elCert1, elCert2);
+if (certsGrid && certsGrid.children.length >= 3) {
+certsGrid.classList.add('nd-grid-3-certs');
+compactAncestors(certsGrid, 5);
+Array.prototype.forEach.call(certsGrid.children, function(card) {
+fixCertCardInternalLayout(card);
+});
+}
+}
+// 5. Блоки "Наши контакты", "Часто задаваемые вопросы", "Информация о работе навигатора" -> 3 в ряд
+var infoGrid = null;
+var infoTitles = ['Наши контакты', 'Часто задаваемые вопросы', 'Информация о работе навигатора'];
+infoTitles.forEach(function(title) {
+document.querySelectorAll('a, div, span').forEach(function(el) {
+if (el.textContent && el.textContent.indexOf(title) !== -1 && el.textContent.length < 100) {
+var grid = findGridContainer(el, 3, 3);
+if (grid) {
+grid.classList.add('nd-grid-3');
+if (!infoGrid) infoGrid = grid;
+compactAncestors(grid, 5);
+}
+}
+});
+});
+document.querySelectorAll('.nd-grid-3 *').forEach(function(el) {
+var norm = (el.textContent || '').replace(/\s+/g, ' ').trim();
+if (el.children.length === 0 && norm.indexOf('Информация о работе навигатора') !== -1 && norm.indexOf('дополнительного') !== -1) {
+el.textContent = 'Информация о работе навигатора';
+}
+});
+// 6. Блок поиска ("Начните вводить..." сверху на всю ширину + кнопки "в картотеке" / "на карте" снизу в 1 строку)
+// И ставим его ВЫШЕ ряда карточек infoGrid, убирая пустой белый блок сверху!
 var btnKarto = null;
 var btnMap = null;
 document.querySelectorAll('a, button').forEach(function(el) {
@@ -941,84 +1025,21 @@ searchBox = searchBox.parentElement;
 }
 searchBox.classList.add('nd-search-hero-box');
 compactAncestors(searchBox, 5);
-var sectionsHost = searchBox.parentElement;
-if (sectionsHost && !isRootOrUnsafe(sectionsHost) && !sectionsHost.querySelector('footer, .nd-footer-root')) {
-if (sectionsHost.firstElementChild !== searchBox) {
-sectionsHost.insertBefore(searchBox, sectionsHost.firstElementChild);
+// Находим общий контейнер между блоком поиска и карточками (infoGrid),
+// чтобы поставить блок поиска строго первым перед карточками и скрыть пустые обёртки перед ним!
+var homeContainer = infoGrid ? findCommonAncestor(searchBox, infoGrid) : searchBox.parentElement;
+if (homeContainer && !isRootOrUnsafe(homeContainer)) {
+var searchTopChild = searchBox;
+while (searchTopChild.parentElement && searchTopChild.parentElement !== homeContainer) {
+searchTopChild = searchTopChild.parentElement;
+}
+if (searchTopChild && searchTopChild.parentElement === homeContainer) {
+if (homeContainer.firstElementChild !== searchTopChild) {
+homeContainer.insertBefore(searchTopChild, homeContainer.firstElementChild);
 }
 }
 }
-// 3. Скрываем ТОЛЬКО саму сетку карточек направлений деятельности (без подъёма по parentElement!)
-var elArt = null;
-var elSport = null;
-document.querySelectorAll('a, div, span, p, h2, h3, h4').forEach(function(el) {
-var t = (el.textContent || '').trim();
-if (t === 'Художественная') elArt = el;
-if (t === 'Физкультурно-спортивная' || t === 'Физкультурно-спортивное') elSport = el;
-});
-if (elArt && elSport) {
-var dirsGrid = findCommonAncestor(elArt, elSport);
-if (dirsGrid && dirsGrid.children.length >= 2 && !dirsGrid.querySelector('input') && dirsGrid.textContent.indexOf('Наши контакты') === -1) {
-dirsGrid.classList.add('nd-hidden-dirs');
-compactAncestors(dirsGrid, 4);
 }
-}
-// 4. Скрываем ТОЛЬКО сам синий баннер "Записаться на программу дополнительного образования"
-document.querySelectorAll('div, section, a').forEach(function(el) {
-var txt = (el.textContent || '').trim();
-if (txt.indexOf('Записаться на программу дополнительного образования') !== -1 && txt.length < 120) {
-var box = el;
-for (var i = 0; i < 4 && box; i++) {
-if (!isRootOrUnsafe(box) && box.offsetHeight >= 60 && box.offsetHeight <= 480 && box.querySelector('a, button') && !box.querySelector('input') && box.textContent.indexOf('Наши контакты') === -1) {
-box.classList.add('nd-hidden-block');
-compactAncestors(box, 4);
-break;
-}
-box = box.parentElement;
-}
-}
-});
-// 5. Карточки сертификатов -> 3 в ряд
-var elCert1 = null;
-var elCert2 = null;
-document.querySelectorAll('a, div, h2, h3, p, span').forEach(function(el) {
-var t = (el.textContent || '').replace(/\s+/g, ' ').trim();
-if (t.indexOf('Что такое сертификат') !== -1 && t.length < 60) {
-if (!elCert1 || el.textContent.length < elCert1.textContent.length) elCert1 = el;
-}
-if (t.indexOf('Как получить сертификат') !== -1 && t.length < 60) {
-if (!elCert2 || el.textContent.length < elCert2.textContent.length) elCert2 = el;
-}
-});
-if (elCert1 && elCert2) {
-var certsGrid = findCommonAncestor(elCert1, elCert2);
-if (certsGrid && certsGrid.children.length >= 3) {
-certsGrid.classList.add('nd-grid-3-certs');
-compactAncestors(certsGrid, 5);
-Array.prototype.forEach.call(certsGrid.children, function(card) {
-fixCertCardInternalLayout(card);
-});
-}
-}
-// 6. Блоки "Наши контакты", "Часто задаваемые вопросы", "Информация о работе навигатора" -> 3 в ряд
-var infoTitles = ['Наши контакты', 'Часто задаваемые вопросы', 'Информация о работе навигатора'];
-infoTitles.forEach(function(title) {
-document.querySelectorAll('a, div, span').forEach(function(el) {
-if (el.textContent && el.textContent.indexOf(title) !== -1 && el.textContent.length < 100) {
-var grid = findGridContainer(el, 3, 3);
-if (grid) {
-grid.classList.add('nd-grid-3');
-compactAncestors(grid, 5);
-}
-}
-});
-});
-document.querySelectorAll('.nd-grid-3 *').forEach(function(el) {
-var norm = (el.textContent || '').replace(/\s+/g, ' ').trim();
-if (el.children.length === 0 && norm.indexOf('Информация о работе навигатора') !== -1 && norm.indexOf('дополнительного') !== -1) {
-el.textContent = 'Информация о работе навигатора';
-}
-});
 // 7. Страница статьи / новости (/blog/item/...)
 var elNews1 = null;
 var elNews2 = null;
@@ -1029,7 +1050,10 @@ if (t === 'Архив новостей' && el.children.length === 0) elNews2 = e
 });
 if (elNews1 && elNews2) {
 var newsSidebar = findCommonAncestor(elNews1, elNews2);
-if (newsSidebar && !isRootOrUnsafe(newsSidebar) && newsSidebar.textContent.indexOf('Дата создания:') === -1) {
+if (newsSidebar && !isRootOrUnsafe(newsSidebar)) {
+while (newsSidebar.parentElement && !isRootOrUnsafe(newsSidebar.parentElement) && newsSidebar.parentElement.children.length === 1) {
+newsSidebar = newsSidebar.parentElement;
+}
 newsSidebar.classList.add('nd-hidden-block');
 compactAncestors(newsSidebar, 4);
 }
@@ -1107,7 +1131,18 @@ el.classList.add('nd-scroll-top-btn');
 }
 }
 });
-// 10. Плитки в Личном кабинете -> 3 в ряд
+// 10. Пустые блоки-распорки (включая любые белые обёртки высотой > 8px без текста и картинок)
+document.querySelectorAll('div, section').forEach(function(d) {
+if (isRootOrUnsafe(d)) return;
+if (d.classList.contains('nd-scroll-top-btn') || d.closest('.nd-scroll-top-btn')) return;
+if ((d.innerText || '').trim() === '' && !d.querySelector('img, svg, input, iframe, canvas, video') && d.offsetHeight > 8) {
+var bg = window.getComputedStyle(d).backgroundImage;
+if (!bg || bg === 'none') {
+d.classList.add('nd-empty-spacer');
+}
+}
+});
+// 11. Плитки в Личном кабинете -> 3 в ряд
 if (window.location.pathname.indexOf('/acc') !== -1) {
 var cabinetTiles = ['Профиль', 'Дети', 'Сертификаты', 'Заявки', 'Избранное', 'Инвентаризация', 'Мои программы', 'Журналы ДО'];
 cabinetTiles.forEach(function(title) {
@@ -1122,7 +1157,7 @@ grid.classList.add('nd-grid-3');
 });
 });
 }
-// 11. Кнопки над таблицами
+// 12. Кнопки над таблицами
 document.querySelectorAll('a, button').forEach(function(btn) {
 if (btn.textContent && (btn.textContent.indexOf('Добавить учащегося') !== -1 || btn.textContent.indexOf('Предоставить доступ') !== -1)) {
 if (btn.parentElement && !isRootOrUnsafe(btn.parentElement)) {
