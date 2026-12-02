@@ -174,7 +174,7 @@ class WebViewerController extends GetxController {
   }
   meta.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes');
 
-  var styleId = 'navigator-do-mobile-fix-v17';
+  var styleId = 'navigator-do-mobile-fix-v18';
   [
     'navigator-do-mobile-fix-v4',
     'navigator-do-mobile-fix-v5',
@@ -188,7 +188,8 @@ class WebViewerController extends GetxController {
     'navigator-do-mobile-fix-v13',
     'navigator-do-mobile-fix-v14',
     'navigator-do-mobile-fix-v15',
-    'navigator-do-mobile-fix-v16'
+    'navigator-do-mobile-fix-v16',
+    'navigator-do-mobile-fix-v17'
   ].forEach(function(id) {
     var old = document.getElementById(id);
     if (old) old.remove();
@@ -204,6 +205,7 @@ class WebViewerController extends GetxController {
         -webkit-text-size-adjust: 100% !important;
         margin: 0 !important;
         padding: 0 !important;
+        min-height: 100vh !important;
       }
 
       *, *::before, *::after {
@@ -296,8 +298,8 @@ class WebViewerController extends GetxController {
       [class*="menu-btn"],
       [class*="hamburger"] {
         min-width: 34px !important;
-        min-height: 34px !important;
-        width: 34px !important;
+min-height: 34px !important;
+width: 34px !important;
 height: 34px !important;
 padding: 4px !important;
 margin: 0 !important;
@@ -331,7 +333,7 @@ nav button i,
 transform: scale(1.35) !important;
 font-size: 20px !important;
 }
-/* 2. Скрываем направления деятельности, боковое меню новостей и пустые распорки */
+/* 2. Скрываем направления деятельности, синий баннер "Записаться...", боковое меню новостей и пустые распорки */
 .nd-hidden-dirs,
 .nd-hidden-block,
 .nd-empty-spacer {
@@ -341,58 +343,70 @@ min-height: 0 !important;
 margin: 0 !important;
 padding: 0 !important;
 }
-/* 3. Полное удаление пустых расстояний между блоками */
-#app, #root, #__nuxt, #__next, main, .v-main, .v-main__wrap, section, .section, .container, .container-fluid, .wrapper, .nd-compact-section {
-min-height: 0 !important;
-height: auto !important;
-}
-#app > div, main, .v-main, .v-main__wrap {
-padding-top: 0 !important;
-padding-bottom: 0 !important;
-margin-top: 0 !important;
-margin-bottom: 0 !important;
+/* 3. Растягиваем контент на весь экран, чтобы внизу не было пустого пространства */
+.nd-full-page-shell {
+min-height: calc(100vh - 38px) !important;
+display: flex !important;
+flex-direction: column !important;
+justify-content: space-between !important;
 }
 main > div, .v-main__wrap > div, section, .section, .nd-compact-section {
-padding-top: 2px !important;
-padding-bottom: 2px !important;
+padding-top: 3px !important;
+padding-bottom: 3px !important;
 margin-top: 0 !important;
-margin-bottom: 4px !important;
-row-gap: 4px !important;
+margin-bottom: 6px !important;
 }
 header + *, nav + *, .nd-header-root + * {
 margin-top: 0 !important;
-padding-top: 2px !important;
+padding-top: 4px !important;
 }
-/* 4. Контейнер секций главной страницы (чтобы order: -10 всегда поднимал поиск наверх) */
 .nd-home-sections-host {
 display: flex !important;
 flex-direction: column !important;
+flex: 1 1 auto !important;
+justify-content: space-between !important;
+gap: 8px !important;
 width: 100% !important;
 }
-/* Верхний блок поиска ("Начните вводить программу..." + "в картотеке" / "на карте") */
+/* 4. Верхний блок поиска: поле поиска на всю ширину сверху, кнопки "в картотеке" и "на карте" в 1 строку снизу */
 .nd-search-hero-box {
 order: -10 !important;
-padding: 8px 10px !important;
-margin-top: 0 !important;
-margin-bottom: 5px !important;
+padding: 12px 12px !important;
+margin: 0 !important;
 min-height: 0 !important;
 height: auto !important;
-border-radius: 12px !important;
+border-radius: 14px !important;
 display: flex !important;
 flex-direction: column !important;
-gap: 6px !important;
+gap: 10px !important;
 width: 100% !important;
 }
 .nd-search-hero-box * {
 min-height: 0 !important;
 }
+.nd-search-inner-grid {
+display: grid !important;
+grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+gap: 8px !important;
+width: 100% !important;
+margin: 0 !important;
+padding: 0 !important;
+}
+.nd-search-input-cell {
+grid-column: 1 / -1 !important;
+width: 100% !important;
+max-width: 100% !important;
+margin: 0 !important;
+padding: 0 !important;
+}
 .nd-search-hero-box .v-input,
 .nd-search-hero-box .v-input__control,
 .nd-search-hero-box .v-input__slot,
 .nd-search-hero-box .v-text-field__slot {
-min-height: 32px !important;
-height: 32px !important;
-max-height: 32px !important;
+min-height: 38px !important;
+height: 38px !important;
+max-height: 38px !important;
+width: 100% !important;
 margin: 0 !important;
 padding-top: 0 !important;
 padding-bottom: 0 !important;
@@ -402,32 +416,34 @@ display: none !important;
 }
 .nd-search-hero-box input,
 input.nd-search-input-field {
-height: 32px !important;
-min-height: 32px !important;
-max-height: 32px !important;
-font-size: 11px !important;
-line-height: 32px !important;
-padding: 0 32px 0 10px !important;
-border-radius: 8px !important;
+height: 38px !important;
+min-height: 38px !important;
+max-height: 38px !important;
+font-size: 11.5px !important;
+line-height: 38px !important;
+padding: 0 34px 0 12px !important;
+border-radius: 10px !important;
 margin: 0 !important;
 width: 100% !important;
+max-width: 100% !important;
 text-overflow: ellipsis !important;
 }
 .nd-search-hero-box input::placeholder,
 input.nd-search-input-field::placeholder {
-font-size: 10.5px !important;
+font-size: 11px !important;
 opacity: 0.85 !important;
 }
 .nd-search-hero-box svg,
 .nd-search-hero-box img {
-max-width: 16px !important;
-max-height: 16px !important;
+max-width: 18px !important;
+max-height: 18px !important;
 }
-/* Кнопки "в картотеке" и "на карте" — компактные 2 в ряд под размер остальных блоков */
+/* Кнопки "в картотеке" и "на карте" — в одной строке 2 в ряд */
 .nd-search-btns-row {
+grid-column: 1 / -1 !important;
 display: grid !important;
 grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-gap: 6px !important;
+gap: 8px !important;
 width: 100% !important;
 margin: 0 !important;
 padding: 0 !important;
@@ -437,23 +453,23 @@ padding: 0 !important;
 width: 100% !important;
 max-width: 100% !important;
 min-width: 0 !important;
-height: 30px !important;
-min-height: 30px !important;
-max-height: 30px !important;
-padding: 3px 8px !important;
+height: 36px !important;
+min-height: 36px !important;
+max-height: 36px !important;
+padding: 4px 8px !important;
 margin: 0 !important;
-border-radius: 8px !important;
-font-size: 11px !important;
-line-height: 1.1 !important;
+border-radius: 10px !important;
+font-size: 12px !important;
+line-height: 1.15 !important;
 display: inline-flex !important;
 align-items: center !important;
 justify-content: center !important;
-gap: 5px !important;
+gap: 6px !important;
 }
 .nd-search-btns-row *,
 .nd-search-btn-item * {
-font-size: 11px !important;
-line-height: 1.1 !important;
+font-size: 12px !important;
+line-height: 1.15 !important;
 margin: 0 !important;
 padding: 0 !important;
 }
@@ -461,12 +477,152 @@ padding: 0 !important;
 .nd-search-btns-row img,
 .nd-search-btn-item svg,
 .nd-search-btn-item img {
-width: 14px !important;
-height: 14px !important;
-max-width: 14px !important;
-max-height: 14px !important;
+width: 15px !important;
+height: 15px !important;
+max-width: 15px !important;
+max-height: 15px !important;
 }
-/* 5. Адаптация страницы статьи / новости (/blog/item/...) */
+/* 5. Объединённый блок из 6 карточек (3x2): Контакты/Вопросы/Информация + 3 карточки сертификатов /
+.nd-unified-cards-grid {
+display: grid !important;
+grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+gap: 8px !important;
+width: 100% !important;
+flex: 1 1 auto !important;
+align-content: stretch !important;
+margin: 0 !important;
+padding: 2px 0 !important;
+}
+.nd-unified-cards-grid > * {
+width: 100% !important;
+max-width: 100% !important;
+min-width: 0 !important;
+flex: none !important;
+margin: 0 !important;
+padding: 10px 7px 8px 7px !important;
+min-height: 105px !important;
+height: 100% !important;
+border-radius: 12px !important;
+display: flex !important;
+flex-direction: column !important;
+justify-content: space-between !important;
+align-items: stretch !important;
+gap: 6px !important;
+overflow: hidden !important;
+position: relative !important;
+background-position: right 6px bottom 6px !important;
+background-size: 28px auto !important;
+background-repeat: no-repeat !important;
+}
+.nd-unified-cards-grid > * > a,
+.nd-unified-cards-grid > * > div {
+width: 100% !important;
+height: 100% !important;
+min-height: 85px !important;
+margin: 0 !important;
+padding: 0 !important;
+display: flex !important;
+flex-direction: column !important;
+justify-content: space-between !important;
+align-items: stretch !important;
+gap: 4px !important;
+position: static !important;
+background-position: right bottom !important;
+background-size: 28px auto !important;
+background-repeat: no-repeat !important;
+}
+/ Верхние 3 карточки (Контакты / Вопросы / Информация) /
+.nd-unified-cards-grid .nd-info-card-item,
+.nd-unified-cards-grid .nd-info-card-item > a,
+.nd-unified-cards-grid .nd-info-card-item > div {
+align-items: center !important;
+justify-content: center !important;
+text-align: center !important;
+}
+.nd-unified-cards-grid .nd-info-card-item * {
+font-size: 10px !important;
+font-weight: 400 !important;
+line-height: 1.18 !important;
+word-break: normal !important;
+overflow-wrap: break-word !important;
+hyphens: auto !important;
+margin: 0 !important;
+padding: 0 !important;
+}
+.nd-unified-cards-grid .nd-info-card-item img,
+.nd-unified-cards-grid .nd-info-card-item svg {
+max-width: 18px !important;
+max-height: 18px !important;
+margin-top: 4px !important;
+}
+/ Нижние 3 карточки (Сертификаты) */
+.nd-unified-cards-grid .nd-cert-text {
+position: relative !important;
+z-index: 3 !important;
+font-size: 10px !important;
+line-height: 1.18 !important;
+font-weight: 400 !important;
+text-align: left !important;
+margin: 0 !important;
+padding: 0 !important;
+width: 100% !important;
+max-width: 100% !important;
+word-break: normal !important;
+overflow-wrap: break-word !important;
+order: -1 !important;
+}
+.nd-unified-cards-grid .nd-cert-icons-row {
+display: flex !important;
+flex-direction: row !important;
+align-items: center !important;
+justify-content: flex-end !important;
+gap: 4px !important;
+width: 100% !important;
+min-height: 22px !important;
+margin-top: auto !important;
+position: static !important;
+z-index: 1 !important;
+}
+.nd-unified-cards-grid .nd-cert-icons-row img,
+.nd-unified-cards-grid .nd-cert-icons-row svg {
+position: static !important;
+inset: auto !important;
+transform: none !important;
+max-width: 22px !important;
+max-height: 22px !important;
+width: auto !important;
+height: auto !important;
+object-fit: contain !important;
+margin: 0 !important;
+flex-shrink: 1 !important;
+}
+/* Сетка 3 в ряд для личного кабинета */
+.nd-grid-3 {
+display: grid !important;
+grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+gap: 6px !important;
+width: 100% !important;
+margin: 0 0 6px 0 !important;
+}
+.nd-grid-3 > * {
+width: 100% !important;
+max-width: 100% !important;
+min-width: 0 !important;
+margin: 0 !important;
+padding: 8px 5px !important;
+min-height: 70px !important;
+display: flex !important;
+flex-direction: column !important;
+align-items: center !important;
+justify-content: center !important;
+text-align: center !important;
+}
+.nd-grid-3 * {
+font-size: 10px !important;
+font-weight: 400 !important;
+line-height: 1.15 !important;
+}
+/* Адаптация страницы статьи / новости (/blog/item/...) */
 .nd-breadcrumb-row {
 display: flex !important;
 flex-direction: row !important;
@@ -542,7 +698,7 @@ white-space: normal !important;
 height: auto !important;
 font-size: 13px !important;
 }
-/* Круглая кнопка "Наверх" справа снизу с тенью (объёмом) */
+/* Круглая кнопка "Наверх" справа снизу с тенью */
 .nd-scroll-top-btn,
 .nd-scroll-top-btn button,
 .nd-scroll-top-btn a {
@@ -574,176 +730,11 @@ textarea {
 max-width: 100% !important;
 font-size: 16px !important;
 }
-/* Карточки "Наши контакты / Часто задаваемые вопросы / Информация о работе навигатора" */
-.nd-grid-3 {
-display: grid !important;
-grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-gap: 6px !important;
-width: 100% !important;
-margin-top: 0 !important;
-margin-bottom: 5px !important;
-}
-.nd-grid-3 > * {
-width: 100% !important;
-max-width: 100% !important;
-min-width: 0 !important;
-margin: 0 !important;
-padding: 7px 5px !important;
-min-height: 66px !important;
-height: auto !important;
-display: flex !important;
-flex-direction: column !important;
-align-items: center !important;
-justify-content: center !important;
-gap: 4px !important;
-text-align: center !important;
-}
-.nd-grid-3 * {
-font-size: 9.5px !important;
-font-weight: 400 !important;
-line-height: 1.15 !important;
-word-break: normal !important;
-overflow-wrap: break-word !important;
-hyphens: auto !important;
-margin: 0 !important;
-padding-top: 0 !important;
-padding-bottom: 0 !important;
-}
-.nd-grid-3 > * img, .nd-grid-3 > * svg {
-max-width: 16px !important;
-max-height: 16px !important;
-margin-top: 2px !important;
-}
-/* Карточки сертификатов: 3 в ряд */
-.nd-grid-3-certs {
-display: grid !important;
-grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-gap: 6px !important;
-width: 100% !important;
-margin-top: 0 !important;
-margin-bottom: 5px !important;
-}
-.nd-grid-3-certs > * {
-width: 100% !important;
-max-width: 100% !important;
-min-width: 0 !important;
-flex: none !important;
-margin: 0 !important;
-padding: 6px 6px 5px 6px !important;
-min-height: 64px !important;
-height: auto !important;
-border-radius: 12px !important;
-display: flex !important;
-flex-direction: column !important;
-justify-content: flex-start !important;
-align-items: stretch !important;
-gap: 3px !important;
-overflow: hidden !important;
-position: relative !important;
-background-position: right 4px bottom 4px !important;
-background-size: 24px auto !important;
-background-repeat: no-repeat !important;
-}
-.nd-grid-3-certs > * > a,
-.nd-grid-3-certs > * > div {
-width: 100% !important;
-height: auto !important;
-min-height: 52px !important;
-margin: 0 !important;
-padding: 0 !important;
-display: flex !important;
-flex-direction: column !important;
-justify-content: flex-start !important;
-align-items: stretch !important;
-gap: 3px !important;
-position: static !important;
-background-position: right bottom !important;
-background-size: 24px auto !important;
-background-repeat: no-repeat !important;
-}
-.nd-grid-3-certs .nd-cert-text {
-position: relative !important;
-z-index: 3 !important;
-font-size: 9.5px !important;
-line-height: 1.15 !important;
-font-weight: 400 !important;
-text-align: left !important;
-margin: 0 !important;
-padding: 0 !important;
-width: 100% !important;
-max-width: 100% !important;
-word-break: normal !important;
-overflow-wrap: break-word !important;
-order: -1 !important;
-}
-.nd-grid-3-certs .nd-cert-icons-row {
-display: flex !important;
-flex-direction: row !important;
-align-items: center !important;
-justify-content: flex-end !important;
-gap: 3px !important;
-width: 100% !important;
-min-height: 18px !important;
-margin-top: 2px !important;
-position: static !important;
-z-index: 1 !important;
-}
-.nd-grid-3-certs img,
-.nd-grid-3-certs svg {
-position: static !important;
-inset: auto !important;
-top: auto !important;
-left: auto !important;
-right: auto !important;
-bottom: auto !important;
-transform: none !important;
-max-width: 18px !important;
-max-height: 18px !important;
-width: auto !important;
-height: auto !important;
-object-fit: contain !important;
-margin: 0 !important;
-flex-shrink: 1 !important;
-}
-/* Синий баннер "Записаться на программу" */
-.nd-banner-compact {
-padding: 11px 16px !important;
-min-height: auto !important;
-height: auto !important;
-border-radius: 14px !important;
-margin-top: 0 !important;
-margin-bottom: 4px !important;
-display: flex !important;
-flex-direction: column !important;
-align-items: flex-start !important;
-justify-content: center !important;
-gap: 7px !important;
-}
-.nd-banner-compact h1,
-.nd-banner-compact h2,
-.nd-banner-compact h3,
-.nd-banner-compact p,
-.nd-banner-compact div,
-.nd-banner-compact span {
-font-size: 13.5px !important;
-line-height: 1.25 !important;
-margin: 0 !important;
-padding: 0 !important;
-max-width: 100% !important;
-}
-.nd-banner-compact a,
-.nd-banner-compact button {
-padding: 5px 14px !important;
-font-size: 12px !important;
-border-radius: 8px !important;
-margin: 0 !important;
-min-height: 0 !important;
-}
-/* Подвал: плотный межстрочный интервал у заголовка и 1 строка для копирайта и почт без пустоты снизу */
+/* Подвал: прижат к самому низу экрана */
 footer, .footer, .nd-footer-root {
-padding-top: 4px !important;
-padding-bottom: 6px !important;
-margin-top: 2px !important;
+padding-top: 6px !important;
+padding-bottom: 8px !important;
+margin-top: auto !important;
 margin-bottom: 0 !important;
 min-height: 0 !important;
 height: auto !important;
@@ -890,7 +881,7 @@ block.classList.add('nd-header-root');
 }
 }
 });
-// 2. Блок поиска ("Начните вводить..." + "в картотеке" / "на карте") -> уменьшаем и ставим САМЫМ ВЕРХНИМ
+// 2. Блок поиска ("Начните вводить..." сверху на всю ширину + кнопки "в картотеке" / "на карте" снизу в 1 строку)
 var btnKarto = null;
 var btnMap = null;
 document.querySelectorAll('a, button').forEach(function(el) {
@@ -931,7 +922,18 @@ if (btnMap) btnMap.classList.add('nd-search-btn-item');
 if (btnKarto && btnMap) {
 var btnsRow = findCommonAncestor(btnKarto, btnMap);
 if (btnsRow && btnsRow.children.length >= 2) {
+if (searchInput && btnsRow.contains(searchInput)) {
+btnsRow.classList.add('nd-search-inner-grid');
+var inputCell = searchInput;
+while (inputCell.parentElement && inputCell.parentElement !== btnsRow) {
+inputCell = inputCell.parentElement;
+}
+if (inputCell && inputCell.parentElement === btnsRow) {
+inputCell.classList.add('nd-search-input-cell');
+}
+} else {
 btnsRow.classList.add('nd-search-btns-row');
+}
 }
 }
 var searchBox = null;
@@ -949,7 +951,6 @@ searchBox = searchBox.parentElement;
 }
 searchBox.classList.add('nd-search-hero-box');
 compactAncestors(searchBox, 6);
-// Поднимаем до уровня списка секций главной страницы и ставим первым (и через flex order, и через DOM)
 var topSection = searchBox;
 var sectionsHost = topSection.parentElement;
 while (sectionsHost && !isRootOrUnsafe(sectionsHost) && sectionsHost.children.length < 3) {
@@ -964,7 +965,7 @@ sectionsHost.insertBefore(topSection, sectionsHost.firstElementChild);
 }
 }
 }
-// 3. Скрываем блоки направлений деятельности и их пустую обёртку
+// 3. Скрываем блоки направлений деятельности
 var elArt = null;
 var elSport = null;
 document.querySelectorAll('a, div, span, p, h2, h3, h4').forEach(function(el) {
@@ -984,14 +985,17 @@ dirsGrid.classList.add('nd-hidden-dirs');
 compactAncestors(outer, 5);
 }
 }
-// 4. Синий баннер "Записаться на программу дополнительного образования"
+// 4. Скрываем синий баннер "Записаться на программу дополнительного образования"
 document.querySelectorAll('div, section, a').forEach(function(el) {
 var txt = (el.textContent || '').trim();
 if (txt.indexOf('Записаться на программу дополнительного образования') !== -1 && txt.length < 120) {
 var box = el;
 for (var i = 0; i < 4 && box; i++) {
-if (!isRootOrUnsafe(box) && box.offsetHeight >= 75 && box.offsetHeight <= 480 && box.querySelector('a, button')) {
-box.classList.add('nd-banner-compact');
+if (!isRootOrUnsafe(box) && box.offsetHeight >= 60 && box.offsetHeight <= 480 && box.querySelector('a, button')) {
+while (box.parentElement && !isRootOrUnsafe(box.parentElement) && box.parentElement.children.length === 1) {
+box = box.parentElement;
+}
+box.classList.add('nd-hidden-block');
 compactAncestors(box, 6);
 break;
 }
@@ -999,7 +1003,18 @@ box = box.parentElement;
 }
 }
 });
-// 5. Карточки сертификатов -> 3 в ряд
+// 5. Объединяем два ряда карточек (Контакты/Вопросы/Информация + 3 карточки сертификатов) в единый блок 3x2
+var infoGrid = null;
+var infoTitles = ['Наши контакты', 'Часто задаваемые вопросы', 'Информация о работе навигатора'];
+infoTitles.forEach(function(title) {
+document.querySelectorAll('a, div, span').forEach(function(el) {
+if (!infoGrid && el.textContent && el.textContent.indexOf(title) !== -1 && el.textContent.length < 100) {
+var grid = findGridContainer(el, 3, 3);
+if (grid) infoGrid = grid;
+}
+});
+});
+var certsGrid = null;
 var elCert1 = null;
 var elCert2 = null;
 document.querySelectorAll('a, div, h2, h3, p, span').forEach(function(el) {
@@ -1012,35 +1027,37 @@ if (!elCert2 || el.textContent.length < elCert2.textContent.length) elCert2 = el
 }
 });
 if (elCert1 && elCert2) {
-var certsGrid = findCommonAncestor(elCert1, elCert2);
-if (certsGrid && certsGrid.children.length >= 3) {
-certsGrid.classList.add('nd-grid-3-certs');
-compactAncestors(certsGrid, 6);
-Array.prototype.forEach.call(certsGrid.children, function(card) {
+certsGrid = findCommonAncestor(elCert1, elCert2);
+}
+if (infoGrid && certsGrid && infoGrid !== certsGrid) {
+infoGrid.classList.add('nd-unified-cards-grid');
+compactAncestors(infoGrid, 6);
+Array.prototype.forEach.call(infoGrid.children, function(card) {
+card.classList.add('nd-info-card-item');
+});
+var certCards = Array.prototype.slice.call(certsGrid.children);
+certCards.forEach(function(card) {
 fixCertCardInternalLayout(card);
+infoGrid.appendChild(card);
+});
+var oldCertsOuter = certsGrid;
+while (oldCertsOuter.parentElement && !isRootOrUnsafe(oldCertsOuter.parentElement) && oldCertsOuter.parentElement.children.length === 1) {
+oldCertsOuter = oldCertsOuter.parentElement;
+}
+oldCertsOuter.classList.add('nd-hidden-block');
+} else if (infoGrid) {
+infoGrid.classList.add('nd-unified-cards-grid');
+Array.prototype.forEach.call(infoGrid.children, function(card) {
+card.classList.add('nd-info-card-item');
 });
 }
-}
-// 6. Блоки "Наши контакты", "Часто задаваемые вопросы", "Информация о работе навигатора" -> 3 в ряд + сокращаем текст
-var infoTitles = ['Наши контакты', 'Часто задаваемые вопросы', 'Информация о работе навигатора'];
-infoTitles.forEach(function(title) {
-document.querySelectorAll('a, div, span').forEach(function(el) {
-if (el.textContent && el.textContent.indexOf(title) !== -1 && el.textContent.length < 100) {
-var grid = findGridContainer(el, 3, 3);
-if (grid) {
-grid.classList.add('nd-grid-3');
-compactAncestors(grid, 6);
-}
-}
-});
-});
-document.querySelectorAll('.nd-grid-3 *').forEach(function(el) {
+document.querySelectorAll('.nd-unified-cards-grid *').forEach(function(el) {
 var norm = (el.textContent || '').replace(/\s+/g, ' ').trim();
 if (el.children.length === 0 && norm.indexOf('Информация о работе навигатора') !== -1 && norm.indexOf('дополнительного') !== -1) {
 el.textContent = 'Информация о работе навигатора';
 }
 });
-// 7. Страница статьи / новости (/blog/item/...):
+// 6. Страница статьи / новости (/blog/item/...)
 var elNews1 = null;
 var elNews2 = null;
 document.querySelectorAll('a, div, span, li').forEach(function(el) {
@@ -1088,7 +1105,7 @@ compactAncestors(card, 4);
 }
 }
 });
-// 8. Подвал
+// 7. Подвал + растягивание обёртки страницы на весь экран без пустоты снизу
 var elCopy = null;
 var elMail1 = null;
 document.querySelectorAll('div, p, span, a').forEach(function(el) {
@@ -1115,13 +1132,17 @@ while (titleBox.parentElement && !isRootOrUnsafe(titleBox.parentElement) && titl
 titleBox = titleBox.parentElement;
 }
 titleBox.classList.add('nd-footer-title-box');
-if (titleBox.parentElement) {
-titleBox.parentElement.classList.add('nd-footer-root');
+var footerRoot = titleBox.parentElement;
+if (footerRoot && !isRootOrUnsafe(footerRoot)) {
+footerRoot.classList.add('nd-footer-root');
+if (footerRoot.parentElement && !isRootOrUnsafe(footerRoot.parentElement)) {
+footerRoot.parentElement.classList.add('nd-full-page-shell');
+}
 }
 compactAncestors(titleBox, 4);
 }
 });
-// 9. Фиксированная кнопка "Наверх"
+// 8. Фиксированная кнопка "Наверх"
 document.querySelectorAll('button, a, div').forEach(function(el) {
 var st = window.getComputedStyle(el);
 if (st.position === 'fixed') {
@@ -1131,7 +1152,7 @@ el.classList.add('nd-scroll-top-btn');
 }
 }
 });
-// 10. Пустые блоки-распорки
+// 9. Пустые блоки-распорки
 document.querySelectorAll('div, section').forEach(function(d) {
 if (isRootOrUnsafe(d)) return;
 if (d.classList.contains('nd-scroll-top-btn') || d.closest('.nd-scroll-top-btn')) return;
@@ -1142,7 +1163,7 @@ d.classList.add('nd-empty-spacer');
 }
 }
 });
-// 11. Плитки в Личном кабинете -> 3 в ряд
+// 10. Плитки в Личном кабинете -> 3 в ряд
 if (window.location.pathname.indexOf('/acc') !== -1) {
 var cabinetTiles = ['Профиль', 'Дети', 'Сертификаты', 'Заявки', 'Избранное', 'Инвентаризация', 'Мои программы', 'Журналы ДО'];
 cabinetTiles.forEach(function(title) {
@@ -1157,7 +1178,7 @@ grid.classList.add('nd-grid-3');
 });
 });
 }
-// 12. Кнопки над таблицами
+// 11. Кнопки над таблицами
 document.querySelectorAll('a, button').forEach(function(btn) {
 if (btn.textContent && (btn.textContent.indexOf('Добавить учащегося') !== -1 || btn.textContent.indexOf('Предоставить доступ') !== -1)) {
 if (btn.parentElement && !isRootOrUnsafe(btn.parentElement)) {
