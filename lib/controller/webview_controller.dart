@@ -174,7 +174,7 @@ class WebViewerController extends GetxController {
   }
   meta.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes');
 
-  var styleId = 'navigator-do-mobile-fix-v18';
+  var styleId = 'navigator-do-mobile-fix-v19';
   [
     'navigator-do-mobile-fix-v4',
     'navigator-do-mobile-fix-v5',
@@ -189,7 +189,8 @@ class WebViewerController extends GetxController {
     'navigator-do-mobile-fix-v14',
     'navigator-do-mobile-fix-v15',
     'navigator-do-mobile-fix-v16',
-    'navigator-do-mobile-fix-v17'
+    'navigator-do-mobile-fix-v17',
+    'navigator-do-mobile-fix-v18'
   ].forEach(function(id) {
     var old = document.getElementById(id);
     if (old) old.remove();
@@ -205,7 +206,6 @@ class WebViewerController extends GetxController {
         -webkit-text-size-adjust: 100% !important;
         margin: 0 !important;
         padding: 0 !important;
-        min-height: 100vh !important;
       }
 
       *, *::before, *::after {
@@ -296,8 +296,8 @@ class WebViewerController extends GetxController {
       .navbar-toggler,
       [class*="burger"],
       [class*="menu-btn"],
-      [class*="hamburger"] {
-        min-width: 34px !important;
+[class*="hamburger"] {
+min-width: 34px !important;
 min-height: 34px !important;
 width: 34px !important;
 height: 34px !important;
@@ -343,36 +343,33 @@ min-height: 0 !important;
 margin: 0 !important;
 padding: 0 !important;
 }
-/* 3. Растягиваем контент на весь экран, чтобы внизу не было пустого пространства */
-.nd-full-page-shell {
-min-height: calc(100vh - 38px) !important;
-display: flex !important;
-flex-direction: column !important;
-justify-content: space-between !important;
+/* 3. Полное удаление пустых расстояний между блоками */
+#app, #root, #__nuxt, #__next, main, .v-main, .v-main__wrap, section, .section, .container, .container-fluid, .wrapper, .nd-compact-section {
+min-height: 0 !important;
+height: auto !important;
+}
+#app > div, main, .v-main, .v-main__wrap {
+padding-top: 0 !important;
+padding-bottom: 0 !important;
+margin-top: 0 !important;
+margin-bottom: 0 !important;
 }
 main > div, .v-main__wrap > div, section, .section, .nd-compact-section {
 padding-top: 3px !important;
 padding-bottom: 3px !important;
 margin-top: 0 !important;
-margin-bottom: 6px !important;
+margin-bottom: 5px !important;
+row-gap: 5px !important;
 }
 header + *, nav + *, .nd-header-root + * {
 margin-top: 0 !important;
-padding-top: 4px !important;
+padding-top: 3px !important;
 }
-.nd-home-sections-host {
-display: flex !important;
-flex-direction: column !important;
-flex: 1 1 auto !important;
-justify-content: space-between !important;
-gap: 8px !important;
-width: 100% !important;
-}
-/* 4. Верхний блок поиска: поле поиска на всю ширину сверху, кнопки "в картотеке" и "на карте" в 1 строку снизу */
+/* 4. Верхний блок поиска: поле поиска во всю ширину сверху + 2 кнопки в 1 строку снизу */
 .nd-search-hero-box {
-order: -10 !important;
 padding: 12px 12px !important;
-margin: 0 !important;
+margin-top: 0 !important;
+margin-bottom: 6px !important;
 min-height: 0 !important;
 height: auto !important;
 border-radius: 14px !important;
@@ -482,26 +479,65 @@ height: 15px !important;
 max-width: 15px !important;
 max-height: 15px !important;
 }
-/* 5. Объединённый блок из 6 карточек (3x2): Контакты/Вопросы/Информация + 3 карточки сертификатов /
-.nd-unified-cards-grid {
+/* 5. Первый ряд карточек: "Наши контакты / Часто задаваемые вопросы / Информация о работе навигатора" */
+.nd-grid-3 {
 display: grid !important;
 grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-gap: 8px !important;
+gap: 7px !important;
 width: 100% !important;
-flex: 1 1 auto !important;
-align-content: stretch !important;
-margin: 0 !important;
-padding: 2px 0 !important;
+margin-top: 0 !important;
+margin-bottom: 6px !important;
 }
-.nd-unified-cards-grid > * {
+.nd-grid-3 > * {
+width: 100% !important;
+max-width: 100% !important;
+min-width: 0 !important;
+margin: 0 !important;
+padding: 12px 6px !important;
+min-height: 112px !important;
+height: auto !important;
+border-radius: 12px !important;
+display: flex !important;
+flex-direction: column !important;
+align-items: center !important;
+justify-content: center !important;
+gap: 8px !important;
+text-align: center !important;
+}
+.nd-grid-3 * {
+font-size: 10px !important;
+font-weight: 400 !important;
+line-height: 1.18 !important;
+word-break: normal !important;
+overflow-wrap: break-word !important;
+hyphens: auto !important;
+margin: 0 !important;
+padding-top: 0 !important;
+padding-bottom: 0 !important;
+}
+.nd-grid-3 > * img, .nd-grid-3 > * svg {
+max-width: 18px !important;
+max-height: 18px !important;
+margin-top: 2px !important;
+}
+/* 6. Второй ряд карточек: Сертификаты (3 в ряд, увеличены по высоте для заполнения экрана) */
+.nd-grid-3-certs {
+display: grid !important;
+grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+gap: 7px !important;
+width: 100% !important;
+margin-top: 0 !important;
+margin-bottom: 6px !important;
+}
+.nd-grid-3-certs > * {
 width: 100% !important;
 max-width: 100% !important;
 min-width: 0 !important;
 flex: none !important;
 margin: 0 !important;
 padding: 10px 7px 8px 7px !important;
-min-height: 105px !important;
-height: 100% !important;
+min-height: 112px !important;
+height: auto !important;
 border-radius: 12px !important;
 display: flex !important;
 flex-direction: column !important;
@@ -514,49 +550,24 @@ background-position: right 6px bottom 6px !important;
 background-size: 28px auto !important;
 background-repeat: no-repeat !important;
 }
-.nd-unified-cards-grid > * > a,
-.nd-unified-cards-grid > * > div {
+.nd-grid-3-certs > * > a,
+.nd-grid-3-certs > * > div {
 width: 100% !important;
-height: 100% !important;
-min-height: 85px !important;
+height: auto !important;
+min-height: 92px !important;
 margin: 0 !important;
 padding: 0 !important;
 display: flex !important;
 flex-direction: column !important;
 justify-content: space-between !important;
 align-items: stretch !important;
-gap: 4px !important;
+gap: 6px !important;
 position: static !important;
 background-position: right bottom !important;
 background-size: 28px auto !important;
 background-repeat: no-repeat !important;
 }
-/ Верхние 3 карточки (Контакты / Вопросы / Информация) /
-.nd-unified-cards-grid .nd-info-card-item,
-.nd-unified-cards-grid .nd-info-card-item > a,
-.nd-unified-cards-grid .nd-info-card-item > div {
-align-items: center !important;
-justify-content: center !important;
-text-align: center !important;
-}
-.nd-unified-cards-grid .nd-info-card-item * {
-font-size: 10px !important;
-font-weight: 400 !important;
-line-height: 1.18 !important;
-word-break: normal !important;
-overflow-wrap: break-word !important;
-hyphens: auto !important;
-margin: 0 !important;
-padding: 0 !important;
-}
-.nd-unified-cards-grid .nd-info-card-item img,
-.nd-unified-cards-grid .nd-info-card-item svg {
-max-width: 18px !important;
-max-height: 18px !important;
-margin-top: 4px !important;
-}
-/ Нижние 3 карточки (Сертификаты) */
-.nd-unified-cards-grid .nd-cert-text {
+.nd-grid-3-certs .nd-cert-text {
 position: relative !important;
 z-index: 3 !important;
 font-size: 10px !important;
@@ -571,7 +582,7 @@ word-break: normal !important;
 overflow-wrap: break-word !important;
 order: -1 !important;
 }
-.nd-unified-cards-grid .nd-cert-icons-row {
+.nd-grid-3-certs .nd-cert-icons-row {
 display: flex !important;
 flex-direction: row !important;
 align-items: center !important;
@@ -583,10 +594,14 @@ margin-top: auto !important;
 position: static !important;
 z-index: 1 !important;
 }
-.nd-unified-cards-grid .nd-cert-icons-row img,
-.nd-unified-cards-grid .nd-cert-icons-row svg {
+.nd-grid-3-certs img,
+.nd-grid-3-certs svg {
 position: static !important;
 inset: auto !important;
+top: auto !important;
+left: auto !important;
+right: auto !important;
+bottom: auto !important;
 transform: none !important;
 max-width: 22px !important;
 max-height: 22px !important;
@@ -596,33 +611,7 @@ object-fit: contain !important;
 margin: 0 !important;
 flex-shrink: 1 !important;
 }
-/* Сетка 3 в ряд для личного кабинета */
-.nd-grid-3 {
-display: grid !important;
-grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-gap: 6px !important;
-width: 100% !important;
-margin: 0 0 6px 0 !important;
-}
-.nd-grid-3 > * {
-width: 100% !important;
-max-width: 100% !important;
-min-width: 0 !important;
-margin: 0 !important;
-padding: 8px 5px !important;
-min-height: 70px !important;
-display: flex !important;
-flex-direction: column !important;
-align-items: center !important;
-justify-content: center !important;
-text-align: center !important;
-}
-.nd-grid-3 * {
-font-size: 10px !important;
-font-weight: 400 !important;
-line-height: 1.15 !important;
-}
-/* Адаптация страницы статьи / новости (/blog/item/...) */
+/* 7. Адаптация страницы статьи / новости (/blog/item/...) */
 .nd-breadcrumb-row {
 display: flex !important;
 flex-direction: row !important;
@@ -730,23 +719,24 @@ textarea {
 max-width: 100% !important;
 font-size: 16px !important;
 }
-/* Подвал: прижат к самому низу экрана */
+/* 8. Подвал: без наезда, плотный межстрочный интервал у заголовка и 1 строка снизу */
 footer, .footer, .nd-footer-root {
+position: static !important;
 padding-top: 6px !important;
 padding-bottom: 8px !important;
-margin-top: auto !important;
+margin-top: 4px !important;
 margin-bottom: 0 !important;
 min-height: 0 !important;
 height: auto !important;
 }
 .nd-footer-title-box {
-padding: 4px 8px !important;
-margin: 0 0 2px 0 !important;
+padding: 5px 8px !important;
+margin: 0 0 3px 0 !important;
 min-height: 0 !important;
 height: auto !important;
 }
 .nd-footer-title-box * {
-line-height: 1.05 !important;
+line-height: 1.08 !important;
 margin-top: 0 !important;
 margin-bottom: 1px !important;
 padding-top: 0 !important;
@@ -765,7 +755,7 @@ align-items: center !important;
 justify-content: space-between !important;
 gap: 4px !important;
 width: 100% !important;
-padding: 4px 6px !important;
+padding: 5px 6px !important;
 margin: 0 !important;
 min-height: 0 !important;
 height: auto !important;
@@ -950,18 +940,12 @@ while (searchBox.parentElement && !isRootOrUnsafe(searchBox.parentElement) && se
 searchBox = searchBox.parentElement;
 }
 searchBox.classList.add('nd-search-hero-box');
-compactAncestors(searchBox, 6);
-var topSection = searchBox;
-var sectionsHost = topSection.parentElement;
-while (sectionsHost && !isRootOrUnsafe(sectionsHost) && sectionsHost.children.length < 3) {
-topSection = sectionsHost;
-sectionsHost = topSection.parentElement;
-}
-if (sectionsHost && !isRootOrUnsafe(sectionsHost)) {
-sectionsHost.classList.add('nd-home-sections-host');
-topSection.classList.add('nd-search-hero-box');
-if (sectionsHost.firstElementChild !== topSection) {
-sectionsHost.insertBefore(topSection, sectionsHost.firstElementChild);
+compactAncestors(searchBox, 5);
+// Безопасно поднимаем блок поиска только если его родитель не содержит footer
+var sectionsHost = searchBox.parentElement;
+if (sectionsHost && !isRootOrUnsafe(sectionsHost) && !sectionsHost.querySelector('footer, .nd-footer-root')) {
+if (sectionsHost.firstElementChild !== searchBox) {
+sectionsHost.insertBefore(searchBox, sectionsHost.firstElementChild);
 }
 }
 }
@@ -996,25 +980,14 @@ while (box.parentElement && !isRootOrUnsafe(box.parentElement) && box.parentElem
 box = box.parentElement;
 }
 box.classList.add('nd-hidden-block');
-compactAncestors(box, 6);
+compactAncestors(box, 5);
 break;
 }
 box = box.parentElement;
 }
 }
 });
-// 5. Объединяем два ряда карточек (Контакты/Вопросы/Информация + 3 карточки сертификатов) в единый блок 3x2
-var infoGrid = null;
-var infoTitles = ['Наши контакты', 'Часто задаваемые вопросы', 'Информация о работе навигатора'];
-infoTitles.forEach(function(title) {
-document.querySelectorAll('a, div, span').forEach(function(el) {
-if (!infoGrid && el.textContent && el.textContent.indexOf(title) !== -1 && el.textContent.length < 100) {
-var grid = findGridContainer(el, 3, 3);
-if (grid) infoGrid = grid;
-}
-});
-});
-var certsGrid = null;
+// 5. Карточки сертификатов -> 3 в ряд
 var elCert1 = null;
 var elCert2 = null;
 document.querySelectorAll('a, div, h2, h3, p, span').forEach(function(el) {
@@ -1027,37 +1000,35 @@ if (!elCert2 || el.textContent.length < elCert2.textContent.length) elCert2 = el
 }
 });
 if (elCert1 && elCert2) {
-certsGrid = findCommonAncestor(elCert1, elCert2);
-}
-if (infoGrid && certsGrid && infoGrid !== certsGrid) {
-infoGrid.classList.add('nd-unified-cards-grid');
-compactAncestors(infoGrid, 6);
-Array.prototype.forEach.call(infoGrid.children, function(card) {
-card.classList.add('nd-info-card-item');
-});
-var certCards = Array.prototype.slice.call(certsGrid.children);
-certCards.forEach(function(card) {
+var certsGrid = findCommonAncestor(elCert1, elCert2);
+if (certsGrid && certsGrid.children.length >= 3) {
+certsGrid.classList.add('nd-grid-3-certs');
+compactAncestors(certsGrid, 5);
+Array.prototype.forEach.call(certsGrid.children, function(card) {
 fixCertCardInternalLayout(card);
-infoGrid.appendChild(card);
-});
-var oldCertsOuter = certsGrid;
-while (oldCertsOuter.parentElement && !isRootOrUnsafe(oldCertsOuter.parentElement) && oldCertsOuter.parentElement.children.length === 1) {
-oldCertsOuter = oldCertsOuter.parentElement;
-}
-oldCertsOuter.classList.add('nd-hidden-block');
-} else if (infoGrid) {
-infoGrid.classList.add('nd-unified-cards-grid');
-Array.prototype.forEach.call(infoGrid.children, function(card) {
-card.classList.add('nd-info-card-item');
 });
 }
-document.querySelectorAll('.nd-unified-cards-grid *').forEach(function(el) {
+}
+// 6. Блоки "Наши контакты", "Часто задаваемые вопросы", "Информация о работе навигатора" -> 3 в ряд
+var infoTitles = ['Наши контакты', 'Часто задаваемые вопросы', 'Информация о работе навигатора'];
+infoTitles.forEach(function(title) {
+document.querySelectorAll('a, div, span').forEach(function(el) {
+if (el.textContent && el.textContent.indexOf(title) !== -1 && el.textContent.length < 100) {
+var grid = findGridContainer(el, 3, 3);
+if (grid) {
+grid.classList.add('nd-grid-3');
+compactAncestors(grid, 5);
+}
+}
+});
+});
+document.querySelectorAll('.nd-grid-3 *').forEach(function(el) {
 var norm = (el.textContent || '').replace(/\s+/g, ' ').trim();
 if (el.children.length === 0 && norm.indexOf('Информация о работе навигатора') !== -1 && norm.indexOf('дополнительного') !== -1) {
 el.textContent = 'Информация о работе навигатора';
 }
 });
-// 6. Страница статьи / новости (/blog/item/...)
+// 7. Страница статьи / новости (/blog/item/...)
 var elNews1 = null;
 var elNews2 = null;
 document.querySelectorAll('a, div, span, li').forEach(function(el) {
@@ -1105,7 +1076,7 @@ compactAncestors(card, 4);
 }
 }
 });
-// 7. Подвал + растягивание обёртки страницы на весь экран без пустоты снизу
+// 8. Подвал
 var elCopy = null;
 var elMail1 = null;
 document.querySelectorAll('div, p, span, a').forEach(function(el) {
@@ -1132,17 +1103,13 @@ while (titleBox.parentElement && !isRootOrUnsafe(titleBox.parentElement) && titl
 titleBox = titleBox.parentElement;
 }
 titleBox.classList.add('nd-footer-title-box');
-var footerRoot = titleBox.parentElement;
-if (footerRoot && !isRootOrUnsafe(footerRoot)) {
-footerRoot.classList.add('nd-footer-root');
-if (footerRoot.parentElement && !isRootOrUnsafe(footerRoot.parentElement)) {
-footerRoot.parentElement.classList.add('nd-full-page-shell');
-}
+if (titleBox.parentElement && !isRootOrUnsafe(titleBox.parentElement)) {
+titleBox.parentElement.classList.add('nd-footer-root');
 }
 compactAncestors(titleBox, 4);
 }
 });
-// 8. Фиксированная кнопка "Наверх"
+// 9. Фиксированная кнопка "Наверх"
 document.querySelectorAll('button, a, div').forEach(function(el) {
 var st = window.getComputedStyle(el);
 if (st.position === 'fixed') {
@@ -1152,7 +1119,7 @@ el.classList.add('nd-scroll-top-btn');
 }
 }
 });
-// 9. Пустые блоки-распорки
+// 10. Пустые блоки-распорки
 document.querySelectorAll('div, section').forEach(function(d) {
 if (isRootOrUnsafe(d)) return;
 if (d.classList.contains('nd-scroll-top-btn') || d.closest('.nd-scroll-top-btn')) return;
@@ -1163,7 +1130,7 @@ d.classList.add('nd-empty-spacer');
 }
 }
 });
-// 10. Плитки в Личном кабинете -> 3 в ряд
+// 11. Плитки в Личном кабинете -> 3 в ряд
 if (window.location.pathname.indexOf('/acc') !== -1) {
 var cabinetTiles = ['Профиль', 'Дети', 'Сертификаты', 'Заявки', 'Избранное', 'Инвентаризация', 'Мои программы', 'Журналы ДО'];
 cabinetTiles.forEach(function(title) {
@@ -1178,7 +1145,7 @@ grid.classList.add('nd-grid-3');
 });
 });
 }
-// 11. Кнопки над таблицами
+// 12. Кнопки над таблицами
 document.querySelectorAll('a, button').forEach(function(btn) {
 if (btn.textContent && (btn.textContent.indexOf('Добавить учащегося') !== -1 || btn.textContent.indexOf('Предоставить доступ') !== -1)) {
 if (btn.parentElement && !isRootOrUnsafe(btn.parentElement)) {
