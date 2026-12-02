@@ -174,7 +174,7 @@ class WebViewerController extends GetxController {
   }
   meta.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes');
 
-  var styleId = 'navigator-do-mobile-fix-v14';
+  var styleId = 'navigator-do-mobile-fix-v17';
   [
     'navigator-do-mobile-fix-v4',
     'navigator-do-mobile-fix-v5',
@@ -185,7 +185,10 @@ class WebViewerController extends GetxController {
     'navigator-do-mobile-fix-v10',
     'navigator-do-mobile-fix-v11',
     'navigator-do-mobile-fix-v12',
-    'navigator-do-mobile-fix-v13'
+    'navigator-do-mobile-fix-v13',
+    'navigator-do-mobile-fix-v14',
+    'navigator-do-mobile-fix-v15',
+    'navigator-do-mobile-fix-v16'
   ].forEach(function(id) {
     var old = document.getElementById(id);
     if (old) old.remove();
@@ -295,7 +298,7 @@ class WebViewerController extends GetxController {
         min-width: 34px !important;
         min-height: 34px !important;
         width: 34px !important;
-        height: 34px !important;
+height: 34px !important;
 padding: 4px !important;
 margin: 0 !important;
 display: inline-flex !important;
@@ -328,8 +331,9 @@ nav button i,
 transform: scale(1.35) !important;
 font-size: 20px !important;
 }
-/* 2. Скрываем направления деятельности и все пустые распорки */
+/* 2. Скрываем направления деятельности, боковое меню новостей и пустые распорки */
 .nd-hidden-dirs,
+.nd-hidden-block,
 .nd-empty-spacer {
 display: none !important;
 height: 0 !important;
@@ -337,7 +341,7 @@ min-height: 0 !important;
 margin: 0 !important;
 padding: 0 !important;
 }
-/* 3. Полное удаление пустых расстояний между блоками и внизу подвала */
+/* 3. Полное удаление пустых расстояний между блоками */
 #app, #root, #__nuxt, #__next, main, .v-main, .v-main__wrap, section, .section, .container, .container-fluid, .wrapper, .nd-compact-section {
 min-height: 0 !important;
 height: auto !important;
@@ -359,8 +363,15 @@ header + *, nav + *, .nd-header-root + * {
 margin-top: 0 !important;
 padding-top: 2px !important;
 }
-/* 4. Верхний блок поиска ("Начните вводить программу..." + "в картотеке" / "на карте") */
+/* 4. Контейнер секций главной страницы (чтобы order: -10 всегда поднимал поиск наверх) */
+.nd-home-sections-host {
+display: flex !important;
+flex-direction: column !important;
+width: 100% !important;
+}
+/* Верхний блок поиска ("Начните вводить программу..." + "в картотеке" / "на карте") */
 .nd-search-hero-box {
+order: -10 !important;
 padding: 8px 10px !important;
 margin-top: 0 !important;
 margin-bottom: 5px !important;
@@ -370,42 +381,49 @@ border-radius: 12px !important;
 display: flex !important;
 flex-direction: column !important;
 gap: 6px !important;
+width: 100% !important;
 }
 .nd-search-hero-box * {
 min-height: 0 !important;
 }
-.nd-search-hero-box input[type="text"],
-.nd-search-hero-box input[type="search"],
-.nd-search-hero-box input:not([type="checkbox"]):not([type="radio"]) {
-height: 34px !important;
-min-height: 34px !important;
-max-height: 34px !important;
-font-size: 11.5px !important;
-line-height: 1.2 !important;
-padding: 4px 32px 4px 10px !important;
+.nd-search-hero-box .v-input,
+.nd-search-hero-box .v-input__control,
+.nd-search-hero-box .v-input__slot,
+.nd-search-hero-box .v-text-field__slot {
+min-height: 32px !important;
+height: 32px !important;
+max-height: 32px !important;
+margin: 0 !important;
+padding-top: 0 !important;
+padding-bottom: 0 !important;
+}
+.nd-search-hero-box .v-text-field__details {
+display: none !important;
+}
+.nd-search-hero-box input,
+input.nd-search-input-field {
+height: 32px !important;
+min-height: 32px !important;
+max-height: 32px !important;
+font-size: 11px !important;
+line-height: 32px !important;
+padding: 0 32px 0 10px !important;
 border-radius: 8px !important;
 margin: 0 !important;
 width: 100% !important;
+text-overflow: ellipsis !important;
 }
-.nd-search-hero-box input::placeholder {
-font-size: 11.5px !important;
+.nd-search-hero-box input::placeholder,
+input.nd-search-input-field::placeholder {
+font-size: 10.5px !important;
 opacity: 0.85 !important;
 }
-.nd-search-hero-box .nd-search-input-wrap {
-position: relative !important;
-width: 100% !important;
-margin: 0 !important;
-padding: 0 !important;
+.nd-search-hero-box svg,
+.nd-search-hero-box img {
+max-width: 16px !important;
+max-height: 16px !important;
 }
-.nd-search-hero-box .nd-search-input-wrap svg,
-.nd-search-hero-box .nd-search-input-wrap img,
-.nd-search-hero-box .nd-search-input-wrap button {
-width: 18px !important;
-height: 18px !important;
-max-width: 18px !important;
-max-height: 18px !important;
-right: 8px !important;
-}
+/* Кнопки "в картотеке" и "на карте" — компактные 2 в ряд под размер остальных блоков */
 .nd-search-btns-row {
 display: grid !important;
 grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
@@ -414,34 +432,94 @@ width: 100% !important;
 margin: 0 !important;
 padding: 0 !important;
 }
-.nd-search-btns-row > * {
+.nd-search-btns-row > *,
+.nd-search-btn-item {
 width: 100% !important;
 max-width: 100% !important;
 min-width: 0 !important;
-height: 32px !important;
-min-height: 32px !important;
-max-height: 32px !important;
-padding: 4px 8px !important;
+height: 30px !important;
+min-height: 30px !important;
+max-height: 30px !important;
+padding: 3px 8px !important;
 margin: 0 !important;
 border-radius: 8px !important;
-font-size: 11.5px !important;
-line-height: 1.15 !important;
-display: flex !important;
+font-size: 11px !important;
+line-height: 1.1 !important;
+display: inline-flex !important;
 align-items: center !important;
 justify-content: center !important;
 gap: 5px !important;
 }
-.nd-search-btns-row * {
-font-size: 11.5px !important;
-line-height: 1.15 !important;
+.nd-search-btns-row *,
+.nd-search-btn-item * {
+font-size: 11px !important;
+line-height: 1.1 !important;
 margin: 0 !important;
+padding: 0 !important;
 }
 .nd-search-btns-row svg,
-.nd-search-btns-row img {
+.nd-search-btns-row img,
+.nd-search-btn-item svg,
+.nd-search-btn-item img {
 width: 14px !important;
 height: 14px !important;
 max-width: 14px !important;
 max-height: 14px !important;
+}
+/* 5. Адаптация страницы статьи / новости (/blog/item/...) */
+.nd-breadcrumb-row {
+display: flex !important;
+flex-direction: row !important;
+flex-wrap: nowrap !important;
+align-items: center !important;
+gap: 4px !important;
+width: 100% !important;
+max-width: 100% !important;
+padding: 6px 8px !important;
+margin: 4px 0 !important;
+overflow: hidden !important;
+}
+.nd-breadcrumb-row * {
+font-size: 10px !important;
+line-height: 1.15 !important;
+margin: 0 !important;
+padding: 0 !important;
+white-space: nowrap !important;
+overflow: hidden !important;
+text-overflow: ellipsis !important;
+min-width: 0 !important;
+}
+.nd-article-card {
+width: 100% !important;
+max-width: 100% !important;
+min-width: 0 !important;
+margin: 4px 0 !important;
+padding: 10px 10px !important;
+overflow: hidden !important;
+}
+.nd-article-card * {
+max-width: 100% !important;
+word-break: normal !important;
+overflow-wrap: break-word !important;
+}
+.nd-article-card img,
+.nd-article-card video,
+.nd-article-card iframe {
+width: 100% !important;
+max-width: 100% !important;
+height: auto !important;
+max-height: 240px !important;
+object-fit: contain !important;
+}
+.nd-article-meta-row {
+display: flex !important;
+flex-direction: row !important;
+flex-wrap: wrap !important;
+justify-content: space-between !important;
+align-items: center !important;
+gap: 4px !important;
+width: 100% !important;
+font-size: 11px !important;
 }
 /* Таблицы (Дети, Сертификаты, Заявки) */
 .dataTables_wrapper, .table-responsive, table {
@@ -464,7 +542,7 @@ white-space: normal !important;
 height: auto !important;
 font-size: 13px !important;
 }
-/* 5. Круглая кнопка "Наверх" справа снизу с тенью (объёмом) */
+/* Круглая кнопка "Наверх" справа снизу с тенью (объёмом) */
 .nd-scroll-top-btn,
 .nd-scroll-top-btn button,
 .nd-scroll-top-btn a {
@@ -496,7 +574,7 @@ textarea {
 max-width: 100% !important;
 font-size: 16px !important;
 }
-/* Карточки "Наши контакты / Часто задаваемые вопросы / Информация..." */
+/* Карточки "Наши контакты / Часто задаваемые вопросы / Информация о работе навигатора" */
 .nd-grid-3 {
 display: grid !important;
 grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
@@ -812,35 +890,77 @@ block.classList.add('nd-header-root');
 }
 }
 });
-// 2. Блок поиска ("Начните вводить программу..." + "в картотеке" / "на карте") -> уменьшаем и ставим САМЫМ ВЕРХНИМ
-var searchInput = document.querySelector('input[placeholder*="Начните вводить"]');
-if (searchInput) {
-if (searchInput.parentElement) {
-searchInput.parentElement.classList.add('nd-search-input-wrap');
-}
-var elKarto = null;
-var elMap = null;
-document.querySelectorAll('a, button, div, span').forEach(function(el) {
-var t = (el.textContent || '').trim();
-if (t === 'в картотеке' && el.children.length === 0) elKarto = el;
-if (t === 'на карте' && el.children.length === 0) elMap = el;
+// 2. Блок поиска ("Начните вводить..." + "в картотеке" / "на карте") -> уменьшаем и ставим САМЫМ ВЕРХНИМ
+var btnKarto = null;
+var btnMap = null;
+document.querySelectorAll('a, button').forEach(function(el) {
+var t = (el.textContent || '').replace(/\s+/g, ' ').toLowerCase().trim();
+if (t.indexOf('в картотеке') !== -1 && t.length < 30) btnKarto = el;
+if (t.indexOf('на карте') !== -1 && t.length < 25) btnMap = el;
 });
-if (elKarto && elMap) {
-var btnsRow = findCommonAncestor(elKarto, elMap);
+if (!btnKarto || !btnMap) {
+document.querySelectorAll('div, span').forEach(function(el) {
+var t = (el.textContent || '').replace(/\s+/g, ' ').toLowerCase().trim();
+if (!btnKarto && t === 'в картотеке') btnKarto = el.closest('a, button') || el;
+if (!btnMap && t === 'на карте') btnMap = el.closest('a, button') || el;
+});
+}
+var searchInput = null;
+document.querySelectorAll('input').forEach(function(inp) {
+var ph = (inp.getAttribute('placeholder') || '').toLowerCase();
+if (ph.indexOf('начните вводить') !== -1 || ph.indexOf('программ') !== -1) {
+searchInput = inp;
+}
+});
+if (!searchInput && btnKarto) {
+var probe = btnKarto.parentElement;
+for (var k = 0; k < 6 && probe && !isRootOrUnsafe(probe); k++) {
+var foundInp = probe.querySelector('input[type="text"], input[type="search"], input:not([type="hidden"])');
+if (foundInp) {
+searchInput = foundInp;
+break;
+}
+probe = probe.parentElement;
+}
+}
+if (searchInput) {
+searchInput.classList.add('nd-search-input-field');
+}
+if (btnKarto) btnKarto.classList.add('nd-search-btn-item');
+if (btnMap) btnMap.classList.add('nd-search-btn-item');
+if (btnKarto && btnMap) {
+var btnsRow = findCommonAncestor(btnKarto, btnMap);
 if (btnsRow && btnsRow.children.length >= 2) {
 btnsRow.classList.add('nd-search-btns-row');
 }
-var searchBox = findCommonAncestor(searchInput, elKarto);
+}
+var searchBox = null;
+if (searchInput && btnKarto) {
+searchBox = findCommonAncestor(searchInput, btnKarto);
+} else if (searchInput) {
+searchBox = searchInput.parentElement;
+while (searchBox && !isRootOrUnsafe(searchBox) && searchBox.offsetHeight < 90) {
+searchBox = searchBox.parentElement;
+}
+}
 if (searchBox && !isRootOrUnsafe(searchBox)) {
 while (searchBox.parentElement && !isRootOrUnsafe(searchBox.parentElement) && searchBox.parentElement.children.length === 1) {
 searchBox = searchBox.parentElement;
 }
 searchBox.classList.add('nd-search-hero-box');
-compactAncestors(searchBox, 5);
-var sectionsHost = searchBox.parentElement;
-if (sectionsHost && sectionsHost.firstElementChild !== searchBox) {
-sectionsHost.insertBefore(searchBox, sectionsHost.firstElementChild);
+compactAncestors(searchBox, 6);
+// Поднимаем до уровня списка секций главной страницы и ставим первым (и через flex order, и через DOM)
+var topSection = searchBox;
+var sectionsHost = topSection.parentElement;
+while (sectionsHost && !isRootOrUnsafe(sectionsHost) && sectionsHost.children.length < 3) {
+topSection = sectionsHost;
+sectionsHost = topSection.parentElement;
 }
+if (sectionsHost && !isRootOrUnsafe(sectionsHost)) {
+sectionsHost.classList.add('nd-home-sections-host');
+topSection.classList.add('nd-search-hero-box');
+if (sectionsHost.firstElementChild !== topSection) {
+sectionsHost.insertBefore(topSection, sectionsHost.firstElementChild);
 }
 }
 }
@@ -901,7 +1021,7 @@ fixCertCardInternalLayout(card);
 });
 }
 }
-// 6. Блоки "Наши контакты", "Часто задаваемые вопросы", "Информация..." -> 3 в ряд
+// 6. Блоки "Наши контакты", "Часто задаваемые вопросы", "Информация о работе навигатора" -> 3 в ряд + сокращаем текст
 var infoTitles = ['Наши контакты', 'Часто задаваемые вопросы', 'Информация о работе навигатора'];
 infoTitles.forEach(function(title) {
 document.querySelectorAll('a, div, span').forEach(function(el) {
@@ -914,7 +1034,61 @@ compactAncestors(grid, 6);
 }
 });
 });
-// 7. Подвал: межстрочный интервал у заголовка, 1 строка снизу и удаление пустоты вокруг
+document.querySelectorAll('.nd-grid-3 *').forEach(function(el) {
+var norm = (el.textContent || '').replace(/\s+/g, ' ').trim();
+if (el.children.length === 0 && norm.indexOf('Информация о работе навигатора') !== -1 && norm.indexOf('дополнительного') !== -1) {
+el.textContent = 'Информация о работе навигатора';
+}
+});
+// 7. Страница статьи / новости (/blog/item/...):
+var elNews1 = null;
+var elNews2 = null;
+document.querySelectorAll('a, div, span, li').forEach(function(el) {
+var t = (el.textContent || '').trim();
+if (t === 'Актуальные новости' && el.children.length === 0) elNews1 = el;
+if (t === 'Архив новостей' && el.children.length === 0) elNews2 = el;
+});
+if (elNews1 && elNews2) {
+var newsSidebar = findCommonAncestor(elNews1, elNews2);
+if (newsSidebar && !isRootOrUnsafe(newsSidebar)) {
+while (newsSidebar.parentElement && !isRootOrUnsafe(newsSidebar.parentElement) && newsSidebar.parentElement.children.length === 1) {
+newsSidebar = newsSidebar.parentElement;
+}
+newsSidebar.classList.add('nd-hidden-block');
+compactAncestors(newsSidebar, 4);
+}
+}
+var elHome = null;
+var elParents = null;
+document.querySelectorAll('a, span, li, div').forEach(function(el) {
+var t = (el.textContent || '').trim();
+if (t === 'Главная' && el.children.length === 0 && !el.closest('header') && !el.closest('nav')) elHome = el;
+if (t === 'Родителям' && el.children.length === 0 && !el.closest('header') && !el.closest('nav')) elParents = el;
+});
+if (elHome && elParents) {
+var crumbs = findCommonAncestor(elHome, elParents);
+if (crumbs && !isRootOrUnsafe(crumbs)) {
+crumbs.classList.add('nd-breadcrumb-row');
+compactAncestors(crumbs, 4);
+}
+}
+document.querySelectorAll('div, span, p').forEach(function(el) {
+var t = (el.textContent || '').trim();
+if (t.indexOf('Дата создания:') !== -1 && t.length < 60) {
+if (el.parentElement) {
+el.parentElement.classList.add('nd-article-meta-row');
+}
+var card = el.parentElement;
+while (card && !isRootOrUnsafe(card) && card.offsetHeight < 220) {
+card = card.parentElement;
+}
+if (card && !isRootOrUnsafe(card)) {
+card.classList.add('nd-article-card');
+compactAncestors(card, 4);
+}
+}
+});
+// 8. Подвал
 var elCopy = null;
 var elMail1 = null;
 document.querySelectorAll('div, p, span, a').forEach(function(el) {
@@ -947,7 +1121,7 @@ titleBox.parentElement.classList.add('nd-footer-root');
 compactAncestors(titleBox, 4);
 }
 });
-// 8. Фиксированная кнопка "Наверх" справа снизу — строго круглая с тенью
+// 9. Фиксированная кнопка "Наверх"
 document.querySelectorAll('button, a, div').forEach(function(el) {
 var st = window.getComputedStyle(el);
 if (st.position === 'fixed') {
@@ -957,7 +1131,7 @@ el.classList.add('nd-scroll-top-btn');
 }
 }
 });
-// 9. Скрываем любые пустые видимые div/section блоки-распорки без контента
+// 10. Пустые блоки-распорки
 document.querySelectorAll('div, section').forEach(function(d) {
 if (isRootOrUnsafe(d)) return;
 if (d.classList.contains('nd-scroll-top-btn') || d.closest('.nd-scroll-top-btn')) return;
@@ -968,7 +1142,7 @@ d.classList.add('nd-empty-spacer');
 }
 }
 });
-// 10. Плитки в Личном кабинете -> 3 в ряд
+// 11. Плитки в Личном кабинете -> 3 в ряд
 if (window.location.pathname.indexOf('/acc') !== -1) {
 var cabinetTiles = ['Профиль', 'Дети', 'Сертификаты', 'Заявки', 'Избранное', 'Инвентаризация', 'Мои программы', 'Журналы ДО'];
 cabinetTiles.forEach(function(title) {
@@ -983,7 +1157,7 @@ grid.classList.add('nd-grid-3');
 });
 });
 }
-// 11. Кнопки над таблицами
+// 12. Кнопки над таблицами
 document.querySelectorAll('a, button').forEach(function(btn) {
 if (btn.textContent && (btn.textContent.indexOf('Добавить учащегося') !== -1 || btn.textContent.indexOf('Предоставить доступ') !== -1)) {
 if (btn.parentElement && !isRootOrUnsafe(btn.parentElement)) {
