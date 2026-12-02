@@ -174,7 +174,7 @@ class WebViewerController extends GetxController {
   }
   meta.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes');
 
-  var styleId = 'navigator-do-mobile-fix-v12';
+  var styleId = 'navigator-do-mobile-fix-v13';
   [
     'navigator-do-mobile-fix-v4',
     'navigator-do-mobile-fix-v5',
@@ -183,7 +183,8 @@ class WebViewerController extends GetxController {
     'navigator-do-mobile-fix-v8',
     'navigator-do-mobile-fix-v9',
     'navigator-do-mobile-fix-v10',
-    'navigator-do-mobile-fix-v11'
+    'navigator-do-mobile-fix-v11',
+    'navigator-do-mobile-fix-v12'
   ].forEach(function(id) {
     var old = document.getElementById(id);
     if (old) old.remove();
@@ -197,23 +198,23 @@ class WebViewerController extends GetxController {
         max-width: 100vw !important;
         overflow-x: hidden !important;
         -webkit-text-size-adjust: 100% !important;
-        margin-top: 0 !important;
-        padding-top: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
       }
 
       *, *::before, *::after {
         box-sizing: border-box !important;
       }
 
-      /* 1. Шапка: компактная, без отступов сверху и снизу */
+      /* 1. Шапка: более тонкая, с одинаковыми отступами сверху и снизу */
       header, nav, .header, .navbar, .nd-header-root {
         position: sticky !important;
         top: 0 !important;
         z-index: 999 !important;
         width: 100% !important;
         max-width: 100vw !important;
-        padding: 4px 10px !important;
-        min-height: 42px !important;
+        padding: 3px 10px !important;
+        min-height: 36px !important;
         height: auto !important;
         max-height: none !important;
         margin: 0 !important;
@@ -228,16 +229,14 @@ class WebViewerController extends GetxController {
         max-width: 100% !important;
         min-height: 0 !important;
         height: auto !important;
-        margin-top: 0 !important;
-        margin-bottom: 0 !important;
-        padding-top: 0 !important;
-        padding-bottom: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
         top: 0 !important;
         left: 0 !important;
         transform: none !important;
       }
       header img, nav img, .nd-header-root img {
-        max-height: 24px !important;
+        max-height: 22px !important;
         width: auto !important;
         flex-shrink: 0 !important;
       }
@@ -261,7 +260,7 @@ class WebViewerController extends GetxController {
         min-height: 0 !important;
         height: auto !important;
         width: auto !important;
-        max-width: calc(100vw - 68px) !important;
+        max-width: calc(100vw - 64px) !important;
         flex: 1 1 auto !important;
         text-align: left !important;
         display: flex !important;
@@ -275,8 +274,8 @@ class WebViewerController extends GetxController {
         padding: 0 !important;
         min-height: 0 !important;
         height: auto !important;
-        font-size: 9.5px !important;
-        line-height: 1.15 !important;
+        font-size: 9px !important;
+        line-height: 1.12 !important;
         white-space: normal !important;
         word-break: normal !important;
         overflow-wrap: break-word !important;
@@ -292,11 +291,11 @@ class WebViewerController extends GetxController {
       [class*="burger"],
       [class*="menu-btn"],
       [class*="hamburger"] {
-        min-width: 38px !important;
-        min-height: 38px !important;
-        width: 38px !important;
-height: 38px !important;
-padding: 5px !important;
+        min-width: 34px !important;
+        min-height: 34px !important;
+        width: 34px !important;
+        height: 34px !important;
+        padding: 4px !important;
 margin: 0 !important;
 display: inline-flex !important;
 align-items: center !important;
@@ -312,10 +311,10 @@ header button img,
 nav button img,
 .nd-header-root button img,
 .nd-header-fixed button img {
-width: 24px !important;
-height: 24px !important;
-max-width: 24px !important;
-max-height: 24px !important;
+width: 22px !important;
+height: 22px !important;
+max-width: 22px !important;
+max-height: 22px !important;
 }
 header button span,
 nav button span,
@@ -325,14 +324,19 @@ header button i,
 nav button i,
 .nd-header-root button i,
 .nd-header-fixed button i {
-transform: scale(1.4) !important;
-font-size: 22px !important;
+transform: scale(1.35) !important;
+font-size: 20px !important;
 }
-/* 2. Временно скрываем блоки с направлениями деятельности */
-.nd-hidden-dirs {
+/* 2. Скрываем направления деятельности и все пустые распорки */
+.nd-hidden-dirs,
+.nd-empty-spacer {
 display: none !important;
+height: 0 !important;
+min-height: 0 !important;
+margin: 0 !important;
+padding: 0 !important;
 }
-/* 3. Убираем большие отступы между шапкой и блоками */
+/* 3. Полное удаление пустых расстояний между блоками */
 #app, #root, #__nuxt, #__next, main, .v-main, .v-main__wrap, section, .section, .container, .container-fluid, .wrapper, .nd-compact-section {
 min-height: 0 !important;
 height: auto !important;
@@ -342,17 +346,15 @@ padding-top: 0 !important;
 margin-top: 0 !important;
 }
 main > div, .v-main__wrap > div, section, .section, .nd-compact-section {
-padding-top: 3px !important;
-padding-bottom: 3px !important;
+padding-top: 2px !important;
+padding-bottom: 2px !important;
 margin-top: 0 !important;
-margin-bottom: 5px !important;
+margin-bottom: 4px !important;
+row-gap: 4px !important;
 }
 header + *, nav + *, .nd-header-root + * {
 margin-top: 0 !important;
-padding-top: 4px !important;
-}
-.nd-empty-spacer {
-display: none !important;
+padding-top: 2px !important;
 }
 /* Таблицы (Дети, Сертификаты, Заявки) */
 .dataTables_wrapper, .table-responsive, table {
@@ -375,14 +377,14 @@ white-space: normal !important;
 height: auto !important;
 font-size: 13px !important;
 }
-/* Кнопка "Наверх" (стрелка вверх справа снизу) — строго круглая */
+/* Круглая кнопка "Наверх" справа снизу */
 .nd-scroll-top-btn {
-width: 36px !important;
-height: 36px !important;
-min-width: 36px !important;
-min-height: 36px !important;
-max-width: 36px !important;
-max-height: 36px !important;
+width: 34px !important;
+height: 34px !important;
+min-width: 34px !important;
+min-height: 34px !important;
+max-width: 34px !important;
+max-height: 34px !important;
 border-radius: 50% !important;
 padding: 0 !important;
 display: flex !important;
@@ -395,53 +397,54 @@ textarea {
 max-width: 100% !important;
 font-size: 16px !important;
 }
-/* 4. Сетка 3 в ряд (контакты, вопросы, информация) — более квадратные и без жирного шрифта */
+/* 4. Карточки "Наши контакты / Часто задаваемые вопросы / Информация..." — компактные, без лишней высоты внутри */
 .nd-grid-3 {
 display: grid !important;
 grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
 gap: 6px !important;
 width: 100% !important;
 margin-top: 0 !important;
-margin-bottom: 6px !important;
+margin-bottom: 5px !important;
 }
 .nd-grid-3 > * {
 width: 100% !important;
 max-width: 100% !important;
 min-width: 0 !important;
 margin: 0 !important;
-padding: 8px 6px !important;
-aspect-ratio: 1 / 1 !important;
-min-height: 92px !important;
+padding: 7px 5px !important;
+min-height: 66px !important;
 height: auto !important;
 display: flex !important;
 flex-direction: column !important;
 align-items: center !important;
-justify-content: space-between !important;
+justify-content: center !important;
+gap: 4px !important;
 text-align: center !important;
 }
 .nd-grid-3 * {
-font-size: 10px !important;
+font-size: 9.5px !important;
 font-weight: 400 !important;
-line-height: 1.18 !important;
+line-height: 1.15 !important;
 word-break: normal !important;
 overflow-wrap: break-word !important;
 hyphens: auto !important;
-margin-top: 0 !important;
-margin-bottom: 0 !important;
+margin: 0 !important;
+padding-top: 0 !important;
+padding-bottom: 0 !important;
 }
 .nd-grid-3 > * img, .nd-grid-3 > * svg {
-max-width: 18px !important;
-max-height: 18px !important;
+max-width: 16px !important;
+max-height: 16px !important;
 margin-top: 2px !important;
 }
-/* 5. Карточки сертификатов: 3 в ряд, без лишней пустоты между текстом и картинками */
+/* 5. Карточки сертификатов: 3 в ряд */
 .nd-grid-3-certs {
 display: grid !important;
 grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
 gap: 6px !important;
 width: 100% !important;
 margin-top: 0 !important;
-margin-bottom: 6px !important;
+margin-bottom: 5px !important;
 }
 .nd-grid-3-certs > * {
 width: 100% !important;
@@ -450,35 +453,35 @@ min-width: 0 !important;
 flex: none !important;
 margin: 0 !important;
 padding: 6px 6px 5px 6px !important;
-min-height: 68px !important;
+min-height: 64px !important;
 height: auto !important;
 border-radius: 12px !important;
 display: flex !important;
 flex-direction: column !important;
 justify-content: flex-start !important;
 align-items: stretch !important;
-gap: 4px !important;
+gap: 3px !important;
 overflow: hidden !important;
 position: relative !important;
 background-position: right 4px bottom 4px !important;
-background-size: 26px auto !important;
+background-size: 24px auto !important;
 background-repeat: no-repeat !important;
 }
 .nd-grid-3-certs > * > a,
 .nd-grid-3-certs > * > div {
 width: 100% !important;
 height: auto !important;
-min-height: 56px !important;
+min-height: 52px !important;
 margin: 0 !important;
 padding: 0 !important;
 display: flex !important;
 flex-direction: column !important;
 justify-content: flex-start !important;
 align-items: stretch !important;
-gap: 4px !important;
+gap: 3px !important;
 position: static !important;
 background-position: right bottom !important;
-background-size: 26px auto !important;
+background-size: 24px auto !important;
 background-repeat: no-repeat !important;
 }
 .nd-grid-3-certs .nd-cert-text {
@@ -486,7 +489,7 @@ position: relative !important;
 z-index: 3 !important;
 font-size: 9.5px !important;
 line-height: 1.15 !important;
-font-weight: 500 !important;
+font-weight: 400 !important;
 text-align: left !important;
 margin: 0 !important;
 padding: 0 !important;
@@ -525,19 +528,19 @@ object-fit: contain !important;
 margin: 0 !important;
 flex-shrink: 1 !important;
 }
-/* 6. Синий баннер "Записаться на программу": внутренний отступ от границ */
+/* 6. Синий баннер "Записаться на программу" */
 .nd-banner-compact {
-padding: 12px 16px !important;
+padding: 11px 16px !important;
 min-height: auto !important;
 height: auto !important;
 border-radius: 14px !important;
 margin-top: 0 !important;
-margin-bottom: 6px !important;
+margin-bottom: 4px !important;
 display: flex !important;
 flex-direction: column !important;
 align-items: flex-start !important;
 justify-content: center !important;
-gap: 8px !important;
+gap: 7px !important;
 }
 .nd-banner-compact h1,
 .nd-banner-compact h2,
@@ -546,48 +549,74 @@ gap: 8px !important;
 .nd-banner-compact div,
 .nd-banner-compact span {
 font-size: 13.5px !important;
-line-height: 1.28 !important;
+line-height: 1.25 !important;
 margin: 0 !important;
 padding: 0 !important;
 max-width: 100% !important;
 }
 .nd-banner-compact a,
 .nd-banner-compact button {
-padding: 6px 14px !important;
+padding: 5px 14px !important;
 font-size: 12px !important;
 border-radius: 8px !important;
-margin: 2px 0 0 0 !important;
+margin: 0 !important;
 min-height: 0 !important;
 }
-/* 7. Компактный и лаконичный подвал сайта */
-footer, .footer, .nd-footer-compact {
-padding: 10px 12px !important;
-margin-top: 6px !important;
-margin-bottom: 0 !important;
+/* 7. Подвал: плотный межстрочный интервал у заголовка и 1 строка для копирайта и почт */
+.nd-footer-title-box {
+padding: 5px 8px !important;
+margin: 2px 0 !important;
 min-height: 0 !important;
 height: auto !important;
 }
-footer *, .footer *, .nd-footer-compact * {
-min-height: 0 !important;
-height: auto !important;
-margin-top: 1px !important;
+.nd-footer-title-box * {
+line-height: 1.05 !important;
+margin-top: 0 !important;
 margin-bottom: 1px !important;
 padding-top: 0 !important;
 padding-bottom: 0 !important;
-font-size: 10px !important;
-line-height: 1.25 !important;
+font-size: 9.5px !important;
 }
-footer img, .footer img, .nd-footer-compact img {
-max-height: 24px !important;
+.nd-footer-title-box img {
+max-height: 22px !important;
 width: auto !important;
-margin-bottom: 3px !important;
 }
-.nd-footer-compact .nd-footer-inner {
+.nd-footer-bottom-row {
 display: flex !important;
-flex-direction: column !important;
+flex-direction: row !important;
+flex-wrap: nowrap !important;
 align-items: center !important;
+justify-content: space-between !important;
+gap: 4px !important;
+width: 100% !important;
+padding: 5px 6px !important;
+margin: 0 !important;
+min-height: 0 !important;
+height: auto !important;
+}
+.nd-footer-bottom-row > * {
+flex: 1 1 0 !important;
+min-width: 0 !important;
+margin: 0 !important;
+padding: 0 !important;
+min-height: 0 !important;
+height: auto !important;
 text-align: center !important;
-gap: 3px !important;
+}
+.nd-footer-bottom-row * {
+font-size: 7.5px !important;
+line-height: 1.1 !important;
+margin: 0 !important;
+padding: 0 !important;
+white-space: normal !important;
+word-break: break-word !important;
+}
+.nd-footer-bottom-row svg,
+.nd-footer-bottom-row img {
+max-width: 10px !important;
+max-height: 10px !important;
+display: inline-block !important;
+vertical-align: middle !important;
 }
 `;
 document.head.appendChild(style);
@@ -676,7 +705,7 @@ block.classList.add('nd-header-root');
 }
 }
 });
-// 2. Временно скрываем блоки направлений деятельности
+// 2. Скрываем блоки направлений деятельности и их пустую обёртку
 var elArt = null;
 var elSport = null;
 document.querySelectorAll('a, div, span, p, h2, h3, h4').forEach(function(el) {
@@ -687,8 +716,13 @@ if (t === 'Физкультурно-спортивная' || t === 'Физкул
 if (elArt && elSport) {
 var dirsGrid = findCommonAncestor(elArt, elSport);
 if (dirsGrid && dirsGrid.children.length >= 2) {
+var outer = dirsGrid;
+while (outer.parentElement && !isRootOrUnsafe(outer.parentElement) && outer.parentElement.children.length === 1) {
+outer = outer.parentElement;
+}
+outer.classList.add('nd-hidden-dirs');
 dirsGrid.classList.add('nd-hidden-dirs');
-compactAncestors(dirsGrid, 5);
+compactAncestors(outer, 5);
 }
 }
 // 3. Синий баннер "Записаться на программу дополнительного образования"
@@ -697,9 +731,9 @@ var txt = (el.textContent || '').trim();
 if (txt.indexOf('Записаться на программу дополнительного образования') !== -1 && txt.length < 120) {
 var box = el;
 for (var i = 0; i < 4 && box; i++) {
-if (!isRootOrUnsafe(box) && box.offsetHeight >= 90 && box.offsetHeight <= 480 && box.querySelector('a, button')) {
+if (!isRootOrUnsafe(box) && box.offsetHeight >= 75 && box.offsetHeight <= 480 && box.querySelector('a, button')) {
 box.classList.add('nd-banner-compact');
-compactAncestors(box, 5);
+compactAncestors(box, 6);
 break;
 }
 box = box.parentElement;
@@ -722,7 +756,7 @@ if (elCert1 && elCert2) {
 var certsGrid = findCommonAncestor(elCert1, elCert2);
 if (certsGrid && certsGrid.children.length >= 3) {
 certsGrid.classList.add('nd-grid-3-certs');
-compactAncestors(certsGrid, 5);
+compactAncestors(certsGrid, 6);
 Array.prototype.forEach.call(certsGrid.children, function(card) {
 fixCertCardInternalLayout(card);
 });
@@ -736,26 +770,42 @@ if (el.textContent && el.textContent.indexOf(title) !== -1 && el.textContent.len
 var grid = findGridContainer(el, 3, 3);
 if (grid) {
 grid.classList.add('nd-grid-3');
-compactAncestors(grid, 5);
+compactAncestors(grid, 6);
 }
 }
 });
 });
-// 6. Компактный подвал сайта (поиск по dop_centr@mail.orb.ru и тегу footer)
-document.querySelectorAll('footer, div').forEach(function(el) {
-var txt = (el.textContent || '').trim();
-if ((el.tagName === 'FOOTER' || txt.indexOf('dop_centr@mail.orb.ru') !== -1) && txt.length < 600) {
-var footerBox = el;
-while (footerBox.parentElement && !isRootOrUnsafe(footerBox.parentElement) && footerBox.parentElement.textContent.length < 650) {
-footerBox = footerBox.parentElement;
+// 6. Подвал: межстрочный интервал у заголовка и 1 строка для копирайта + двух email
+var elCopy = null;
+var elMail1 = null;
+document.querySelectorAll('div, p, span, a').forEach(function(el) {
+var t = (el.textContent || '').trim();
+if (t.indexOf('Министерство образования Оренбургской области') !== -1 && t.length < 90) {
+if (!elCopy || t.length < elCopy.textContent.trim().length) elCopy = el;
 }
-footerBox.classList.add('nd-footer-compact');
-if (footerBox.firstElementChild) {
-footerBox.firstElementChild.classList.add('nd-footer-inner');
-}
+if (t.indexOf('dop_centr@mail.orb.ru') !== -1 && t.length < 90) {
+if (!elMail1 || t.length < elMail1.textContent.trim().length) elMail1 = el;
 }
 });
-// 7. Фиксированная кнопка "Наверх" справа снизу — делаем строго круглой
+if (elCopy && elMail1) {
+var footerRow = findCommonAncestor(elCopy, elMail1);
+if (footerRow && footerRow.children.length >= 2) {
+footerRow.classList.add('nd-footer-bottom-row');
+compactAncestors(footerRow, 3);
+}
+}
+document.querySelectorAll('div, p, span').forEach(function(el) {
+var t = (el.textContent || '').trim();
+if (t.indexOf('Навигатор дополнительного образования') !== -1 && t.indexOf('Оренбургской области') !== -1 && t.length < 110) {
+var titleBox = el;
+while (titleBox.parentElement && !isRootOrUnsafe(titleBox.parentElement) && titleBox.parentElement.textContent.trim().length < 130) {
+titleBox = titleBox.parentElement;
+}
+titleBox.classList.add('nd-footer-title-box');
+compactAncestors(titleBox, 3);
+}
+});
+// 7. Фиксированная кнопка "Наверх" справа снизу — строго круглая
 document.querySelectorAll('button, a, div').forEach(function(el) {
 var st = window.getComputedStyle(el);
 if (st.position === 'fixed' && parseInt(st.bottom, 10) >= 0 && parseInt(st.bottom, 10) < 120 && parseInt(st.right, 10) >= 0 && parseInt(st.right, 10) < 80) {
@@ -764,9 +814,10 @@ el.classList.add('nd-scroll-top-btn');
 }
 }
 });
-// 8. Скрываем пустые div-распорки
-document.querySelectorAll('main div, section div').forEach(function(d) {
-if (d.children.length === 0 && (d.textContent || '').trim() === '' && !d.querySelector('img, svg, input') && d.offsetHeight > 20) {
+// 8. Скрываем любые пустые видимые div/section блоки-распорки без контента
+document.querySelectorAll('div, section').forEach(function(d) {
+if (isRootOrUnsafe(d)) return;
+if ((d.innerText || '').trim() === '' && !d.querySelector('img, svg, input, iframe, canvas, video') && d.offsetHeight > 16) {
 var bg = window.getComputedStyle(d).backgroundImage;
 if (!bg || bg === 'none') {
 d.classList.add('nd-empty-spacer');
