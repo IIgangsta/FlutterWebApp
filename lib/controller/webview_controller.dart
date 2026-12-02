@@ -1,170 +1,180 @@
 import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:get/get.dart';
-import 'package:webview_flutter/webview_flutter.dart';
-import 'package:webview_flutter_android/webview_flutter_android.dart';
-import 'package:webview_flutter_wkwebview/webview_flutter_wkwebview.dart';
-import 'package:url_launcher/url_launcher.dart';
-import 'package:connectivity_plus/connectivity_plus.dart';
+import 'package:http/http.dart' as http;
+import 'package:path_provider/path_provider.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:share_plus/share_plus.dart';
-import 'package:file_picker/file_picker.dart';
-import '../config/app_config.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class WebViewerController extends GetxController {
-  final String url;
-  late final WebViewController webViewController;
+  InAppWebViewController? webViewController;
 
-  final RxInt loadingPercentage = 0.obs;
-  final RxBool hasInternetConnection = true.obs;
-  final RxBool isLoading = false.obs;
   final RxString currentUrl = ''.obs;
-  final RxString currentTitle = ''.obs;
-  final RxBool canGoBackHistory = false.obs;
-  final RxBool canGoForwardHistory = false.obs;
+  final RxString pageTitle = 'Навигатор ДО'.obs;
+  final RxDouble progress = 0.0.obs;
+  final RxBool isLoading = true.obs;
+  final RxBool hasError = false.obs;
+  final RxString errorMessage = ''.obs;
+  final RxBool canGoBack = false.obs;
+  final RxBool canGoForward = false.obs;
 
-  StreamSubscription<List<ConnectivityResult>>? _connectivitySubscription;
-  DateTime? _lastBackPressTime;
+  late PullToRefreshController pullToRefreshController;
 
-  WebViewerController(this.url);
+  final String initialUrl;
+
+  WebViewerController({required this.initialUrl});
 
   @override
   void onInit() {
-    currentUrl.value = url;
-    initializeWebView();
-    _initConnectivityListener();
     super.onInit();
-  }
+    currentUrl.value = initialUrl;
 
-  @override
-  void onClose() {
-    _connectivitySubscription?.cancel();
-    super.onClose();
-  }
-
-  void initializeWebView() {
-    late final PlatformWebViewControllerCreationParams params;
-    if (WebViewPlatform.instance is WebKitWebViewPlatform) {
-      params = WebKitWebViewControllerCreationParams(
-        allowsInlineMediaPlayback: true,
-      );
-    } else if (WebViewPlatform.instance is AndroidWebViewController) {
-      params = AndroidWebViewControllerCreationParams();
-    } else {
-      params = const PlatformWebViewControllerCreationParams();
-    }
-
-    final controller = WebViewController.fromPlatformCreationParams(params);
-
-    controller
-      ..setJavaScriptMode(JavaScriptMode.unrestricted)
-      ..addJavaScriptChannel(
-        'FlutterBridge',
-        onMessageReceived: (JavaScriptMessage message) {
-          Get.snackbar(
-            AppConfig.appName,
-            message.message,
-            snackPosition: SnackPosition.BOTTOM,
-            duration: const Duration(seconds: 3),
+    pullToRefreshController = PullToRefreshController(
+      settings: PullToRefreshSettings(
+        color: const Color(0xFF1976D2),
+      ),
+      onRefresh: () async {
+        if (Platform.isAndroid) {
+          webViewController?.reload();
+        } else if (Platform.isIOS) {
+          webViewController?.loadUrl(
+            urlRequest: URLRequest(url: await webViewController?.getUrl()),
           );
-        },
-      )
-      ..setNavigationDelegate(NavigationDelegate(
-        onNavigationRequest: (NavigationRequest request) async {
-          final targetUri = Uri.tryParse(request.url);
-          final baseUri = Uri.tryParse(url);
-
-          if (targetUri == null || baseUri == null) {
-            return NavigationDecision.prevent;
-          }
-
-          final path = targetUri.path.toLowerCase();
-          if (path.endsWith('.pdf') ||
-              path.endsWith('.doc') ||
-              path.endsWith('.docx') ||
-              path.endsWith('.xls') ||
-              path.endsWith('.xlsx') ||
-              path.endsWith('.zip')) {
-            await launchExternalUrl(request.url);
-            return NavigationDecision.prevent;
-          }
-
-          if (AppConfig.isInternalUrl(targetUri, baseUri)) {
-            return NavigationDecision.navigate;
-          }
-
-          await launchExternalUrl(request.url);
-          return NavigationDecision.prevent;
-        },
-        onPageStarted: (startedUrl) {
-          isLoading.value = true;
-          hasInternetConnection.value = true;
-          currentUrl.value = startedUrl;
-        },
-        onProgress: (progress) {
-          loadingPercentage.value = progress;
-          if (progress > 60) {
-            _injectMobileAdaptation(controller);
-          }
-        },
-        onPageFinished: (finishedUrl) async {
-          isLoading.value = false;
-          hasInternetConnection.value = true;
-          loadingPercentage.value = 100;
-          currentUrl.value = finishedUrl;
-
-          final title = await controller.getTitle();
-          if (title != null && title.isNotEmpty) {
-            currentTitle.value = title;
-          }
-
-          await _injectMobileAdaptation(controller);
-          await _updateHistoryState();
-        },
-        onWebResourceError: (error) {
-          final isMainFrame = error.isForMainFrame ?? true;
-          if (isMainFrame &&
-              (error.errorType == WebResourceErrorType.hostLookup ||
-                  error.errorType == WebResourceErrorType.connect ||
-                  error.errorType == WebResourceErrorType.timeout)) {
-            hasInternetConnection.value = false;
-            loadingPercentage.value = 0;
-            isLoading.value = false;
-          }
-        },
-      ));
-
-    if (controller.platform is WebKitWebViewController) {
-      (controller.platform as WebKitWebViewController)
-          .setAllowsBackForwardNavigationGestures(true);
-    } else if (controller.platform is AndroidWebViewController) {
-      final androidController =
-          controller.platform as AndroidWebViewController;
-      androidController.setMediaPlaybackRequiresUserGesture(false);
-
-      androidController.setOnShowFileSelector((FileSelectorParams params) async {
-        final result = await FilePicker.platform.pickFiles(
-          allowMultiple: params.mode == FileSelectorMode.openMultiple,
-        );
-        if (result != null && result.files.isNotEmpty) {
-          return result.files
-              .where((f) => f.path != null)
-              .map((f) => Uri.file(f.path!).toString())
-              .toList();
         }
-        return [];
-      });
-    }
+      },
+    );
+  }
 
-    controller.loadRequest(Uri.parse(url));
+  void onWebViewCreated(InAppWebViewController controller) {
     webViewController = controller;
   }
 
-  Future<void> _injectMobileAdaptation(WebViewController controller) async {
+  void onLoadStart(InAppWebViewController controller, WebUri? url) {
+    isLoading.value = true;
+    hasError.value = false;
+    if (url != null) {
+      currentUrl.value = url.toString();
+    }
+    _updateNavigationButtons();
+  }
+
+  void onProgressChanged(InAppWebViewController controller, int newProgress) {
+    progress.value = newProgress / 100.0;
+    if (newProgress >= 40) {
+      _injectMobileAdaptation(controller);
+    }
+    if (newProgress == 100) {
+      pullToRefreshController.endRefreshing();
+      isLoading.value = false;
+    }
+  }
+
+  Future<void> onLoadStop(InAppWebViewController controller, WebUri? url) async {
+    isLoading.value = false;
+    pullToRefreshController.endRefreshing();
+    if (url != null) {
+      currentUrl.value = url.toString();
+    }
+    final title = await controller.getTitle();
+    if (title != null && title.isNotEmpty) {
+      pageTitle.value = title;
+    }
+    await _updateNavigationButtons();
+    await _injectMobileAdaptation(controller);
+  }
+
+  void onReceivedError(
+    InAppWebViewController controller,
+    WebResourceRequest request,
+    WebResourceError error,
+  ) {
+    if (request.isForMainFrame ?? true) {
+      isLoading.value = false;
+      pullToRefreshController.endRefreshing();
+      hasError.value = true;
+      errorMessage.value = error.description;
+    }
+  }
+
+  Future<void> _updateNavigationButtons() async {
+    if (webViewController != null) {
+      canGoBack.value = await webViewController!.canGoBack();
+      canGoForward.value = await webViewController!.canGoForward();
+    }
+  }
+
+  Future<void> goBack() async {
+    if (await webViewController?.canGoBack() ?? false) {
+      await webViewController?.goBack();
+    }
+  }
+
+  Future<void> goForward() async {
+    if (await webViewController?.canGoForward() ?? false) {
+      await webViewController?.goForward();
+    }
+  }
+
+  Future<void> reload() async {
+    hasError.value = false;
+    await webViewController?.reload();
+  }
+
+  Future<void> shareCurrentUrl() async {
+    if (currentUrl.value.isNotEmpty) {
+      await Share.share(currentUrl.value);
+    }
+  }
+
+  Future<NavigationActionPolicy> shouldOverrideUrlLoading(
+    InAppWebViewController controller,
+    NavigationAction navigationAction,
+  ) async {
+    final uri = navigationAction.request.url;
+    if (uri == null) return NavigationActionPolicy.ALLOW;
+
+    final scheme = uri.scheme.toLowerCase();
+    if (!['http', 'https', 'file', 'chrome', 'data', 'javascript', 'about']
+        .contains(scheme)) {
+      if (await canLaunchUrl(uri)) {
+        await launchUrl(uri, mode: LaunchMode.externalApplication);
+        return NavigationActionPolicy.CANCEL;
+      }
+    }
+
+    return NavigationActionPolicy.ALLOW;
+  }
+
+  Future<void> onDownloadStartRequest(
+    InAppWebViewController controller,
+    DownloadStartRequest downloadStartRequest,
+  ) async {
+    final url = downloadStartRequest.url.toString();
+    try {
+      if (Platform.isAndroid) {
+        await Permission.storage.request();
+      }
+      final uri = Uri.parse(url);
+      if (await canLaunchUrl(uri)) {
+        await launchUrl(uri, mode: LaunchMode.externalApplication);
+      }
+    } catch (e) {
+      if (kDebugMode) {
+        print('Download error: $e');
+      }
+    }
+  }
+
+  Future<void> _injectMobileAdaptation(InAppWebViewController controller) async {
     if (currentUrl.value.contains('gosuslugi.ru')) return;
 
     try {
-      await controller.runJavaScript('''
+      await controller.evaluateJavascript(source: '''
 (function() {
   var meta = document.querySelector('meta[name="viewport"]');
   if (!meta) {
@@ -174,8 +184,15 @@ class WebViewerController extends GetxController {
   }
   meta.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes');
 
-  var styleId = 'navigator-do-mobile-fix-v6';
-  ['navigator-do-mobile-fix-v4', 'navigator-do-mobile-fix-v5'].forEach(function(id) {
+  var styleId = 'navigator-do-mobile-fix-v10';
+  [
+    'navigator-do-mobile-fix-v4',
+    'navigator-do-mobile-fix-v5',
+    'navigator-do-mobile-fix-v6',
+    'navigator-do-mobile-fix-v7',
+    'navigator-do-mobile-fix-v8',
+    'navigator-do-mobile-fix-v9'
+  ].forEach(function(id) {
     var old = document.getElementById(id);
     if (old) old.remove();
   });
@@ -194,27 +211,33 @@ class WebViewerController extends GetxController {
         box-sizing: border-box !important;
       }
 
-      /* 1. Исправление обрезанной шапки */
-      header, nav, .header, .navbar {
+      /* 1. Узкая компактная шапка без лишней белой полосы снизу */
+      header, nav, .header, .navbar, .nd-header-root {
         width: 100% !important;
         max-width: 100vw !important;
-        padding: 6px 10px !important;
-        min-height: 48px !important;
+        padding: 3px 10px !important;
+        min-height: 0 !important;
         height: auto !important;
+        max-height: 46px !important;
         margin: 0 !important;
         left: 0 !important;
         right: 0 !important;
         transform: none !important;
+        overflow: hidden !important;
       }
-      header > *, nav > * {
+      header > *, nav > *, .nd-header-root > * {
         max-width: 100% !important;
-        margin-left: 0 !important;
-        padding-left: 0 !important;
+        min-height: 0 !important;
+        height: auto !important;
+        margin-top: 0 !important;
+        margin-bottom: 0 !important;
+        padding-top: 1px !important;
+        padding-bottom: 1px !important;
         left: 0 !important;
         transform: none !important;
       }
-      header img, nav img {
-        max-height: 28px !important;
+      header img, nav img, .nd-header-root img {
+        max-height: 22px !important;
         width: auto !important;
       }
       .nd-header-fixed {
@@ -223,461 +246,543 @@ class WebViewerController extends GetxController {
         justify-content: space-between !important;
         flex-wrap: nowrap !important;
         width: 100% !important;
-        gap: 8px !important;
+        min-height: 0 !important;
+        height: auto !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        gap: 6px !important;
       }
       .nd-header-title-wrap {
         position: static !important;
         transform: none !important;
         margin: 0 !important;
         padding: 0 !important;
+        min-height: 0 !important;
+        height: auto !important;
         width: auto !important;
-        max-width: calc(100vw - 64px) !important;
+        max-width: calc(100vw - 68px) !important;
         flex: 1 1 auto !important;
         text-align: left !important;
       }
       .nd-header-title-wrap * {
         position: static !important;
         transform: none !important;
-        margin-left: 0 !important;
-        padding-left: 0 !important;
-        font-size: 10.5px !important;
-        line-height: 1.2 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        min-height: 0 !important;
+        height: auto !important;
+        font-size: 9.5px !important;
+        line-height: 1.12 !important;
         white-space: normal !important;
         word-break: normal !important;
         overflow-wrap: break-word !important;
         text-align: left !important;
       }
 
-      /* Таблицы (Дети, Сертификаты, Заявки): без разрыва слов по буквам */
-      .dataTables_wrapper, .table-responsive, table {
-        display: block !important;
-        width: 100% !important;
-        max-width: 100% !important;
-        overflow-x: auto !important;
-        -webkit-overflow-scrolling: touch !important;
-      }
-      table th, table td {
-        white-space: nowrap !important;
-        word-break: normal !important;
-        overflow-wrap: normal !important;
-        padding: 8px 10px !important;
-        font-size: 13px !important;
-      }
-
-      button, .btn, a.btn, [role="button"] {
-        max-width: 100% !important;
-        white-space: normal !important;
-        height: auto !important;
-        font-size: 13px !important;
-      }
-
-      input:not([type="checkbox"]):not([type="radio"]),
-      select,
-      textarea {
-        max-width: 100% !important;
-        font-size: 16px !important;
-      }
-
-      /* Сетка 3 в ряд (контакты, плитки кабинета) */
-      .nd-grid-3 {
-        display: grid !important;
-        grid-template-columns: repeat(3, 1fr) !important;
-        gap: 6px !important;
-        width: 100% !important;
-      }
-      .nd-grid-3 > * {
-        width: 100% !important;
-        max-width: 100% !important;
-        min-width: 0 !important;
-        margin: 0 !important;
-        padding: 6px 4px !important;
-        min-height: 56px !important;
-        height: auto !important;
-        display: flex !important;
-        flex-direction: column !important;
+      /* Увеличение кнопки бургер-меню (три полоски) */
+      header button,
+      nav button,
+      .nd-header-root button,
+      .nd-header-fixed button,
+      .navbar-toggler,
+      [class*="burger"],
+      [class*="menu-btn"],
+      [class*="hamburger"] {
+        min-width: 40px !important;
+        min-height: 40px !important;
+        width: 40px !important;
+        height: 40px !important;
+        padding: 6px !important;
+        display: inline-flex !important;
         align-items: center !important;
         justify-content: center !important;
-        text-align: center !important;
+        flex-shrink: 0 !important;
       }
-      .nd-grid-3 * {
-        font-size: 10px !important;
-        line-height: 1.15 !important;
-        word-break: normal !important;
-        overflow-wrap: break-word !important;
-        hyphens: auto !important;
+      header button svg,
+      nav button svg,
+      .nd-header-root button svg,
+      .nd-header-fixed button svg,
+      .navbar-toggler svg,
+      header button img,
+      nav button img,
+      .nd-header-root button img,
+      .nd-header-fixed button img {
+        width: 24px !important;
+        height: 24px !important;
+        max-width: 24px !important;
+        max-height: 24px !important;
       }
-      .nd-grid-3 > * img, .nd-grid-3 > * svg {
-        max-width: 22px !important;
-        max-height: 22px !important;
-        margin-bottom: 3px !important;
-      }
-
-      /* 2. Направления деятельности: 3 в ряд */
-      .nd-grid-3-dirs {
-        display: grid !important;
-        grid-template-columns: repeat(3, 1fr) !important;
-        gap: 6px !important;
-        width: 100% !important;
-      }
-      .nd-grid-3-dirs > * {
-        width: 100% !important;
-        max-width: 100% !important;
-        min-width: 0 !important;
-        margin: 0 !important;
-        height: 76px !important;
-        min-height: 76px !important;
-        max-height: 76px !important;
-        padding: 6px !important;
-        overflow: hidden !important;
-        border-radius: 10px !important;
-        position: relative !important;
-        display: flex !important;
-        align-items: flex-end !important;
-      }
-      .nd-grid-3-dirs > * img {
-        position: absolute !important;
-        inset: 0 !important;
-        width: 100% !important;
-        height: 100% !important;
-        object-fit: cover !important;
-        z-index: 0 !important;
-      }
-      .nd-grid-3-dirs > * * {
-        position: relative !important;
-        z-index: 1 !important;
-        font-size: 9.5px !important;
-        line-height: 1.15 !important;
-        word-break: normal !important;
-        overflow-wrap: break-word !important;
-        hyphens: auto !important;
-        margin: 0 !important;
+      header button span,
+      nav button span,
+      .nd-header-root button span,
+      .nd-header-fixed button span,
+      header button i,
+      nav button i,
+      .nd-header-root button i,
+      .nd-header-fixed button i {
+        transform: scale(1.4) !important;
+        font-size: 22px !important;
       }
 
-      /* 3. Карточки "Что такое / Как получить / На что использовать сертификат": 3 в ряд */
-      .nd-grid-3-certs {
-        display: grid !important;
-        grid-template-columns: repeat(3, 1fr) !important;
-        gap: 6px !important;
-        width: 100% !important;
-      }
-      .nd-grid-3-certs > * {
-        width: 100% !important;
-        max-width: 100% !important;
-        min-width: 0 !important;
-        margin: 0 !important;
-        padding: 8px 6px !important;
-        min-height: 92px !important;
-        height: auto !important;
-        border-radius: 12px !important;
-        display: flex !important;
-        flex-direction: column !important;
-        justify-content: space-between !important;
-        align-items: flex-start !important;
-        overflow: hidden !important;
-        position: relative !important;
-      }
-      .nd-grid-3-certs > * img,
-      .nd-grid-3-certs > * svg {
-        max-width: 34px !important;
-        max-height: 34px !important;
-        width: auto !important;
-        height: auto !important;
-        position: static !important;
-        align-self: flex-end !important;
-        margin-top: 4px !important;
-      }
-      .nd-grid-3-certs > * * {
-        position: static !important;
-        font-size: 10px !important;
-        line-height: 1.15 !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        word-break: normal !important;
-        overflow-wrap: break-word !important;
-      }
-
-      /* 4. Компактный синий баннер "Записаться на программу" */
-      .nd-banner-compact {
-        padding: 14px 16px !important;
-        min-height: auto !important;
-        height: auto !important;
-        border-radius: 14px !important;
-        margin-bottom: 10px !important;
-        display: flex !important;
-        flex-direction: column !important;
-        align-items: flex-start !important;
-        justify-content: center !important;
-        gap: 10px !important;
-      }
-      .nd-banner-compact h1,
-      .nd-banner-compact h2,
-      .nd-banner-compact h3,
-      .nd-banner-compact p,
-      .nd-banner-compact div,
-      .nd-banner-compact span {
-        font-size: 15px !important;
-        line-height: 1.25 !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        max-width: 100% !important;
-      }
-      .nd-banner-compact a,
-      .nd-banner-compact button {
-        padding: 7px 16px !important;
-        font-size: 12.5px !important;
-        border-radius: 8px !important;
-        margin: 0 !important;
-        min-height: 0 !important;
-      }
-    `;
-    document.head.appendChild(style);
-  }
-
-  function isRootOrUnsafe(el) {
-    if (!el) return true;
-    var tag = el.tagName;
-    if (tag === 'BODY' || tag === 'HTML' || tag === 'MAIN' || tag === 'HEADER' || tag === 'NAV' || tag === 'FOOTER') return true;
-    if (el.id === 'app' || el.id === 'root' || el.id === '__nuxt' || el.id === '__next') return true;
-    if (el.offsetHeight > 1200) return true;
-    return false;
-  }
-
-  function findGridContainer(el, minChildren, maxChildren) {
-    var cur = el.closest('a') || el.parentElement;
-    for (var i = 0; i < 4 && cur; i++) {
-      var parent = cur.parentElement;
-      if (parent && !isRootOrUnsafe(parent)) {
-        var count = parent.children.length;
-        if (count >= minChildren && count <= maxChildren) {
-          return parent;
-        }
-      }
-      cur = parent;
-    }
-    return null;
-  }
-
-  function adaptNavigatorLayout() {
-    // 1. Шапка ("ОРЕНБУРГСКАЯ ОБЛАСТЬ...")
-    var header = document.querySelector('header') || document.querySelector('nav');
-    if (header) {
-      header.querySelectorAll('div, a, span, p').forEach(function(el) {
-        var txt = (el.textContent || '').toUpperCase();
-        if (txt.indexOf('ОРЕНБУРГСКАЯ') !== -1 && txt.length < 150) {
-          var block = el;
-          while (block.parentElement && block.parentElement !== header && block.parentElement.offsetWidth < window.innerWidth * 0.85) {
-            block = block.parentElement;
-          }
-          block.classList.add('nd-header-title-wrap');
-          if (block.parentElement) {
-            block.parentElement.classList.add('nd-header-fixed');
-          }
-        }
-      });
-    }
-
-    // 2. Синий баннер "Записаться на программу дополнительного образования"
-    document.querySelectorAll('div, section, a').forEach(function(el) {
-      var txt = (el.textContent || '').trim();
-      if (txt.indexOf('Записаться на программу дополнительного образования') !== -1 && txt.length < 120) {
-        var box = el;
-        for (var i = 0; i < 4 && box; i++) {
-          if (!isRootOrUnsafe(box) && box.offsetHeight >= 150 && box.offsetHeight <= 480 && box.querySelector('a, button')) {
-            box.classList.add('nd-banner-compact');
-            break;
-          }
-          box = box.parentElement;
-        }
-      }
-    });
-
-    // 3. Карточки сертификатов -> 3 в ряд
-    var certTitles = ['Что такое сертификат', 'Как получить сертификат', 'На что использовать сертификат'];
-    certTitles.forEach(function(title) {
-      document.querySelectorAll('a, div, h2, h3, p, span').forEach(function(el) {
-        if (el.textContent && el.textContent.indexOf(title) !== -1 && el.textContent.length < 80) {
-          var grid = findGridContainer(el, 3, 4);
-          if (grid) {
-            grid.classList.add('nd-grid-3-certs');
-          }
-        }
-      });
-    });
-
-    // 4. Карточки направлений деятельности -> 3 в ряд
-    var dirTitles = ['Художественная', 'Физкультурно-спортивная', 'Техническая', 'Естественнонаучная', 'Туристско-краеведческая', 'Социально-гуманитарная'];
-    dirTitles.forEach(function(title) {
-      document.querySelectorAll('a, div, span, p, h3, h4').forEach(function(el) {
-        if (el.textContent && el.textContent.trim() === title) {
-          var grid = findGridContainer(el, 4, 10);
-          if (grid) {
-            grid.classList.remove('nd-grid-2-dirs');
-            grid.classList.add('nd-grid-3-dirs');
-          }
-        }
-      });
-    });
-
-    // 5. Блоки "Наши контакты", "Часто задаваемые вопросы", "Информация..." -> 3 в ряд
-    var infoTitles = ['Наши контакты', 'Часто задаваемые вопросы', 'Информация о работе навигатора'];
-    infoTitles.forEach(function(title) {
-      document.querySelectorAll('a, div, span').forEach(function(el) {
-        if (el.textContent && el.textContent.indexOf(title) !== -1 && el.textContent.length < 100) {
-          var grid = findGridContainer(el, 3, 3);
-          if (grid) {
-            grid.classList.add('nd-grid-3');
-          }
-        }
-      });
-    });
-
-    // 6. Плитки в Личном кабинете -> 3 в ряд
-    if (window.location.pathname.indexOf('/acc') !== -1) {
-      var cabinetTiles = ['Профиль', 'Дети', 'Сертификаты', 'Заявки', 'Избранное', 'Инвентаризация', 'Мои программы', 'Журналы ДО'];
-      cabinetTiles.forEach(function(title) {
-        document.querySelectorAll('a, div, span').forEach(function(el) {
-          if (el.textContent && el.textContent.trim() === title) {
-            if (el.closest('header') || el.closest('nav')) return;
-            var grid = findGridContainer(el, 2, 20);
-            if (grid) {
-              grid.classList.add('nd-grid-3');
-            }
-          }
-        });
-      });
-    }
-
-    // 7. Кнопки над таблицами ("Добавить учащегося", "Предоставить доступ")
-    document.querySelectorAll('a, button').forEach(function(btn) {
-      if (btn.textContent && (btn.textContent.indexOf('Добавить учащегося') !== -1 || btn.textContent.indexOf('Предоставить доступ') !== -1)) {
-        if (btn.parentElement && !isRootOrUnsafe(btn.parentElement)) {
-          btn.parentElement.style.display = 'flex';
-          btn.parentElement.style.flexWrap = 'wrap';
-          btn.parentElement.style.gap = '8px';
-        }
-        btn.style.flex = '1 1 auto';
-        btn.style.maxWidth = '100%';
-      }
-    });
-  }
-
-  adaptNavigatorLayout();
-
-  if (!window._ndObserverAttached) {
-    window._ndObserverAttached = true;
-    var timer = null;
-    var observer = new MutationObserver(function() {
-      clearTimeout(timer);
-      timer = setTimeout(adaptNavigatorLayout, 250);
-    });
-    observer.observe(document.body, { childList: true, subtree: true });
-  }
+      /* 2. Сокращение больших пустых расстояний между всеми секциями и блоками */
+      main, section, .section, .container, .container-fluid, .wrapper, .nd-compact-section {
+min-height: 0 !important;
+height: auto !important;
+}
+section, .section, .nd-compact-section {
+padding-top: 6px !important;
+padding-bottom: 6px !important;
+margin-top: 0 !important;
+margin-bottom: 6px !important;
+}
+header + *, nav + *, .nd-header-root + * {
+margin-top: 2px !important;
+padding-top: 4px !important;
+}
+/* Таблицы (Дети, Сертификаты, Заявки) */
+.dataTables_wrapper, .table-responsive, table {
+display: block !important;
+width: 100% !important;
+max-width: 100% !important;
+overflow-x: auto !important;
+-webkit-overflow-scrolling: touch !important;
+}
+table th, table td {
+white-space: nowrap !important;
+word-break: normal !important;
+overflow-wrap: normal !important;
+padding: 8px 10px !important;
+font-size: 13px !important;
+}
+button, .btn, a.btn, [role="button"] {
+max-width: 100% !important;
+white-space: normal !important;
+height: auto !important;
+font-size: 13px !important;
+}
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+max-width: 100% !important;
+font-size: 16px !important;
+}
+/* Сетка 3 в ряд (контакты, плитки кабинета) */
+.nd-grid-3 {
+display: grid !important;
+grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+gap: 6px !important;
+width: 100% !important;
+margin-top: 0 !important;
+margin-bottom: 6px !important;
+}
+.nd-grid-3 > * {
+width: 100% !important;
+max-width: 100% !important;
+min-width: 0 !important;
+margin: 0 !important;
+padding: 6px 4px !important;
+min-height: 54px !important;
+height: auto !important;
+display: flex !important;
+flex-direction: column !important;
+align-items: center !important;
+justify-content: center !important;
+text-align: center !important;
+}
+.nd-grid-3 * {
+font-size: 10px !important;
+line-height: 1.15 !important;
+word-break: normal !important;
+overflow-wrap: break-word !important;
+hyphens: auto !important;
+}
+.nd-grid-3 > * img, .nd-grid-3 > * svg {
+max-width: 20px !important;
+max-height: 20px !important;
+margin-bottom: 3px !important;
+}
+/* 3. Направления деятельности: строго 3 в ряд */
+.nd-grid-3-dirs {
+display: grid !important;
+grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+gap: 6px !important;
+width: 100% !important;
+max-width: 100% !important;
+padding: 0 6px !important;
+margin-top: 4px !important;
+margin-bottom: 6px !important;
+}
+.nd-grid-3-dirs > * {
+width: 100% !important;
+max-width: 100% !important;
+min-width: 0 !important;
+flex: none !important;
+margin: 0 !important;
+padding: 0 !important;
+height: 74px !important;
+min-height: 74px !important;
+max-height: 74px !important;
+overflow: hidden !important;
+border-radius: 10px !important;
+position: relative !important;
+display: flex !important;
+align-items: flex-end !important;
+}
+.nd-grid-3-dirs > * > a,
+.nd-grid-3-dirs > * > div {
+width: 100% !important;
+height: 100% !important;
+min-height: 74px !important;
+max-height: 74px !important;
+margin: 0 !important;
+padding: 5px !important;
+position: relative !important;
+display: flex !important;
+align-items: flex-end !important;
+border-radius: 10px !important;
+overflow: hidden !important;
+}
+.nd-grid-3-dirs img {
+position: absolute !important;
+inset: 0 !important;
+width: 100% !important;
+height: 100% !important;
+object-fit: cover !important;
+z-index: 0 !important;
+}
+.nd-grid-3-dirs p,
+.nd-grid-3-dirs span,
+.nd-grid-3-dirs h2,
+.nd-grid-3-dirs h3,
+.nd-grid-3-dirs h4,
+.nd-grid-3-dirs div:not(:has(img)) {
+position: relative !important;
+z-index: 2 !important;
+font-size: 9px !important;
+line-height: 1.15 !important;
+word-break: normal !important;
+overflow-wrap: break-word !important;
+hyphens: auto !important;
+margin: 0 !important;
+padding: 2px 3px !important;
+text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75) !important;
+}
+/* 4. Карточки сертификатов: 3 в ряд, маленькие картинки снизу, текст сверху /
+.nd-grid-3-certs {
+display: grid !important;
+grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+gap: 6px !important;
+width: 100% !important;
+margin-top: 0 !important;
+margin-bottom: 6px !important;
+}
+.nd-grid-3-certs > * {
+width: 100% !important;
+max-width: 100% !important;
+min-width: 0 !important;
+margin: 0 !important;
+padding: 6px 5px 5px 5px !important;
+min-height: 86px !important;
+height: auto !important;
+border-radius: 12px !important;
+display: flex !important;
+flex-direction: column !important;
+justify-content: space-between !important;
+align-items: stretch !important;
+overflow: hidden !important;
+position: relative !important;
+background-position: right 4px bottom 4px !important;
+background-size: 32px auto !important;
+background-repeat: no-repeat !important;
+}
+.nd-grid-3-certs > * > a,
+.nd-grid-3-certs > * > div {
+width: 100% !important;
+height: 100% !important;
+min-height: 74px !important;
+margin: 0 !important;
+padding: 0 !important;
+display: flex !important;
+flex-direction: column !important;
+justify-content: space-between !important;
+align-items: stretch !important;
+position: static !important;
+background-position: right bottom !important;
+background-size: 32px auto !important;
+background-repeat: no-repeat !important;
+}
+/ Текстовая часть строго сверху /
+.nd-grid-3-certs .nd-cert-text {
+position: relative !important;
+z-index: 3 !important;
+font-size: 9px !important;
+line-height: 1.15 !important;
+font-weight: 600 !important;
+text-align: left !important;
+margin: 0 0 4px 0 !important;
+padding: 0 !important;
+width: 100% !important;
+max-width: 100% !important;
+word-break: normal !important;
+overflow-wrap: break-word !important;
+order: -1 !important;
+}
+/ Нижний ряд для уменьшенных иконок карточки */
+.nd-grid-3-certs .nd-cert-icons-row {
+display: flex !important;
+flex-direction: row !important;
+align-items: flex-end !important;
+justify-content: flex-end !important;
+gap: 3px !important;
+width: 100% !important;
+min-height: 22px !important;
+margin-top: auto !important;
+position: static !important;
+z-index: 1 !important;
+}
+.nd-grid-3-certs img,
+.nd-grid-3-certs svg {
+position: static !important;
+inset: auto !important;
+top: auto !important;
+left: auto !important;
+right: auto !important;
+bottom: auto !important;
+transform: none !important;
+max-width: 19px !important;
+max-height: 19px !important;
+width: auto !important;
+height: auto !important;
+object-fit: contain !important;
+margin: 0 !important;
+flex-shrink: 1 !important;
+}
+/* 5. Компактный синий баннер "Записаться на программу" */
+.nd-banner-compact {
+padding: 12px 14px !important;
+min-height: auto !important;
+height: auto !important;
+border-radius: 14px !important;
+margin-top: 0 !important;
+margin-bottom: 6px !important;
+display: flex !important;
+flex-direction: column !important;
+align-items: flex-start !important;
+justify-content: center !important;
+gap: 8px !important;
+}
+.nd-banner-compact h1,
+.nd-banner-compact h2,
+.nd-banner-compact h3,
+.nd-banner-compact p,
+.nd-banner-compact div,
+.nd-banner-compact span {
+font-size: 14px !important;
+line-height: 1.25 !important;
+margin: 0 !important;
+padding: 0 !important;
+max-width: 100% !important;
+}
+.nd-banner-compact a,
+.nd-banner-compact button {
+padding: 6px 14px !important;
+font-size: 12px !important;
+border-radius: 8px !important;
+margin: 0 !important;
+min-height: 0 !important;
+}
+`;
+document.head.appendChild(style);
+}
+function isRootOrUnsafe(el) {
+if (!el) return true;
+var tag = el.tagName;
+if (tag === 'BODY' || tag === 'HTML' || tag === 'MAIN' || tag === 'HEADER' || tag === 'NAV' || tag === 'FOOTER') return true;
+if (el.id === 'app' || el.id === 'root' || el.id === '__nuxt' || el.id === '__next') return true;
+return false;
+}
+function findCommonAncestor(el1, el2) {
+if (!el1 || !el2) return null;
+var ancestors = [];
+var cur = el1.parentElement;
+while (cur && !isRootOrUnsafe(cur)) {
+ancestors.push(cur);
+cur = cur.parentElement;
+}
+cur = el2.parentElement;
+while (cur && !isRootOrUnsafe(cur)) {
+if (ancestors.indexOf(cur) !== -1) {
+return cur;
+}
+cur = cur.parentElement;
+}
+return null;
+}
+function compactAncestors(el, levels) {
+var cur = el ? el.parentElement : null;
+for (var i = 0; i < levels && cur && !isRootOrUnsafe(cur); i++) {
+cur.classList.add('nd-compact-section');
+cur = cur.parentElement;
+}
+}
+function findGridContainer(el, minChildren, maxChildren) {
+var cur = el.closest('a') || el.parentElement;
+for (var i = 0; i < 5 && cur; i++) {
+var parent = cur.parentElement;
+if (parent && !isRootOrUnsafe(parent)) {
+var count = parent.children.length;
+if (count >= minChildren && count <= maxChildren) {
+return parent;
+}
+}
+cur = parent;
+}
+return null;
+}
+function fixCertCardInternalLayout(card) {
+if (!card || card.dataset.ndCertFixed === '1') return;
+card.dataset.ndCertFixed = '1';
+var textNodes = [];
+card.querySelectorAll('p, span, h1, h2, h3, h4, div').forEach(function(el) {
+if (el.children.length === 0 && (el.textContent || '').trim().length > 0) {
+el.classList.add('nd-cert-text');
+textNodes.push(el);
+}
+});
+var mediaNodes = Array.prototype.slice.call(card.querySelectorAll('img, svg'));
+if (mediaNodes.length > 0) {
+var container = (textNodes[0] && textNodes[0].parentElement) ? textNodes[0].parentElement : card;
+var iconsRow = document.createElement('div');
+iconsRow.className = 'nd-cert-icons-row';
+mediaNodes.forEach(function(media) {
+iconsRow.appendChild(media);
+});
+container.appendChild(iconsRow);
+}
+}
+function adaptNavigatorLayout() {
+// 1. Шапка ("ОРЕНБУРГСКАЯ ОБЛАСТЬ...")
+document.querySelectorAll('header, nav, div').forEach(function(el) {
+var txt = (el.textContent || '').toUpperCase();
+if (txt.indexOf('ОРЕНБУРГСКАЯ ОБЛАСТЬ') !== -1 && txt.indexOf('НАВИГАТОР ДОПОЛНИТЕЛЬНОГО') !== -1 && txt.length < 180) {
+var block = el;
+while (block.parentElement && !isRootOrUnsafe(block.parentElement) && block.parentElement.offsetHeight < 180) {
+block = block.parentElement;
+}
+el.classList.add('nd-header-title-wrap');
+if (el.parentElement) {
+el.parentElement.classList.add('nd-header-fixed');
+}
+if (block) {
+block.classList.add('nd-header-root');
+}
+}
+});
+// 2. Карточки направлений деятельности -> находим общий контейнер для "Художественная" и "Физкультурно-спортивная"
+var elArt = null;
+var elSport = null;
+document.querySelectorAll('a, div, span, p, h2, h3, h4').forEach(function(el) {
+var t = (el.textContent || '').trim();
+if (t === 'Художественная' && el.children.length === 0) elArt = el;
+if ((t === 'Физкультурно-спортивная' || t === 'Физкультурно-спортивное') && el.children.length === 0) elSport = el;
+});
+if (elArt && elSport) {
+var dirsGrid = findCommonAncestor(elArt, elSport);
+if (dirsGrid && dirsGrid.children.length >= 2) {
+dirsGrid.classList.add('nd-grid-3-dirs');
+compactAncestors(dirsGrid, 4);
+}
+}
+// 3. Синий баннер "Записаться на программу дополнительного образования"
+document.querySelectorAll('div, section, a').forEach(function(el) {
+var txt = (el.textContent || '').trim();
+if (txt.indexOf('Записаться на программу дополнительного образования') !== -1 && txt.length < 120) {
+var box = el;
+for (var i = 0; i < 4 && box; i++) {
+if (!isRootOrUnsafe(box) && box.offsetHeight >= 150 && box.offsetHeight <= 480 && box.querySelector('a, button')) {
+box.classList.add('nd-banner-compact');
+compactAncestors(box, 4);
+break;
+}
+box = box.parentElement;
+}
+}
+});
+// 4. Карточки сертификатов -> 3 в ряд + разнесение текста и уменьшенных картинок
+var elCert1 = null;
+var elCert2 = null;
+document.querySelectorAll('a, div, h2, h3, p, span').forEach(function(el) {
+var t = (el.textContent || '').trim();
+if (t.indexOf('Что такое сертификат') !== -1 && t.length < 60 && el.children.length === 0) elCert1 = el;
+if (t.indexOf('Как получить сертификат') !== -1 && t.length < 60 && el.children.length === 0) elCert2 = el;
+});
+if (elCert1 && elCert2) {
+var certsGrid = findCommonAncestor(elCert1, elCert2);
+if (certsGrid && certsGrid.children.length >= 3) {
+certsGrid.classList.add('nd-grid-3-certs');
+compactAncestors(certsGrid, 4);
+Array.prototype.forEach.call(certsGrid.children, function(card) {
+fixCertCardInternalLayout(card);
+});
+}
+}
+// 5. Блоки "Наши контакты", "Часто задаваемые вопросы", "Информация..." -> 3 в ряд + сжатие отступов вокруг
+var infoTitles = ['Наши контакты', 'Часто задаваемые вопросы', 'Информация о работе навигатора'];
+infoTitles.forEach(function(title) {
+document.querySelectorAll('a, div, span').forEach(function(el) {
+if (el.textContent && el.textContent.indexOf(title) !== -1 && el.textContent.length < 100) {
+var grid = findGridContainer(el, 3, 3);
+if (grid) {
+grid.classList.add('nd-grid-3');
+compactAncestors(grid, 4);
+}
+}
+});
+});
+// 6. Плитки в Личном кабинете -> 3 в ряд
+if (window.location.pathname.indexOf('/acc') !== -1) {
+var cabinetTiles = ['Профиль', 'Дети', 'Сертификаты', 'Заявки', 'Избранное', 'Инвентаризация', 'Мои программы', 'Журналы ДО'];
+cabinetTiles.forEach(function(title) {
+document.querySelectorAll('a, div, span').forEach(function(el) {
+if (el.textContent && el.textContent.trim() === title) {
+if (el.closest('header') || el.closest('nav')) return;
+var grid = findGridContainer(el, 2, 20);
+if (grid) {
+grid.classList.add('nd-grid-3');
+}
+}
+});
+});
+}
+// 7. Кнопки над таблицами
+document.querySelectorAll('a, button').forEach(function(btn) {
+if (btn.textContent && (btn.textContent.indexOf('Добавить учащегося') !== -1 || btn.textContent.indexOf('Предоставить доступ') !== -1)) {
+if (btn.parentElement && !isRootOrUnsafe(btn.parentElement)) {
+btn.parentElement.style.display = 'flex';
+btn.parentElement.style.flexWrap = 'wrap';
+btn.parentElement.style.gap = '8px';
+}
+btn.style.flex = '1 1 auto';
+btn.style.maxWidth = '100%';
+}
+});
+}
+adaptNavigatorLayout();
+if (!window._ndObserverAttached) {
+window._ndObserverAttached = true;
+var timer = null;
+var observer = new MutationObserver(function() {
+clearTimeout(timer);
+timer = setTimeout(adaptNavigatorLayout, 250);
+});
+observer.observe(document.body, { childList: true, subtree: true });
+}
 })();
 ''');
-    } catch (e) {}
-  }
-
-  void _initConnectivityListener() {
-    _connectivitySubscription = Connectivity()
-        .onConnectivityChanged
-        .listen((List<ConnectivityResult> results) {
-      final isOnline = results.any((r) => r != ConnectivityResult.none);
-      if (isOnline && !hasInternetConnection.value) {
-        retryConnection();
-      }
-    });
-  }
-
-  Future<void> _updateHistoryState() async {
-    canGoBackHistory.value = await webViewController.canGoBack();
-    canGoForwardHistory.value = await webViewController.canGoForward();
-  }
-
-  Future<void> retryConnection() async {
-    hasInternetConnection.value = true;
-    loadingPercentage.value = 0;
-    isLoading.value = true;
-    await webViewController.reload();
-  }
-
-  Future<void> pullToRefresh() async {
-    hasInternetConnection.value = true;
-    await webViewController.reload();
-  }
-
-  Future<void> launchExternalUrl(String targetUrl) async {
-    final uri = Uri.tryParse(targetUrl);
-    if (uri != null) {
-      try {
-        if (await canLaunchUrl(uri)) {
-          await launchUrl(uri, mode: LaunchMode.externalApplication);
-          return;
-        }
-      } catch (e) {}
-    }
-    Get.snackbar(
-      'Ошибка',
-      'Не удалось открыть ссылку',
-      snackPosition: SnackPosition.BOTTOM,
-    );
-  }
-
-  Future<bool> canGoBack() async => await webViewController.canGoBack();
-
-  Future<void> goBack() async {
-    if (await canGoBack()) {
-      await webViewController.goBack();
-      await _updateHistoryState();
-    }
-  }
-
-  Future<void> goForward() async {
-    if (await webViewController.canGoForward()) {
-      await webViewController.goForward();
-      await _updateHistoryState();
-    }
-  }
-
-  Future<void> shareCurrentUrl() async {
-    final urlToShare = currentUrl.value.isNotEmpty ? currentUrl.value : url;
-    final title =
-        currentTitle.value.isNotEmpty ? currentTitle.value : AppConfig.appName;
-    await Share.share(urlToShare, subject: title);
-  }
-
-  Future<void> copyCurrentUrl() async {
-    final urlToCopy = currentUrl.value.isNotEmpty ? currentUrl.value : url;
-    await Clipboard.setData(ClipboardData(text: urlToCopy));
-    Get.snackbar(
-      'Скопировано',
-      'Ссылка скопирована в буфер обмена',
-      snackPosition: SnackPosition.BOTTOM,
-      duration: const Duration(seconds: 2),
-      margin: const EdgeInsets.all(16),
-    );
-  }
-
-  Future<void> openInExternalBrowser() async {
-    final urlToOpen = currentUrl.value.isNotEmpty ? currentUrl.value : url;
-    await launchExternalUrl(urlToOpen);
-  }
-
-  bool handleExitPress() {
-    if (!AppConfig.enableDoubleTapExit) return true;
-
-    final now = DateTime.now();
-    if (_lastBackPressTime == null ||
-        now.difference(_lastBackPressTime!) > AppConfig.doubleTapExitDuration) {
-      _lastBackPressTime = now;
-      Get.rawSnackbar(
-        message: 'Нажмите «Назад» ещё раз для выхода',
-        duration: AppConfig.doubleTapExitDuration,
-        snackPosition: SnackPosition.BOTTOM,
-        margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
-        borderRadius: 12,
-      );
-      return false;
-    }
-    return true;
-  }
+} catch (e) {
+if (kDebugMode) {
+print('Injection error: $e');
+}
+}
+}
 }
