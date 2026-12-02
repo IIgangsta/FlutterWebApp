@@ -174,7 +174,7 @@ class WebViewerController extends GetxController {
   }
   meta.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes');
 
-  var styleId = 'navigator-do-mobile-fix-v24';
+  var styleId = 'navigator-do-mobile-fix-v25';
   [
     'navigator-do-mobile-fix-v4',
     'navigator-do-mobile-fix-v5',
@@ -195,7 +195,8 @@ class WebViewerController extends GetxController {
     'navigator-do-mobile-fix-v20',
     'navigator-do-mobile-fix-v21',
     'navigator-do-mobile-fix-v22',
-    'navigator-do-mobile-fix-v23'
+    'navigator-do-mobile-fix-v23',
+    'navigator-do-mobile-fix-v24'
   ].forEach(function(id) {
     var old = document.getElementById(id);
     if (old) old.remove();
@@ -293,13 +294,13 @@ class WebViewerController extends GetxController {
         text-align: left !important;
       }
 
-      /* Кнопка бургер-меню (три полоски) */
+/* Кнопка бургер-меню (три полоски) /
 header button,
 nav button,
 .nd-header-root button,
 .nd-header-fixed button,
 .navbar-toggler,
-[class*="burger"],
+[class="burger"],
 [class*="menu-btn"],
 [class*="hamburger"] {
 min-width: 34px !important;
@@ -674,34 +675,54 @@ padding: 4px 2px !important;
 margin: 4px 0 6px 0 !important;
 text-align: left !important;
 }
-.nd-article-card {
+.nd-article-card,
+.nd-cert-doc-card {
 display: block !important;
 width: 100% !important;
 max-width: 100% !important;
 min-width: 0 !important;
 margin: 4px 0 8px 0 !important;
-padding: 12px 12px !important;
+padding: 12px 14px !important;
 overflow-x: hidden !important;
 text-align: left !important;
 }
-.nd-article-card * {
+.nd-article-card *,
+.nd-cert-doc-card * {
 max-width: 100% !important;
 min-width: 0 !important;
+width: auto !important;
 white-space: normal !important;
 word-break: normal !important;
 overflow-wrap: break-word !important;
+}
+.nd-cert-doc-card h1,
+.nd-cert-doc-card h2,
+.nd-cert-doc-card h3 {
+font-size: 15px !important;
+line-height: 1.25 !important;
+margin-bottom: 8px !important;
+text-align: left !important;
+}
+.nd-cert-doc-card p,
+.nd-cert-doc-card div,
+.nd-cert-doc-card span,
+.nd-cert-doc-card li {
+font-size: 11.5px !important;
+line-height: 1.38 !important;
+text-align: left !important;
 }
 .nd-article-card p,
 .nd-article-card div,
 .nd-article-card span,
 .nd-article-card li {
-font-size: 13px !important;
+font-size: 12.5px !important;
 line-height: 1.4 !important;
 text-align: left !important;
 }
 .nd-article-card img,
 .nd-article-card video,
-.nd-article-card iframe {
+.nd-article-card iframe,
+.nd-cert-doc-card img {
 width: 100% !important;
 max-width: 100% !important;
 height: auto !important;
@@ -719,6 +740,42 @@ width: 100% !important;
 max-width: 100% !important;
 font-size: 11px !important;
 margin-bottom: 8px !important;
+}
+/* 8. Модальное окно "Личный кабинет / Вход через ГИС ЕЛК" (физлица) -> опускаем ниже шапки */
+.v-dialog__content,
+.nd-lk-modal-host {
+align-items: flex-start !important;
+padding-top: 52px !important;
+top: 0 !important;
+z-index: 1002 !important;
+}
+.v-dialog,
+.nd-lk-modal-card {
+margin-top: 52px !important;
+max-width: calc(100vw - 20px) !important;
+width: calc(100vw - 20px) !important;
+}
+/* 9. Страница "Вход в систему" (Вход для ОО) -> убираем пустоту сверху и растягиваем на всю ширину */
+.nd-oo-login-card {
+display: block !important;
+width: calc(100vw - 16px) !important;
+max-width: calc(100vw - 16px) !important;
+min-width: 0 !important;
+margin: 6px auto 8px auto !important;
+padding: 16px 14px !important;
+}
+.nd-oo-login-card * {
+max-width: 100% !important;
+min-width: 0 !important;
+}
+.nd-oo-login-card input,
+.nd-oo-login-card .v-input,
+.nd-oo-login-card .v-input__control,
+.nd-oo-login-card .v-input__slot,
+.nd-oo-login-card button,
+.nd-oo-login-card .btn {
+width: 100% !important;
+max-width: 100% !important;
 }
 /* Таблицы (Дети, Сертификаты, Заявки) */
 .dataTables_wrapper, .table-responsive, table {
@@ -773,7 +830,7 @@ textarea {
 max-width: 100% !important;
 font-size: 16px !important;
 }
-/* 8. Подвал: без наезда, плотный межстрочный интервал у заголовка и 1 строка снизу */
+/* 10. Подвал: без наезда, плотный межстрочный интервал у заголовка и 1 строка снизу */
 footer, .footer, .nd-footer-root {
 position: static !important;
 padding-top: 6px !important;
@@ -1094,7 +1151,7 @@ cur = cur.parentElement;
 }
 }
 }
-// Убираем белые пустые отступы и пустые секции ДО и ПОСЛЕ блока поиска на всех страницах
+// Убираем белые пустые отступы и любые пустые секции ДО и ПОСЛЕ блока поиска на всех страницах
 var walk = searchBox.parentElement;
 while (walk && walk.tagName !== 'BODY' && walk.tagName !== 'HTML') {
 walk.style.setProperty('padding-top', '0px', 'important');
@@ -1108,7 +1165,7 @@ if (
 prev.tagName !== 'HEADER' &&
 prev.tagName !== 'NAV' &&
 !prev.classList.contains('nd-header-root') &&
-!prev.querySelector('header, nav, .nd-header-root, input') &&
+!prev.querySelector('header, nav, .nd-header-root, input, a, button') &&
 (prev.innerText || '').trim() === ''
 ) {
 prev.classList.add('nd-hidden-block');
@@ -1131,7 +1188,6 @@ walk = walk.parentElement;
 }
 }
 // 7. Страница статьи / новости (/blog/item/...) и сертификата (/doc/certificate):
-// 7.1 Скрываем левое меню "Актуальные новости / Архив новостей" (без требования children.length === 0)
 var elNews1 = null;
 var elNews2 = null;
 document.querySelectorAll('a, div, span, li, p').forEach(function(el) {
@@ -1153,7 +1209,6 @@ newsSidebar.classList.add('nd-hidden-block');
 compactAncestors(newsSidebar, 5);
 }
 }
-// 7.2 Хлебные крошки ("Главная > Родителям > ...") в 1 строку без обрезки
 var elHome = null;
 var elSecondCrumb = null;
 document.querySelectorAll('a, span, li, div').forEach(function(el) {
@@ -1172,7 +1227,6 @@ crumbs.classList.add('nd-breadcrumb-row');
 compactAncestors(crumbs, 5);
 }
 }
-// 7.3 Заголовок страницы и карточка статьи во всю ширину экрана
 document.querySelectorAll('h1, h2').forEach(function(h) {
 if (h.closest('header') || h.closest('nav') || h.closest('footer')) return;
 var txt = (h.textContent || '').trim();
@@ -1210,7 +1264,73 @@ compactAncestors(card, 4);
 }
 }
 });
-// 8. Подвал
+// 7.4 Карточки на страницах "О сертификате" (/doc/certificate#tab1, #tab2, #tab3)
+var certPhrases = [
+'Что такое сертификат?',
+'Как получить сертификат?',
+'На что использовать сертификат?',
+'Сертификат — это Ваша возможность'
+];
+certPhrases.forEach(function(phrase) {
+document.querySelectorAll('h1, h2, h3, p, div').forEach(function(el) {
+if (el.closest('header') || el.closest('nav') || el.closest('.nd-grid-3-certs')) return;
+var t = (el.textContent || '').replace(/\s+/g, ' ').trim();
+if (t.indexOf(phrase) !== -1 && t.length < 350) {
+var card = el.parentElement;
+while (card && !isRootOrUnsafe(card) && card.offsetHeight < 180) {
+card = card.parentElement;
+}
+if (card && !isRootOrUnsafe(card) && !card.querySelector('header, nav, footer, .nd-footer-root')) {
+card.classList.add('nd-cert-doc-card');
+var wrap = card.parentElement;
+for (var k = 0; k < 4 && wrap && !isRootOrUnsafe(wrap); k++) {
+if (!wrap.querySelector('header, nav, footer, .nd-footer-root')) {
+wrap.classList.add('nd-page-fullwidth-wrap');
+}
+wrap = wrap.parentElement;
+}
+}
+}
+});
+});
+// 8. Модальное окно "Личный кабинет / Вход через ГИС ЕЛК" (кнопка "Войти")
+document.querySelectorAll('div, section').forEach(function(el) {
+var t = (el.textContent || '').replace(/\s+/g, ' ').trim();
+if (t.indexOf('Личный кабинет') !== -1 && t.indexOf('Вход через ГИС ЕЛК') !== -1 && t.length < 120) {
+var card = el;
+while (card.parentElement && !isRootOrUnsafe(card.parentElement) && card.parentElement.textContent.trim().length < 150 && card.parentElement.offsetHeight < 500) {
+card = card.parentElement;
+}
+card.classList.add('nd-lk-modal-card');
+if (card.parentElement && !isRootOrUnsafe(card.parentElement)) {
+card.parentElement.classList.add('nd-lk-modal-host');
+}
+}
+});
+// 9. Страница "Вход в систему" (Логин / Пароль — "Вход для ОО")
+document.querySelectorAll('div, form, section').forEach(function(el) {
+var t = (el.textContent || '').replace(/\s+/g, ' ').trim();
+if (t.indexOf('Вход в систему') !== -1 && t.indexOf('Логин') !== -1 && t.indexOf('Пароль') !== -1 && t.length < 250) {
+var box = el;
+while (box.parentElement && !isRootOrUnsafe(box.parentElement) && box.parentElement.textContent.trim().length < 280 && box.parentElement.offsetHeight < 650) {
+box = box.parentElement;
+}
+if (!isRootOrUnsafe(box) && !box.querySelector('header, nav, footer, .nd-footer-root')) {
+box.classList.add('nd-oo-login-card');
+var p = box.parentElement;
+for (var m = 0; m < 5 && p && !isRootOrUnsafe(p); m++) {
+p.style.setProperty('padding-top', '0px', 'important');
+p.style.setProperty('margin-top', '0px', 'important');
+p.style.setProperty('min-height', '0px', 'important');
+if (!p.querySelector('header, nav, footer, .nd-footer-root')) {
+p.classList.add('nd-page-fullwidth-wrap');
+}
+p = p.parentElement;
+}
+}
+}
+});
+// 10. Подвал
 var elCopy = null;
 var elMail1 = null;
 document.querySelectorAll('div, p, span, a').forEach(function(el) {
@@ -1243,7 +1363,7 @@ titleBox.parentElement.classList.add('nd-footer-root');
 compactAncestors(titleBox, 4);
 }
 });
-// 9. Фиксированная кнопка "Наверх"
+// 11. Фиксированная кнопка "Наверх"
 document.querySelectorAll('button, a, div').forEach(function(el) {
 var st = window.getComputedStyle(el);
 if (st.position === 'fixed') {
@@ -1253,7 +1373,7 @@ el.classList.add('nd-scroll-top-btn');
 }
 }
 });
-// 10. Плитки в Личном кабинете -> 3 в ряд
+// 12. Плитки в Личном кабинете -> 3 в ряд
 if (window.location.pathname.indexOf('/acc') !== -1) {
 var cabinetTiles = ['Профиль', 'Дети', 'Сертификаты', 'Заявки', 'Избранное', 'Инвентаризация', 'Мои программы', 'Журналы ДО'];
 cabinetTiles.forEach(function(title) {
@@ -1268,7 +1388,7 @@ grid.classList.add('nd-grid-3');
 });
 });
 }
-// 11. Кнопки над таблицами
+// 13. Кнопки над таблицами
 document.querySelectorAll('a, button').forEach(function(btn) {
 if (btn.textContent && (btn.textContent.indexOf('Добавить учащегося') !== -1 || btn.textContent.indexOf('Предоставить доступ') !== -1)) {
 if (btn.parentElement && !isRootOrUnsafe(btn.parentElement)) {
