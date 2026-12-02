@@ -174,7 +174,7 @@ class WebViewerController extends GetxController {
   }
   meta.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes');
 
-  var styleId = 'navigator-do-mobile-fix-v23';
+  var styleId = 'navigator-do-mobile-fix-v24';
   [
     'navigator-do-mobile-fix-v4',
     'navigator-do-mobile-fix-v5',
@@ -194,7 +194,8 @@ class WebViewerController extends GetxController {
     'navigator-do-mobile-fix-v19',
     'navigator-do-mobile-fix-v20',
     'navigator-do-mobile-fix-v21',
-    'navigator-do-mobile-fix-v22'
+    'navigator-do-mobile-fix-v22',
+    'navigator-do-mobile-fix-v23'
   ].forEach(function(id) {
     var old = document.getElementById(id);
     if (old) old.remove();
@@ -293,8 +294,8 @@ class WebViewerController extends GetxController {
       }
 
       /* Кнопка бургер-меню (три полоски) */
-      header button,
-      nav button,
+header button,
+nav button,
 .nd-header-root button,
 .nd-header-fixed button,
 .navbar-toggler,
@@ -337,7 +338,7 @@ nav button i,
 transform: scale(1.35) !important;
 font-size: 20px !important;
 }
-/* 2. Скрываем направления деятельности, синий баннер "Записаться...", пустые верхние блоки и боковое меню новостей */
+/* 2. Скрываем направления деятельности, синий баннер "Записаться...", пустые верхние/нижние блоки и боковое меню новостей */
 .nd-hidden-dirs,
 .nd-hidden-block {
 display: none !important;
@@ -361,14 +362,14 @@ main > div, .v-main__wrap > div, section, .section, .nd-compact-section {
 padding-top: 2px !important;
 padding-bottom: 2px !important;
 margin-top: 0 !important;
-margin-bottom: 5px !important;
-row-gap: 5px !important;
+margin-bottom: 4px !important;
+row-gap: 4px !important;
 }
 header + *, nav + *, .nd-header-root + * {
 margin-top: 0 !important;
 padding-top: 2px !important;
 }
-/* 4. CSS-перестановка секций главной страницы без изменения DOM (order: -10 поднимает поиск наверх) */
+/* 4. CSS-перестановка секций главной страницы без изменения DOM */
 .nd-home-flex-col {
 display: flex !important;
 flex-direction: column !important;
@@ -626,7 +627,7 @@ object-fit: contain !important;
 margin: 0 !important;
 flex-shrink: 1 !important;
 }
-/* 7. Адаптация страницы статьи / новости (/blog/item/...) */
+/* 7. Адаптация внутренних страниц (/blog/item/... и /doc/certificate): заголовок и карточка строго по ширине экрана */
 .nd-breadcrumb-row {
 display: flex !important;
 flex-direction: row !important;
@@ -635,12 +636,12 @@ align-items: center !important;
 gap: 4px !important;
 width: 100% !important;
 max-width: 100% !important;
-padding: 6px 8px !important;
+padding: 6px 10px !important;
 margin: 4px 0 !important;
 overflow: hidden !important;
 }
 .nd-breadcrumb-row * {
-font-size: 10px !important;
+font-size: 10.5px !important;
 line-height: 1.15 !important;
 margin: 0 !important;
 padding: 0 !important;
@@ -649,18 +650,54 @@ overflow: hidden !important;
 text-overflow: ellipsis !important;
 min-width: 0 !important;
 }
-.nd-article-card {
+.nd-page-fullwidth-wrap {
+display: block !important;
+width: 100% !important;
+max-width: 100vw !important;
+min-width: 0 !important;
+padding-left: 8px !important;
+padding-right: 8px !important;
+margin-left: 0 !important;
+margin-right: 0 !important;
+overflow-x: hidden !important;
+}
+.nd-page-title-fit {
+font-size: 16px !important;
+line-height: 1.25 !important;
 width: 100% !important;
 max-width: 100% !important;
 min-width: 0 !important;
-margin: 4px 0 !important;
-padding: 10px 10px !important;
-overflow: hidden !important;
+white-space: normal !important;
+word-break: normal !important;
+overflow-wrap: break-word !important;
+padding: 4px 2px !important;
+margin: 4px 0 6px 0 !important;
+text-align: left !important;
+}
+.nd-article-card {
+display: block !important;
+width: 100% !important;
+max-width: 100% !important;
+min-width: 0 !important;
+margin: 4px 0 8px 0 !important;
+padding: 12px 12px !important;
+overflow-x: hidden !important;
+text-align: left !important;
 }
 .nd-article-card * {
 max-width: 100% !important;
+min-width: 0 !important;
+white-space: normal !important;
 word-break: normal !important;
 overflow-wrap: break-word !important;
+}
+.nd-article-card p,
+.nd-article-card div,
+.nd-article-card span,
+.nd-article-card li {
+font-size: 13px !important;
+line-height: 1.4 !important;
+text-align: left !important;
 }
 .nd-article-card img,
 .nd-article-card video,
@@ -679,7 +716,9 @@ justify-content: space-between !important;
 align-items: center !important;
 gap: 4px !important;
 width: 100% !important;
+max-width: 100% !important;
 font-size: 11px !important;
+margin-bottom: 8px !important;
 }
 /* Таблицы (Дети, Сертификаты, Заявки) */
 .dataTables_wrapper, .table-responsive, table {
@@ -1039,7 +1078,7 @@ while (searchBox.parentElement && !isRootOrUnsafe(searchBox.parentElement) && se
 searchBox = searchBox.parentElement;
 }
 searchBox.classList.add('nd-search-hero-box');
-compactAncestors(searchBox, 5);
+compactAncestors(searchBox, 6);
 // Поднимаем через CSS order до общего родителя с карточками infoGrid
 if (infoGrid) {
 var homeContainer = findCommonAncestor(searchBox, infoGrid);
@@ -1055,11 +1094,14 @@ cur = cur.parentElement;
 }
 }
 }
-// Убираем белый пустой отступ/блок между шапкой и searchBox, сохраняя margin-top у самого searchBox
+// Убираем белые пустые отступы и пустые секции ДО и ПОСЛЕ блока поиска на всех страницах
 var walk = searchBox.parentElement;
 while (walk && walk.tagName !== 'BODY' && walk.tagName !== 'HTML') {
 walk.style.setProperty('padding-top', '0px', 'important');
 walk.style.setProperty('margin-top', '0px', 'important');
+walk.style.setProperty('padding-bottom', '0px', 'important');
+walk.style.setProperty('margin-bottom', '0px', 'important');
+walk.style.setProperty('min-height', '0px', 'important');
 var prev = walk.previousElementSibling;
 while (prev) {
 if (
@@ -1073,45 +1115,82 @@ prev.classList.add('nd-hidden-block');
 }
 prev = prev.previousElementSibling;
 }
+var next = walk.nextElementSibling;
+while (next) {
+if (
+next.tagName !== 'FOOTER' &&
+!next.classList.contains('nd-footer-root') &&
+!next.querySelector('footer, .nd-footer-root, input, a, button') &&
+(next.innerText || '').trim() === ''
+) {
+next.classList.add('nd-hidden-block');
+}
+next = next.nextElementSibling;
+}
 walk = walk.parentElement;
 }
 }
-// 7. Страница статьи / новости (/blog/item/...)
+// 7. Страница статьи / новости (/blog/item/...) и сертификата (/doc/certificate):
+// 7.1 Скрываем левое меню "Актуальные новости / Архив новостей" (без требования children.length === 0)
 var elNews1 = null;
 var elNews2 = null;
-document.querySelectorAll('a, div, span, li').forEach(function(el) {
-var t = (el.textContent || '').trim();
-if (t === 'Актуальные новости' && el.children.length === 0) elNews1 = el;
-if (t === 'Архив новостей' && el.children.length === 0) elNews2 = el;
+document.querySelectorAll('a, div, span, li, p').forEach(function(el) {
+var t = (el.textContent || '').replace(/\s+/g, ' ').trim();
+if (t === 'Актуальные новости') {
+if (!elNews1 || el.innerHTML.length < elNews1.innerHTML.length) elNews1 = el;
+}
+if (t === 'Архив новостей') {
+if (!elNews2 || el.innerHTML.length < elNews2.innerHTML.length) elNews2 = el;
+}
 });
 if (elNews1 && elNews2) {
 var newsSidebar = findCommonAncestor(elNews1, elNews2);
-if (newsSidebar && !isRootOrUnsafe(newsSidebar)) {
+if (newsSidebar && !isRootOrUnsafe(newsSidebar) && newsSidebar.textContent.indexOf('Дата создания:') === -1) {
 while (newsSidebar.parentElement && !isRootOrUnsafe(newsSidebar.parentElement) && newsSidebar.parentElement.children.length === 1) {
 newsSidebar = newsSidebar.parentElement;
 }
 newsSidebar.classList.add('nd-hidden-block');
-compactAncestors(newsSidebar, 4);
+compactAncestors(newsSidebar, 5);
 }
 }
+// 7.2 Хлебные крошки ("Главная > Родителям > ...") в 1 строку без обрезки
 var elHome = null;
-var elParents = null;
+var elSecondCrumb = null;
 document.querySelectorAll('a, span, li, div').forEach(function(el) {
-var t = (el.textContent || '').trim();
-if (t === 'Главная' && el.children.length === 0 && !el.closest('header') && !el.closest('nav')) elHome = el;
-if (t === 'Родителям' && el.children.length === 0 && !el.closest('header') && !el.closest('nav')) elParents = el;
+var t = (el.textContent || '').replace(/\s+/g, ' ').trim();
+if (t === 'Главная' && !el.closest('header') && !el.closest('nav')) {
+if (!elHome || el.innerHTML.length < elHome.innerHTML.length) elHome = el;
+}
+if ((t === 'Родителям' || t === 'О сертификате') && !el.closest('header') && !el.closest('nav')) {
+if (!elSecondCrumb || el.innerHTML.length < elSecondCrumb.innerHTML.length) elSecondCrumb = el;
+}
 });
-if (elHome && elParents) {
-var crumbs = findCommonAncestor(elHome, elParents);
+if (elHome && elSecondCrumb) {
+var crumbs = findCommonAncestor(elHome, elSecondCrumb);
 if (crumbs && !isRootOrUnsafe(crumbs)) {
 crumbs.classList.add('nd-breadcrumb-row');
-compactAncestors(crumbs, 4);
+compactAncestors(crumbs, 5);
 }
 }
+// 7.3 Заголовок страницы и карточка статьи во всю ширину экрана
+document.querySelectorAll('h1, h2').forEach(function(h) {
+if (h.closest('header') || h.closest('nav') || h.closest('footer')) return;
+var txt = (h.textContent || '').trim();
+if (txt.length > 3 && txt.length < 180) {
+h.classList.add('nd-page-title-fit');
+var p = h.parentElement;
+for (var i = 0; i < 4 && p && !isRootOrUnsafe(p); i++) {
+if (!p.querySelector('header, nav, footer, .nd-footer-root')) {
+p.classList.add('nd-page-fullwidth-wrap');
+}
+p = p.parentElement;
+}
+}
+});
 document.querySelectorAll('div, span, p').forEach(function(el) {
 var t = (el.textContent || '').trim();
-if (t.indexOf('Дата создания:') !== -1 && t.length < 60) {
-if (el.parentElement) {
+if (t.indexOf('Дата создания:') !== -1 && t.length < 70) {
+if (el.parentElement && !isRootOrUnsafe(el.parentElement)) {
 el.parentElement.classList.add('nd-article-meta-row');
 }
 var card = el.parentElement;
@@ -1120,6 +1199,13 @@ card = card.parentElement;
 }
 if (card && !isRootOrUnsafe(card)) {
 card.classList.add('nd-article-card');
+var wrap = card.parentElement;
+for (var j = 0; j < 4 && wrap && !isRootOrUnsafe(wrap); j++) {
+if (!wrap.querySelector('header, nav, footer, .nd-footer-root')) {
+wrap.classList.add('nd-page-fullwidth-wrap');
+}
+wrap = wrap.parentElement;
+}
 compactAncestors(card, 4);
 }
 }
