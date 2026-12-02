@@ -174,7 +174,7 @@ class WebViewerController extends GetxController {
   }
   meta.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes');
 
-  var styleId = 'navigator-do-mobile-fix-v20';
+  var styleId = 'navigator-do-mobile-fix-v21';
   [
     'navigator-do-mobile-fix-v4',
     'navigator-do-mobile-fix-v5',
@@ -191,7 +191,8 @@ class WebViewerController extends GetxController {
     'navigator-do-mobile-fix-v16',
     'navigator-do-mobile-fix-v17',
     'navigator-do-mobile-fix-v18',
-    'navigator-do-mobile-fix-v19'
+    'navigator-do-mobile-fix-v19',
+    'navigator-do-mobile-fix-v20'
   ].forEach(function(id) {
     var old = document.getElementById(id);
     if (old) old.remove();
@@ -294,8 +295,8 @@ class WebViewerController extends GetxController {
       nav button,
       .nd-header-root button,
       .nd-header-fixed button,
-      .navbar-toggler,
-      [class*="burger"],
+.navbar-toggler,
+[class*="burger"],
 [class*="menu-btn"],
 [class*="hamburger"] {
 min-width: 34px !important;
@@ -334,10 +335,9 @@ nav button i,
 transform: scale(1.35) !important;
 font-size: 20px !important;
 }
-/* 2. Скрываем направления деятельности, синий баннер "Записаться...", боковое меню новостей и пустые распорки */
+/* 2. Скрываем только направления деятельности, синий баннер "Записаться..." и боковое меню новостей */
 .nd-hidden-dirs,
-.nd-hidden-block,
-.nd-empty-spacer {
+.nd-hidden-block {
 display: none !important;
 height: 0 !important;
 min-height: 0 !important;
@@ -356,18 +356,28 @@ margin-top: 0 !important;
 margin-bottom: 0 !important;
 }
 main > div, .v-main__wrap > div, section, .section, .nd-compact-section {
-padding-top: 3px !important;
-padding-bottom: 3px !important;
+padding-top: 2px !important;
+padding-bottom: 2px !important;
 margin-top: 0 !important;
 margin-bottom: 5px !important;
 row-gap: 5px !important;
 }
 header + *, nav + *, .nd-header-root + * {
 margin-top: 0 !important;
-padding-top: 3px !important;
+padding-top: 2px !important;
 }
-/* 4. Верхний блок поиска: поле поиска во всю ширину сверху + 2 кнопки в 1 строку снизу */
+/* 4. CSS-перестановка секций главной страницы без изменения DOM (order: -10 поднимает поиск наверх) */
+.nd-home-flex-col {
+display: flex !important;
+flex-direction: column !important;
+width: 100% !important;
+}
+.nd-search-top-order {
+order: -10 !important;
+}
+/* Верхний блок поиска: поле поиска во всю ширину сверху + 2 кнопки в 1 строку снизу */
 .nd-search-hero-box {
+order: -10 !important;
 padding: 12px 12px !important;
 margin-top: 0 !important;
 margin-bottom: 6px !important;
@@ -892,7 +902,7 @@ dirsGrid.classList.add('nd-hidden-dirs');
 compactAncestors(outer, 5);
 }
 }
-// 3. Скрываем синий баннер "Записаться на программу дополнительного образования" и его пустую секцию-обёртку
+// 3. Скрываем синий баннер "Записаться на программу дополнительного образования" и его обёртки (только если внутри нет поиска и карточек)
 document.querySelectorAll('div, section, a').forEach(function(el) {
 var txt = (el.textContent || '').trim();
 if (txt.indexOf('Записаться на программу дополнительного образования') !== -1 && txt.length < 120) {
@@ -902,8 +912,10 @@ if (!isRootOrUnsafe(box) && box.offsetHeight >= 50 && box.offsetHeight <= 480 &&
 while (box.parentElement && !isRootOrUnsafe(box.parentElement) && box.parentElement.children.length === 1) {
 box = box.parentElement;
 }
+if (!box.querySelector('input') && box.textContent.indexOf('Наши контакты') === -1) {
 box.classList.add('nd-hidden-block');
 compactAncestors(box, 5);
+}
 break;
 }
 box = box.parentElement;
@@ -955,7 +967,7 @@ el.textContent = 'Информация о работе навигатора';
 }
 });
 // 6. Блок поиска ("Начните вводить..." сверху на всю ширину + кнопки "в картотеке" / "на карте" снизу в 1 строку)
-// И ставим его ВЫШЕ ряда карточек infoGrid, убирая пустой белый блок сверху!
+// Поднимаем наверх ТОЛЬКО через CSS flex order (без insertBefore, чтобы не ломать Vue)
 var btnKarto = null;
 var btnMap = null;
 document.querySelectorAll('a, button').forEach(function(el) {
@@ -1025,17 +1037,18 @@ searchBox = searchBox.parentElement;
 }
 searchBox.classList.add('nd-search-hero-box');
 compactAncestors(searchBox, 5);
-// Находим общий контейнер между блоком поиска и карточками (infoGrid),
-// чтобы поставить блок поиска строго первым перед карточками и скрыть пустые обёртки перед ним!
-var homeContainer = infoGrid ? findCommonAncestor(searchBox, infoGrid) : searchBox.parentElement;
-if (homeContainer && !isRootOrUnsafe(homeContainer)) {
-var searchTopChild = searchBox;
-while (searchTopChild.parentElement && searchTopChild.parentElement !== homeContainer) {
-searchTopChild = searchTopChild.parentElement;
+// Поднимаем через CSS order до общего родителя с карточками infoGrid (не затрагивая header и footer)
+if (infoGrid) {
+var homeContainer = findCommonAncestor(searchBox, infoGrid);
+if (homeContainer && !isRootOrUnsafe(homeContainer) && !homeContainer.querySelector('header, nav, footer, .nd-footer-root')) {
+homeContainer.classList.add('nd-home-flex-col');
+var cur = searchBox;
+while (cur && cur !== homeContainer && !isRootOrUnsafe(cur)) {
+if (cur.parentElement) {
+cur.parentElement.classList.add('nd-home-flex-col');
 }
-if (searchTopChild && searchTopChild.parentElement === homeContainer) {
-if (homeContainer.firstElementChild !== searchTopChild) {
-homeContainer.insertBefore(searchTopChild, homeContainer.firstElementChild);
+cur.classList.add('nd-search-top-order');
+cur = cur.parentElement;
 }
 }
 }
@@ -1131,18 +1144,7 @@ el.classList.add('nd-scroll-top-btn');
 }
 }
 });
-// 10. Пустые блоки-распорки (включая любые белые обёртки высотой > 8px без текста и картинок)
-document.querySelectorAll('div, section').forEach(function(d) {
-if (isRootOrUnsafe(d)) return;
-if (d.classList.contains('nd-scroll-top-btn') || d.closest('.nd-scroll-top-btn')) return;
-if ((d.innerText || '').trim() === '' && !d.querySelector('img, svg, input, iframe, canvas, video') && d.offsetHeight > 8) {
-var bg = window.getComputedStyle(d).backgroundImage;
-if (!bg || bg === 'none') {
-d.classList.add('nd-empty-spacer');
-}
-}
-});
-// 11. Плитки в Личном кабинете -> 3 в ряд
+// 10. Плитки в Личном кабинете -> 3 в ряд
 if (window.location.pathname.indexOf('/acc') !== -1) {
 var cabinetTiles = ['Профиль', 'Дети', 'Сертификаты', 'Заявки', 'Избранное', 'Инвентаризация', 'Мои программы', 'Журналы ДО'];
 cabinetTiles.forEach(function(title) {
@@ -1157,7 +1159,7 @@ grid.classList.add('nd-grid-3');
 });
 });
 }
-// 12. Кнопки над таблицами
+// 11. Кнопки над таблицами
 document.querySelectorAll('a, button').forEach(function(btn) {
 if (btn.textContent && (btn.textContent.indexOf('Добавить учащегося') !== -1 || btn.textContent.indexOf('Предоставить доступ') !== -1)) {
 if (btn.parentElement && !isRootOrUnsafe(btn.parentElement)) {
