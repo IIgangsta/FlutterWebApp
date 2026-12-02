@@ -1,180 +1,170 @@
 import 'dart:async';
-import 'dart:convert';
-import 'dart:io';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_inappwebview/flutter_inappwebview.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
-import 'package:http/http.dart' as http;
-import 'package:path_provider/path_provider.dart';
-import 'package:permission_handler/permission_handler.dart';
-import 'package:share_plus/share_plus.dart';
+import 'package:webview_flutter/webview_flutter.dart';
+import 'package:webview_flutter_android/webview_flutter_android.dart';
+import 'package:webview_flutter_wkwebview/webview_flutter_wkwebview.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:connectivity_plus/connectivity_plus.dart';
+import 'package:share_plus/share_plus.dart';
+import 'package:file_picker/file_picker.dart';
+import '../config/app_config.dart';
 
 class WebViewerController extends GetxController {
-  InAppWebViewController? webViewController;
+  final String url;
+  late final WebViewController webViewController;
 
+  final RxInt loadingPercentage = 0.obs;
+  final RxBool hasInternetConnection = true.obs;
+  final RxBool isLoading = false.obs;
   final RxString currentUrl = ''.obs;
-  final RxString pageTitle = 'Навигатор ДО'.obs;
-  final RxDouble progress = 0.0.obs;
-  final RxBool isLoading = true.obs;
-  final RxBool hasError = false.obs;
-  final RxString errorMessage = ''.obs;
-  final RxBool canGoBack = false.obs;
-  final RxBool canGoForward = false.obs;
+  final RxString currentTitle = ''.obs;
+  final RxBool canGoBackHistory = false.obs;
+  final RxBool canGoForwardHistory = false.obs;
 
-  late PullToRefreshController pullToRefreshController;
+  StreamSubscription<List<ConnectivityResult>>? _connectivitySubscription;
+  DateTime? _lastBackPressTime;
 
-  final String initialUrl;
-
-  WebViewerController({required this.initialUrl});
+  WebViewerController(this.url);
 
   @override
   void onInit() {
+    currentUrl.value = url;
+    initializeWebView();
+    _initConnectivityListener();
     super.onInit();
-    currentUrl.value = initialUrl;
-
-    pullToRefreshController = PullToRefreshController(
-      settings: PullToRefreshSettings(
-        color: const Color(0xFF1976D2),
-      ),
-      onRefresh: () async {
-        if (Platform.isAndroid) {
-          webViewController?.reload();
-        } else if (Platform.isIOS) {
-          webViewController?.loadUrl(
-            urlRequest: URLRequest(url: await webViewController?.getUrl()),
-          );
-        }
-      },
-    );
   }
 
-  void onWebViewCreated(InAppWebViewController controller) {
+  @override
+  void onClose() {
+    _connectivitySubscription?.cancel();
+    super.onClose();
+  }
+
+  void initializeWebView() {
+    late final PlatformWebViewControllerCreationParams params;
+    if (WebViewPlatform.instance is WebKitWebViewPlatform) {
+      params = WebKitWebViewControllerCreationParams(
+        allowsInlineMediaPlayback: true,
+      );
+    } else if (WebViewPlatform.instance is AndroidWebViewController) {
+      params = AndroidWebViewControllerCreationParams();
+    } else {
+      params = const PlatformWebViewControllerCreationParams();
+    }
+
+    final controller = WebViewController.fromPlatformCreationParams(params);
+
+    controller
+      ..setJavaScriptMode(JavaScriptMode.unrestricted)
+      ..addJavaScriptChannel(
+        'FlutterBridge',
+        onMessageReceived: (JavaScriptMessage message) {
+          Get.snackbar(
+            AppConfig.appName,
+            message.message,
+            snackPosition: SnackPosition.BOTTOM,
+            duration: const Duration(seconds: 3),
+          );
+        },
+      )
+      ..setNavigationDelegate(NavigationDelegate(
+        onNavigationRequest: (NavigationRequest request) async {
+          final targetUri = Uri.tryParse(request.url);
+          final baseUri = Uri.tryParse(url);
+
+          if (targetUri == null || baseUri == null) {
+            return NavigationDecision.prevent;
+          }
+
+          final path = targetUri.path.toLowerCase();
+          if (path.endsWith('.pdf') ||
+              path.endsWith('.doc') ||
+              path.endsWith('.docx') ||
+              path.endsWith('.xls') ||
+              path.endsWith('.xlsx') ||
+              path.endsWith('.zip')) {
+            await launchExternalUrl(request.url);
+            return NavigationDecision.prevent;
+          }
+
+          if (AppConfig.isInternalUrl(targetUri, baseUri)) {
+            return NavigationDecision.navigate;
+          }
+
+          await launchExternalUrl(request.url);
+          return NavigationDecision.prevent;
+        },
+        onPageStarted: (startedUrl) {
+          isLoading.value = true;
+          hasInternetConnection.value = true;
+          currentUrl.value = startedUrl;
+        },
+        onProgress: (progress) {
+          loadingPercentage.value = progress;
+          if (progress > 60) {
+            _injectMobileAdaptation(controller);
+          }
+        },
+        onPageFinished: (finishedUrl) async {
+          isLoading.value = false;
+          hasInternetConnection.value = true;
+          loadingPercentage.value = 100;
+          currentUrl.value = finishedUrl;
+
+          final title = await controller.getTitle();
+          if (title != null && title.isNotEmpty) {
+            currentTitle.value = title;
+          }
+
+          await _injectMobileAdaptation(controller);
+          await _updateHistoryState();
+        },
+        onWebResourceError: (error) {
+          final isMainFrame = error.isForMainFrame ?? true;
+          if (isMainFrame &&
+              (error.errorType == WebResourceErrorType.hostLookup ||
+                  error.errorType == WebResourceErrorType.connect ||
+                  error.errorType == WebResourceErrorType.timeout)) {
+            hasInternetConnection.value = false;
+            loadingPercentage.value = 0;
+            isLoading.value = false;
+          }
+        },
+      ));
+
+    if (controller.platform is WebKitWebViewController) {
+      (controller.platform as WebKitWebViewController)
+          .setAllowsBackForwardNavigationGestures(true);
+    } else if (controller.platform is AndroidWebViewController) {
+      final androidController =
+          controller.platform as AndroidWebViewController;
+      androidController.setMediaPlaybackRequiresUserGesture(false);
+
+      androidController.setOnShowFileSelector((FileSelectorParams params) async {
+        final result = await FilePicker.platform.pickFiles(
+          allowMultiple: params.mode == FileSelectorMode.openMultiple,
+        );
+        if (result != null && result.files.isNotEmpty) {
+          return result.files
+              .where((f) => f.path != null)
+              .map((f) => Uri.file(f.path!).toString())
+              .toList();
+        }
+        return [];
+      });
+    }
+
+    controller.loadRequest(Uri.parse(url));
     webViewController = controller;
   }
 
-  void onLoadStart(InAppWebViewController controller, WebUri? url) {
-    isLoading.value = true;
-    hasError.value = false;
-    if (url != null) {
-      currentUrl.value = url.toString();
-    }
-    _updateNavigationButtons();
-  }
-
-  void onProgressChanged(InAppWebViewController controller, int newProgress) {
-    progress.value = newProgress / 100.0;
-    if (newProgress >= 40) {
-      _injectMobileAdaptation(controller);
-    }
-    if (newProgress == 100) {
-      pullToRefreshController.endRefreshing();
-      isLoading.value = false;
-    }
-  }
-
-  Future<void> onLoadStop(InAppWebViewController controller, WebUri? url) async {
-    isLoading.value = false;
-    pullToRefreshController.endRefreshing();
-    if (url != null) {
-      currentUrl.value = url.toString();
-    }
-    final title = await controller.getTitle();
-    if (title != null && title.isNotEmpty) {
-      pageTitle.value = title;
-    }
-    await _updateNavigationButtons();
-    await _injectMobileAdaptation(controller);
-  }
-
-  void onReceivedError(
-    InAppWebViewController controller,
-    WebResourceRequest request,
-    WebResourceError error,
-  ) {
-    if (request.isForMainFrame ?? true) {
-      isLoading.value = false;
-      pullToRefreshController.endRefreshing();
-      hasError.value = true;
-      errorMessage.value = error.description;
-    }
-  }
-
-  Future<void> _updateNavigationButtons() async {
-    if (webViewController != null) {
-      canGoBack.value = await webViewController!.canGoBack();
-      canGoForward.value = await webViewController!.canGoForward();
-    }
-  }
-
-  Future<void> goBack() async {
-    if (await webViewController?.canGoBack() ?? false) {
-      await webViewController?.goBack();
-    }
-  }
-
-  Future<void> goForward() async {
-    if (await webViewController?.canGoForward() ?? false) {
-      await webViewController?.goForward();
-    }
-  }
-
-  Future<void> reload() async {
-    hasError.value = false;
-    await webViewController?.reload();
-  }
-
-  Future<void> shareCurrentUrl() async {
-    if (currentUrl.value.isNotEmpty) {
-      await Share.share(currentUrl.value);
-    }
-  }
-
-  Future<NavigationActionPolicy> shouldOverrideUrlLoading(
-    InAppWebViewController controller,
-    NavigationAction navigationAction,
-  ) async {
-    final uri = navigationAction.request.url;
-    if (uri == null) return NavigationActionPolicy.ALLOW;
-
-    final scheme = uri.scheme.toLowerCase();
-    if (!['http', 'https', 'file', 'chrome', 'data', 'javascript', 'about']
-        .contains(scheme)) {
-      if (await canLaunchUrl(uri)) {
-        await launchUrl(uri, mode: LaunchMode.externalApplication);
-        return NavigationActionPolicy.CANCEL;
-      }
-    }
-
-    return NavigationActionPolicy.ALLOW;
-  }
-
-  Future<void> onDownloadStartRequest(
-    InAppWebViewController controller,
-    DownloadStartRequest downloadStartRequest,
-  ) async {
-    final url = downloadStartRequest.url.toString();
-    try {
-      if (Platform.isAndroid) {
-        await Permission.storage.request();
-      }
-      final uri = Uri.parse(url);
-      if (await canLaunchUrl(uri)) {
-        await launchUrl(uri, mode: LaunchMode.externalApplication);
-      }
-    } catch (e) {
-      if (kDebugMode) {
-        print('Download error: $e');
-      }
-    }
-  }
-
-  Future<void> _injectMobileAdaptation(InAppWebViewController controller) async {
+  Future<void> _injectMobileAdaptation(WebViewController controller) async {
     if (currentUrl.value.contains('gosuslugi.ru')) return;
 
     try {
-      await controller.evaluateJavascript(source: '''
+      await controller.runJavaScript('''
 (function() {
   var meta = document.querySelector('meta[name="viewport"]');
   if (!meta) {
@@ -307,25 +297,24 @@ class WebViewerController extends GetxController {
       nav button img,
       .nd-header-root button img,
       .nd-header-fixed button img {
-        width: 24px !important;
-        height: 24px !important;
-        max-width: 24px !important;
-        max-height: 24px !important;
-      }
-      header button span,
-      nav button span,
-      .nd-header-root button span,
-      .nd-header-fixed button span,
-      header button i,
-      nav button i,
-      .nd-header-root button i,
-      .nd-header-fixed button i {
-        transform: scale(1.4) !important;
-        font-size: 22px !important;
-      }
-
-      /* 2. Сокращение больших пустых расстояний между всеми секциями и блоками */
-      main, section, .section, .container, .container-fluid, .wrapper, .nd-compact-section {
+width: 24px !important;
+height: 24px !important;
+max-width: 24px !important;
+max-height: 24px !important;
+}
+header button span,
+nav button span,
+.nd-header-root button span,
+.nd-header-fixed button span,
+header button i,
+nav button i,
+.nd-header-root button i,
+.nd-header-fixed button i {
+transform: scale(1.4) !important;
+font-size: 22px !important;
+}
+/* 2. Сокращение больших пустых расстояний между всеми секциями и блоками */
+main, section, .section, .container, .container-fluid, .wrapper, .nd-compact-section {
 min-height: 0 !important;
 height: auto !important;
 }
@@ -779,10 +768,97 @@ observer.observe(document.body, { childList: true, subtree: true });
 }
 })();
 ''');
-} catch (e) {
-if (kDebugMode) {
-print('Injection error: $e');
+} catch (e) {}
+}
+void _initConnectivityListener() {
+_connectivitySubscription = Connectivity()
+.onConnectivityChanged
+.listen((List results) {
+final isOnline = results.any((r) => r != ConnectivityResult.none);
+if (isOnline && !hasInternetConnection.value) {
+retryConnection();
+}
+});
+}
+Future _updateHistoryState() async {
+canGoBackHistory.value = await webViewController.canGoBack();
+canGoForwardHistory.value = await webViewController.canGoForward();
+}
+Future retryConnection() async {
+hasInternetConnection.value = true;
+loadingPercentage.value = 0;
+isLoading.value = true;
+await webViewController.reload();
+}
+Future pullToRefresh() async {
+hasInternetConnection.value = true;
+await webViewController.reload();
+}
+Future launchExternalUrl(String targetUrl) async {
+final uri = Uri.tryParse(targetUrl);
+if (uri != null) {
+try {
+if (await canLaunchUrl(uri)) {
+await launchUrl(uri, mode: LaunchMode.externalApplication);
+return;
+}
+} catch (e) {}
+}
+Get.snackbar(
+'Ошибка',
+'Не удалось открыть ссылку',
+snackPosition: SnackPosition.BOTTOM,
+);
+}
+Future canGoBack() async => await webViewController.canGoBack();
+Future goBack() async {
+if (await canGoBack()) {
+await webViewController.goBack();
+await _updateHistoryState();
 }
 }
+Future goForward() async {
+if (await webViewController.canGoForward()) {
+await webViewController.goForward();
+await _updateHistoryState();
+}
+}
+Future shareCurrentUrl() async {
+final urlToShare = currentUrl.value.isNotEmpty ? currentUrl.value : url;
+final title =
+currentTitle.value.isNotEmpty ? currentTitle.value : AppConfig.appName;
+await Share.share(urlToShare, subject: title);
+}
+Future copyCurrentUrl() async {
+final urlToCopy = currentUrl.value.isNotEmpty ? currentUrl.value : url;
+await Clipboard.setData(ClipboardData(text: urlToCopy));
+Get.snackbar(
+'Скопировано',
+'Ссылка скопирована в буфер обмена',
+snackPosition: SnackPosition.BOTTOM,
+duration: const Duration(seconds: 2),
+margin: const EdgeInsets.all(16),
+);
+}
+Future openInExternalBrowser() async {
+final urlToOpen = currentUrl.value.isNotEmpty ? currentUrl.value : url;
+await launchExternalUrl(urlToOpen);
+}
+bool handleExitPress() {
+if (!AppConfig.enableDoubleTapExit) return true;
+final now = DateTime.now();
+if (_lastBackPressTime == null ||
+now.difference(_lastBackPressTime!) > AppConfig.doubleTapExitDuration) {
+_lastBackPressTime = now;
+Get.rawSnackbar(
+message: 'Нажмите «Назад» ещё раз для выхода',
+duration: AppConfig.doubleTapExitDuration,
+snackPosition: SnackPosition.BOTTOM,
+margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+borderRadius: 12,
+);
+return false;
+}
+return true;
 }
 }
