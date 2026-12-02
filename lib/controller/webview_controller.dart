@@ -174,7 +174,7 @@ class WebViewerController extends GetxController {
   }
   meta.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes');
 
-  var styleId = 'navigator-do-mobile-fix-v21';
+  var styleId = 'navigator-do-mobile-fix-v22';
   [
     'navigator-do-mobile-fix-v4',
     'navigator-do-mobile-fix-v5',
@@ -192,7 +192,8 @@ class WebViewerController extends GetxController {
     'navigator-do-mobile-fix-v17',
     'navigator-do-mobile-fix-v18',
     'navigator-do-mobile-fix-v19',
-    'navigator-do-mobile-fix-v20'
+    'navigator-do-mobile-fix-v20',
+    'navigator-do-mobile-fix-v21'
   ].forEach(function(id) {
     var old = document.getElementById(id);
     if (old) old.remove();
@@ -294,7 +295,7 @@ class WebViewerController extends GetxController {
       header button,
       nav button,
       .nd-header-root button,
-      .nd-header-fixed button,
+.nd-header-fixed button,
 .navbar-toggler,
 [class*="burger"],
 [class*="menu-btn"],
@@ -335,7 +336,7 @@ nav button i,
 transform: scale(1.35) !important;
 font-size: 20px !important;
 }
-/* 2. Скрываем только направления деятельности, синий баннер "Записаться..." и боковое меню новостей */
+/* 2. Скрываем направления деятельности, синий баннер "Записаться...", пустые верхние блоки и боковое меню новостей */
 .nd-hidden-dirs,
 .nd-hidden-block {
 display: none !important;
@@ -344,12 +345,12 @@ min-height: 0 !important;
 margin: 0 !important;
 padding: 0 !important;
 }
-/* 3. Полное удаление пустых расстояний между блоками */
+/* 3. Полное удаление пустых расстояний между блоками и отступа Vuetify v-main */
 #app, #root, #__nuxt, #__next, main, .v-main, .v-main__wrap, section, .section, .container, .container-fluid, .wrapper, .nd-compact-section {
 min-height: 0 !important;
 height: auto !important;
 }
-#app > div, main, .v-main, .v-main__wrap {
+#app > div, main, .v-main, .v-main__wrap, .v-application--wrap {
 padding-top: 0 !important;
 padding-bottom: 0 !important;
 margin-top: 0 !important;
@@ -371,15 +372,19 @@ padding-top: 2px !important;
 display: flex !important;
 flex-direction: column !important;
 width: 100% !important;
+padding-top: 0 !important;
+margin-top: 0 !important;
 }
 .nd-search-top-order {
 order: -10 !important;
+padding-top: 0 !important;
+margin-top: 0 !important;
 }
 /* Верхний блок поиска: поле поиска во всю ширину сверху + 2 кнопки в 1 строку снизу */
 .nd-search-hero-box {
 order: -10 !important;
 padding: 12px 12px !important;
-margin-top: 0 !important;
+margin-top: 2px !important;
 margin-bottom: 6px !important;
 min-height: 0 !important;
 height: auto !important;
@@ -902,7 +907,7 @@ dirsGrid.classList.add('nd-hidden-dirs');
 compactAncestors(outer, 5);
 }
 }
-// 3. Скрываем синий баннер "Записаться на программу дополнительного образования" и его обёртки (только если внутри нет поиска и карточек)
+// 3. Скрываем синий баннер "Записаться на программу дополнительного образования"
 document.querySelectorAll('div, section, a').forEach(function(el) {
 var txt = (el.textContent || '').trim();
 if (txt.indexOf('Записаться на программу дополнительного образования') !== -1 && txt.length < 120) {
@@ -967,7 +972,6 @@ el.textContent = 'Информация о работе навигатора';
 }
 });
 // 6. Блок поиска ("Начните вводить..." сверху на всю ширину + кнопки "в картотеке" / "на карте" снизу в 1 строку)
-// Поднимаем наверх ТОЛЬКО через CSS flex order (без insertBefore, чтобы не ломать Vue)
 var btnKarto = null;
 var btnMap = null;
 document.querySelectorAll('a, button').forEach(function(el) {
@@ -1037,7 +1041,7 @@ searchBox = searchBox.parentElement;
 }
 searchBox.classList.add('nd-search-hero-box');
 compactAncestors(searchBox, 5);
-// Поднимаем через CSS order до общего родителя с карточками infoGrid (не затрагивая header и footer)
+// Поднимаем через CSS order до общего родителя с карточками infoGrid
 if (infoGrid) {
 var homeContainer = findCommonAncestor(searchBox, infoGrid);
 if (homeContainer && !isRootOrUnsafe(homeContainer) && !homeContainer.querySelector('header, nav, footer, .nd-footer-root')) {
@@ -1051,6 +1055,26 @@ cur.classList.add('nd-search-top-order');
 cur = cur.parentElement;
 }
 }
+}
+// Убираем белый пустой отступ/блок между шапкой и searchBox (срабатывает только когда searchBox уже в DOM)
+var walk = searchBox;
+while (walk && walk.tagName !== 'BODY' && walk.tagName !== 'HTML') {
+walk.style.setProperty('padding-top', '0px', 'important');
+walk.style.setProperty('margin-top', '0px', 'important');
+var prev = walk.previousElementSibling;
+while (prev) {
+if (
+prev.tagName !== 'HEADER' &&
+prev.tagName !== 'NAV' &&
+!prev.classList.contains('nd-header-root') &&
+!prev.querySelector('header, nav, .nd-header-root, input') &&
+(prev.innerText || '').trim() === ''
+) {
+prev.classList.add('nd-hidden-block');
+}
+prev = prev.previousElementSibling;
+}
+walk = walk.parentElement;
 }
 }
 // 7. Страница статьи / новости (/blog/item/...)
