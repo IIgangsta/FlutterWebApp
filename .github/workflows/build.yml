@@ -1,47 +1,40 @@
-name: Build Navigator DO APK
+name: Build Android APK
 
 on:
   push:
-    branches: [ "master" ]
+    branches: [ master, main ]
   workflow_dispatch:
 
-permissions:
-  contents: write
-
 jobs:
-  build:
+  build-android:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-      - name: Setup Java
+      - name: Setup Java with Gradle cache
         uses: actions/setup-java@v4
         with:
-          java-version: '17'
           distribution: 'temurin'
+          java-version: '17'
+          cache: 'gradle'
 
-      - name: Setup Flutter
+      - name: Setup Flutter with SDK & Pub cache
         uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.35.0'
+          flutter-version: '3.24.0'
           channel: 'stable'
+          cache: true
 
-      - name: Install dependencies
+      - name: Get Flutter dependencies
         run: flutter pub get
 
-      - name: Build Release APK (arm64)
-        run: flutter build apk --release --target-platform android-arm64
+      - name: Build Android APK
+        run: flutter build apk --release
 
-      - name: Rename APK
-        run: mv build/app/outputs/flutter-apk/app-release.apk build/app/outputs/flutter-apk/Navigator-DO.apk
-
-      - name: Publish to GitHub Releases
-        uses: softprops/action-gh-release@v2
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
         with:
-          tag_name: latest
-          name: Навигатор ДО (актуальная сборка)
-          files: build/app/outputs/flutter-apk/Navigator-DO.apk
-          overwrite: true
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          name: navigator-do-release-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
