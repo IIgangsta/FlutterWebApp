@@ -174,7 +174,7 @@ class WebViewerController extends GetxController {
   }
   meta.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes');
 
-  var styleId = 'navigator-do-mobile-fix-v11';
+  var styleId = 'navigator-do-mobile-fix-v12';
   [
     'navigator-do-mobile-fix-v4',
     'navigator-do-mobile-fix-v5',
@@ -182,7 +182,8 @@ class WebViewerController extends GetxController {
     'navigator-do-mobile-fix-v7',
     'navigator-do-mobile-fix-v8',
     'navigator-do-mobile-fix-v9',
-    'navigator-do-mobile-fix-v10'
+    'navigator-do-mobile-fix-v10',
+    'navigator-do-mobile-fix-v11'
   ].forEach(function(id) {
     var old = document.getElementById(id);
     if (old) old.remove();
@@ -196,24 +197,28 @@ class WebViewerController extends GetxController {
         max-width: 100vw !important;
         overflow-x: hidden !important;
         -webkit-text-size-adjust: 100% !important;
+        margin-top: 0 !important;
+        padding-top: 0 !important;
       }
 
       *, *::before, *::after {
         box-sizing: border-box !important;
       }
 
-      /* 1. Шапка: не обрезается сверху и не оставляет белую полосу снизу */
+      /* 1. Шапка: компактная, без отступов сверху и снизу */
       header, nav, .header, .navbar, .nd-header-root {
+        position: sticky !important;
+        top: 0 !important;
+        z-index: 999 !important;
         width: 100% !important;
         max-width: 100vw !important;
-        padding: 6px 10px !important;
-        min-height: 44px !important;
+        padding: 4px 10px !important;
+        min-height: 42px !important;
         height: auto !important;
         max-height: none !important;
         margin: 0 !important;
         left: 0 !important;
         right: 0 !important;
-        top: 0 !important;
         transform: none !important;
         overflow: visible !important;
         display: flex !important;
@@ -232,7 +237,7 @@ class WebViewerController extends GetxController {
         transform: none !important;
       }
       header img, nav img, .nd-header-root img {
-        max-height: 26px !important;
+        max-height: 24px !important;
         width: auto !important;
         flex-shrink: 0 !important;
       }
@@ -271,7 +276,7 @@ class WebViewerController extends GetxController {
         min-height: 0 !important;
         height: auto !important;
         font-size: 9.5px !important;
-        line-height: 1.18 !important;
+        line-height: 1.15 !important;
         white-space: normal !important;
         word-break: normal !important;
         overflow-wrap: break-word !important;
@@ -287,13 +292,14 @@ class WebViewerController extends GetxController {
       [class*="burger"],
       [class*="menu-btn"],
       [class*="hamburger"] {
-        min-width: 40px !important;
-        min-height: 40px !important;
-        width: 40px !important;
-        height: 40px !important;
-        padding: 6px !important;
-        display: inline-flex !important;
-        align-items: center !important;
+        min-width: 38px !important;
+        min-height: 38px !important;
+        width: 38px !important;
+height: 38px !important;
+padding: 5px !important;
+margin: 0 !important;
+display: inline-flex !important;
+align-items: center !important;
 justify-content: center !important;
 flex-shrink: 0 !important;
 }
@@ -326,20 +332,20 @@ font-size: 22px !important;
 .nd-hidden-dirs {
 display: none !important;
 }
-/* 3. Жёсткое сокращение пробелов между шапкой и всеми блоками */
-main, .v-main, .v-main__wrap, section, .section, .container, .container-fluid, .wrapper, .nd-compact-section {
+/* 3. Убираем большие отступы между шапкой и блоками */
+#app, #root, #__nuxt, #__next, main, .v-main, .v-main__wrap, section, .section, .container, .container-fluid, .wrapper, .nd-compact-section {
 min-height: 0 !important;
 height: auto !important;
 }
-main, .v-main, .v-main__wrap {
-padding-top: 4px !important;
+#app > div, main, .v-main, .v-main__wrap {
+padding-top: 0 !important;
 margin-top: 0 !important;
 }
 main > div, .v-main__wrap > div, section, .section, .nd-compact-section {
-padding-top: 4px !important;
-padding-bottom: 4px !important;
+padding-top: 3px !important;
+padding-bottom: 3px !important;
 margin-top: 0 !important;
-margin-bottom: 6px !important;
+margin-bottom: 5px !important;
 }
 header + *, nav + *, .nd-header-root + * {
 margin-top: 0 !important;
@@ -369,13 +375,27 @@ white-space: normal !important;
 height: auto !important;
 font-size: 13px !important;
 }
+/* Кнопка "Наверх" (стрелка вверх справа снизу) — строго круглая */
+.nd-scroll-top-btn {
+width: 36px !important;
+height: 36px !important;
+min-width: 36px !important;
+min-height: 36px !important;
+max-width: 36px !important;
+max-height: 36px !important;
+border-radius: 50% !important;
+padding: 0 !important;
+display: flex !important;
+align-items: center !important;
+justify-content: center !important;
+}
 input:not([type="checkbox"]):not([type="radio"]),
 select,
 textarea {
 max-width: 100% !important;
 font-size: 16px !important;
 }
-/* Сетка 3 в ряд (контакты, плитки кабинета) */
+/* 4. Сетка 3 в ряд (контакты, вопросы, информация) — более квадратные и без жирного шрифта */
 .nd-grid-3 {
 display: grid !important;
 grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
@@ -389,28 +409,32 @@ width: 100% !important;
 max-width: 100% !important;
 min-width: 0 !important;
 margin: 0 !important;
-padding: 6px 4px !important;
-min-height: 54px !important;
+padding: 8px 6px !important;
+aspect-ratio: 1 / 1 !important;
+min-height: 92px !important;
 height: auto !important;
 display: flex !important;
 flex-direction: column !important;
 align-items: center !important;
-justify-content: center !important;
+justify-content: space-between !important;
 text-align: center !important;
 }
 .nd-grid-3 * {
 font-size: 10px !important;
-line-height: 1.15 !important;
+font-weight: 400 !important;
+line-height: 1.18 !important;
 word-break: normal !important;
 overflow-wrap: break-word !important;
 hyphens: auto !important;
+margin-top: 0 !important;
+margin-bottom: 0 !important;
 }
 .nd-grid-3 > * img, .nd-grid-3 > * svg {
-max-width: 20px !important;
-max-height: 20px !important;
-margin-bottom: 3px !important;
+max-width: 18px !important;
+max-height: 18px !important;
+margin-top: 2px !important;
 }
-/* 4. Карточки сертификатов: 3 в ряд, маленькие картинки снизу, текст сверху */
+/* 5. Карточки сертификатов: 3 в ряд, без лишней пустоты между текстом и картинками */
 .nd-grid-3-certs {
 display: grid !important;
 grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
@@ -425,34 +449,36 @@ max-width: 100% !important;
 min-width: 0 !important;
 flex: none !important;
 margin: 0 !important;
-padding: 7px 5px 5px 5px !important;
-min-height: 88px !important;
+padding: 6px 6px 5px 6px !important;
+min-height: 68px !important;
 height: auto !important;
 border-radius: 12px !important;
 display: flex !important;
 flex-direction: column !important;
-justify-content: space-between !important;
+justify-content: flex-start !important;
 align-items: stretch !important;
+gap: 4px !important;
 overflow: hidden !important;
 position: relative !important;
 background-position: right 4px bottom 4px !important;
-background-size: 30px auto !important;
+background-size: 26px auto !important;
 background-repeat: no-repeat !important;
 }
 .nd-grid-3-certs > * > a,
 .nd-grid-3-certs > * > div {
 width: 100% !important;
-height: 100% !important;
-min-height: 76px !important;
+height: auto !important;
+min-height: 56px !important;
 margin: 0 !important;
 padding: 0 !important;
 display: flex !important;
 flex-direction: column !important;
-justify-content: space-between !important;
+justify-content: flex-start !important;
 align-items: stretch !important;
+gap: 4px !important;
 position: static !important;
 background-position: right bottom !important;
-background-size: 30px auto !important;
+background-size: 26px auto !important;
 background-repeat: no-repeat !important;
 }
 .nd-grid-3-certs .nd-cert-text {
@@ -460,9 +486,9 @@ position: relative !important;
 z-index: 3 !important;
 font-size: 9.5px !important;
 line-height: 1.15 !important;
-font-weight: 600 !important;
+font-weight: 500 !important;
 text-align: left !important;
-margin: 0 0 4px 0 !important;
+margin: 0 !important;
 padding: 0 !important;
 width: 100% !important;
 max-width: 100% !important;
@@ -473,12 +499,12 @@ order: -1 !important;
 .nd-grid-3-certs .nd-cert-icons-row {
 display: flex !important;
 flex-direction: row !important;
-align-items: flex-end !important;
+align-items: center !important;
 justify-content: flex-end !important;
 gap: 3px !important;
 width: 100% !important;
-min-height: 20px !important;
-margin-top: auto !important;
+min-height: 18px !important;
+margin-top: 2px !important;
 position: static !important;
 z-index: 1 !important;
 }
@@ -499,9 +525,9 @@ object-fit: contain !important;
 margin: 0 !important;
 flex-shrink: 1 !important;
 }
-/* 5. Компактный синий баннер "Записаться на программу" */
+/* 6. Синий баннер "Записаться на программу": внутренний отступ от границ */
 .nd-banner-compact {
-padding: 12px 14px !important;
+padding: 12px 16px !important;
 min-height: auto !important;
 height: auto !important;
 border-radius: 14px !important;
@@ -519,8 +545,8 @@ gap: 8px !important;
 .nd-banner-compact p,
 .nd-banner-compact div,
 .nd-banner-compact span {
-font-size: 14px !important;
-line-height: 1.25 !important;
+font-size: 13.5px !important;
+line-height: 1.28 !important;
 margin: 0 !important;
 padding: 0 !important;
 max-width: 100% !important;
@@ -530,37 +556,38 @@ max-width: 100% !important;
 padding: 6px 14px !important;
 font-size: 12px !important;
 border-radius: 8px !important;
-margin: 0 !important;
+margin: 2px 0 0 0 !important;
 min-height: 0 !important;
 }
-/* 6. Компактный и лаконичный подвал сайта */
+/* 7. Компактный и лаконичный подвал сайта */
 footer, .footer, .nd-footer-compact {
 padding: 10px 12px !important;
-margin-top: 8px !important;
+margin-top: 6px !important;
 margin-bottom: 0 !important;
 min-height: 0 !important;
 height: auto !important;
 }
 footer *, .footer *, .nd-footer-compact * {
 min-height: 0 !important;
-margin-top: 2px !important;
-margin-bottom: 2px !important;
+height: auto !important;
+margin-top: 1px !important;
+margin-bottom: 1px !important;
 padding-top: 0 !important;
 padding-bottom: 0 !important;
-font-size: 10.5px !important;
+font-size: 10px !important;
 line-height: 1.25 !important;
 }
 footer img, .footer img, .nd-footer-compact img {
-max-height: 28px !important;
+max-height: 24px !important;
 width: auto !important;
-margin-bottom: 4px !important;
+margin-bottom: 3px !important;
 }
 .nd-footer-compact .nd-footer-inner {
 display: flex !important;
 flex-direction: column !important;
 align-items: center !important;
 text-align: center !important;
-gap: 4px !important;
+gap: 3px !important;
 }
 `;
 document.head.appendChild(style);
@@ -661,7 +688,7 @@ if (elArt && elSport) {
 var dirsGrid = findCommonAncestor(elArt, elSport);
 if (dirsGrid && dirsGrid.children.length >= 2) {
 dirsGrid.classList.add('nd-hidden-dirs');
-compactAncestors(dirsGrid, 4);
+compactAncestors(dirsGrid, 5);
 }
 }
 // 3. Синий баннер "Записаться на программу дополнительного образования"
@@ -670,7 +697,7 @@ var txt = (el.textContent || '').trim();
 if (txt.indexOf('Записаться на программу дополнительного образования') !== -1 && txt.length < 120) {
 var box = el;
 for (var i = 0; i < 4 && box; i++) {
-if (!isRootOrUnsafe(box) && box.offsetHeight >= 110 && box.offsetHeight <= 480 && box.querySelector('a, button')) {
+if (!isRootOrUnsafe(box) && box.offsetHeight >= 90 && box.offsetHeight <= 480 && box.querySelector('a, button')) {
 box.classList.add('nd-banner-compact');
 compactAncestors(box, 5);
 break;
@@ -679,7 +706,7 @@ box = box.parentElement;
 }
 }
 });
-// 4. Карточки сертификатов -> 3 в ряд + разнесение текста и уменьшенных картинок
+// 4. Карточки сертификатов -> 3 в ряд
 var elCert1 = null;
 var elCert2 = null;
 document.querySelectorAll('a, div, h2, h3, p, span').forEach(function(el) {
@@ -701,7 +728,7 @@ fixCertCardInternalLayout(card);
 });
 }
 }
-// 5. Блоки "Наши контакты", "Часто задаваемые вопросы", "Информация..." -> 3 в ряд + сжатие отступов
+// 5. Блоки "Наши контакты", "Часто задаваемые вопросы", "Информация..." -> 3 в ряд
 var infoTitles = ['Наши контакты', 'Часто задаваемые вопросы', 'Информация о работе навигатора'];
 infoTitles.forEach(function(title) {
 document.querySelectorAll('a, div, span').forEach(function(el) {
@@ -714,12 +741,12 @@ compactAncestors(grid, 5);
 }
 });
 });
-// 6. Компактный подвал сайта
+// 6. Компактный подвал сайта (поиск по dop_centr@mail.orb.ru и тегу footer)
 document.querySelectorAll('footer, div').forEach(function(el) {
 var txt = (el.textContent || '').trim();
-if (txt.indexOf('Министерство образования Оренбургской области') !== -1 && txt.length < 300) {
+if ((el.tagName === 'FOOTER' || txt.indexOf('dop_centr@mail.orb.ru') !== -1) && txt.length < 600) {
 var footerBox = el;
-while (footerBox.parentElement && !isRootOrUnsafe(footerBox.parentElement) && footerBox.parentElement.textContent.length < 350) {
+while (footerBox.parentElement && !isRootOrUnsafe(footerBox.parentElement) && footerBox.parentElement.textContent.length < 650) {
 footerBox = footerBox.parentElement;
 }
 footerBox.classList.add('nd-footer-compact');
@@ -728,16 +755,25 @@ footerBox.firstElementChild.classList.add('nd-footer-inner');
 }
 }
 });
-// 7. Скрываем пустые div-распорки без текста, картинок и инпутов
+// 7. Фиксированная кнопка "Наверх" справа снизу — делаем строго круглой
+document.querySelectorAll('button, a, div').forEach(function(el) {
+var st = window.getComputedStyle(el);
+if (st.position === 'fixed' && parseInt(st.bottom, 10) >= 0 && parseInt(st.bottom, 10) < 120 && parseInt(st.right, 10) >= 0 && parseInt(st.right, 10) < 80) {
+if (el.offsetWidth > 0 && el.offsetWidth <= 70 && (el.textContent || '').trim() === '') {
+el.classList.add('nd-scroll-top-btn');
+}
+}
+});
+// 8. Скрываем пустые div-распорки
 document.querySelectorAll('main div, section div').forEach(function(d) {
-if (d.children.length === 0 && (d.textContent || '').trim() === '' && !d.querySelector('img, svg, input') && d.offsetHeight > 24) {
+if (d.children.length === 0 && (d.textContent || '').trim() === '' && !d.querySelector('img, svg, input') && d.offsetHeight > 20) {
 var bg = window.getComputedStyle(d).backgroundImage;
 if (!bg || bg === 'none') {
 d.classList.add('nd-empty-spacer');
 }
 }
 });
-// 8. Плитки в Личном кабинете -> 3 в ряд
+// 9. Плитки в Личном кабинете -> 3 в ряд
 if (window.location.pathname.indexOf('/acc') !== -1) {
 var cabinetTiles = ['Профиль', 'Дети', 'Сертификаты', 'Заявки', 'Избранное', 'Инвентаризация', 'Мои программы', 'Журналы ДО'];
 cabinetTiles.forEach(function(title) {
@@ -752,7 +788,7 @@ grid.classList.add('nd-grid-3');
 });
 });
 }
-// 9. Кнопки над таблицами
+// 10. Кнопки над таблицами
 document.querySelectorAll('a, button').forEach(function(btn) {
 if (btn.textContent && (btn.textContent.indexOf('Добавить учащегося') !== -1 || btn.textContent.indexOf('Предоставить доступ') !== -1)) {
 if (btn.parentElement && !isRootOrUnsafe(btn.parentElement)) {
