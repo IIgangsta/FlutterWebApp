@@ -174,14 +174,15 @@ class WebViewerController extends GetxController {
   }
   meta.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes');
 
-  var styleId = 'navigator-do-mobile-fix-v10';
+  var styleId = 'navigator-do-mobile-fix-v11';
   [
     'navigator-do-mobile-fix-v4',
     'navigator-do-mobile-fix-v5',
     'navigator-do-mobile-fix-v6',
     'navigator-do-mobile-fix-v7',
     'navigator-do-mobile-fix-v8',
-    'navigator-do-mobile-fix-v9'
+    'navigator-do-mobile-fix-v9',
+    'navigator-do-mobile-fix-v10'
   ].forEach(function(id) {
     var old = document.getElementById(id);
     if (old) old.remove();
@@ -201,19 +202,22 @@ class WebViewerController extends GetxController {
         box-sizing: border-box !important;
       }
 
-      /* 1. Узкая компактная шапка без лишней белой полосы снизу */
+      /* 1. Шапка: не обрезается сверху и не оставляет белую полосу снизу */
       header, nav, .header, .navbar, .nd-header-root {
         width: 100% !important;
         max-width: 100vw !important;
-        padding: 3px 10px !important;
-        min-height: 0 !important;
+        padding: 6px 10px !important;
+        min-height: 44px !important;
         height: auto !important;
-        max-height: 46px !important;
+        max-height: none !important;
         margin: 0 !important;
         left: 0 !important;
         right: 0 !important;
+        top: 0 !important;
         transform: none !important;
-        overflow: hidden !important;
+        overflow: visible !important;
+        display: flex !important;
+        align-items: center !important;
       }
       header > *, nav > *, .nd-header-root > * {
         max-width: 100% !important;
@@ -221,14 +225,16 @@ class WebViewerController extends GetxController {
         height: auto !important;
         margin-top: 0 !important;
         margin-bottom: 0 !important;
-        padding-top: 1px !important;
-        padding-bottom: 1px !important;
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+        top: 0 !important;
         left: 0 !important;
         transform: none !important;
       }
       header img, nav img, .nd-header-root img {
-        max-height: 22px !important;
+        max-height: 26px !important;
         width: auto !important;
+        flex-shrink: 0 !important;
       }
       .nd-header-fixed {
         display: flex !important;
@@ -240,7 +246,7 @@ class WebViewerController extends GetxController {
         height: auto !important;
         padding: 0 !important;
         margin: 0 !important;
-        gap: 6px !important;
+        gap: 8px !important;
       }
       .nd-header-title-wrap {
         position: static !important;
@@ -253,6 +259,9 @@ class WebViewerController extends GetxController {
         max-width: calc(100vw - 68px) !important;
         flex: 1 1 auto !important;
         text-align: left !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important;
       }
       .nd-header-title-wrap * {
         position: static !important;
@@ -262,14 +271,14 @@ class WebViewerController extends GetxController {
         min-height: 0 !important;
         height: auto !important;
         font-size: 9.5px !important;
-        line-height: 1.12 !important;
+        line-height: 1.18 !important;
         white-space: normal !important;
         word-break: normal !important;
         overflow-wrap: break-word !important;
         text-align: left !important;
       }
 
-      /* Увеличение кнопки бургер-меню (три полоски) */
+      /* Кнопка бургер-меню (три полоски) */
       header button,
       nav button,
       .nd-header-root button,
@@ -285,18 +294,18 @@ class WebViewerController extends GetxController {
         padding: 6px !important;
         display: inline-flex !important;
         align-items: center !important;
-        justify-content: center !important;
-        flex-shrink: 0 !important;
-      }
-      header button svg,
-      nav button svg,
-      .nd-header-root button svg,
-      .nd-header-fixed button svg,
-      .navbar-toggler svg,
-      header button img,
-      nav button img,
-      .nd-header-root button img,
-      .nd-header-fixed button img {
+justify-content: center !important;
+flex-shrink: 0 !important;
+}
+header button svg,
+nav button svg,
+.nd-header-root button svg,
+.nd-header-fixed button svg,
+.navbar-toggler svg,
+header button img,
+nav button img,
+.nd-header-root button img,
+.nd-header-fixed button img {
 width: 24px !important;
 height: 24px !important;
 max-width: 24px !important;
@@ -313,20 +322,31 @@ nav button i,
 transform: scale(1.4) !important;
 font-size: 22px !important;
 }
-/* 2. Сокращение больших пустых расстояний между всеми секциями и блоками */
-main, section, .section, .container, .container-fluid, .wrapper, .nd-compact-section {
+/* 2. Временно скрываем блоки с направлениями деятельности */
+.nd-hidden-dirs {
+display: none !important;
+}
+/* 3. Жёсткое сокращение пробелов между шапкой и всеми блоками */
+main, .v-main, .v-main__wrap, section, .section, .container, .container-fluid, .wrapper, .nd-compact-section {
 min-height: 0 !important;
 height: auto !important;
 }
-section, .section, .nd-compact-section {
-padding-top: 6px !important;
-padding-bottom: 6px !important;
+main, .v-main, .v-main__wrap {
+padding-top: 4px !important;
+margin-top: 0 !important;
+}
+main > div, .v-main__wrap > div, section, .section, .nd-compact-section {
+padding-top: 4px !important;
+padding-bottom: 4px !important;
 margin-top: 0 !important;
 margin-bottom: 6px !important;
 }
 header + *, nav + *, .nd-header-root + * {
-margin-top: 2px !important;
+margin-top: 0 !important;
 padding-top: 4px !important;
+}
+.nd-empty-spacer {
+display: none !important;
 }
 /* Таблицы (Дети, Сертификаты, Заявки) */
 .dataTables_wrapper, .table-responsive, table {
@@ -390,73 +410,7 @@ max-width: 20px !important;
 max-height: 20px !important;
 margin-bottom: 3px !important;
 }
-/* 3. Направления деятельности: строго 3 в ряд */
-.nd-grid-3-dirs {
-display: grid !important;
-grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-gap: 6px !important;
-width: 100% !important;
-max-width: 100% !important;
-padding: 0 6px !important;
-margin-top: 4px !important;
-margin-bottom: 6px !important;
-}
-.nd-grid-3-dirs > * {
-width: 100% !important;
-max-width: 100% !important;
-min-width: 0 !important;
-flex: none !important;
-margin: 0 !important;
-padding: 0 !important;
-height: 74px !important;
-min-height: 74px !important;
-max-height: 74px !important;
-overflow: hidden !important;
-border-radius: 10px !important;
-position: relative !important;
-display: flex !important;
-align-items: flex-end !important;
-}
-.nd-grid-3-dirs > * > a,
-.nd-grid-3-dirs > * > div {
-width: 100% !important;
-height: 100% !important;
-min-height: 74px !important;
-max-height: 74px !important;
-margin: 0 !important;
-padding: 5px !important;
-position: relative !important;
-display: flex !important;
-align-items: flex-end !important;
-border-radius: 10px !important;
-overflow: hidden !important;
-}
-.nd-grid-3-dirs img {
-position: absolute !important;
-inset: 0 !important;
-width: 100% !important;
-height: 100% !important;
-object-fit: cover !important;
-z-index: 0 !important;
-}
-.nd-grid-3-dirs p,
-.nd-grid-3-dirs span,
-.nd-grid-3-dirs h2,
-.nd-grid-3-dirs h3,
-.nd-grid-3-dirs h4,
-.nd-grid-3-dirs div:not(:has(img)) {
-position: relative !important;
-z-index: 2 !important;
-font-size: 9px !important;
-line-height: 1.15 !important;
-word-break: normal !important;
-overflow-wrap: break-word !important;
-hyphens: auto !important;
-margin: 0 !important;
-padding: 2px 3px !important;
-text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75) !important;
-}
-/* 4. Карточки сертификатов: 3 в ряд, маленькие картинки снизу, текст сверху /
+/* 4. Карточки сертификатов: 3 в ряд, маленькие картинки снизу, текст сверху */
 .nd-grid-3-certs {
 display: grid !important;
 grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
@@ -469,9 +423,10 @@ margin-bottom: 6px !important;
 width: 100% !important;
 max-width: 100% !important;
 min-width: 0 !important;
+flex: none !important;
 margin: 0 !important;
-padding: 6px 5px 5px 5px !important;
-min-height: 86px !important;
+padding: 7px 5px 5px 5px !important;
+min-height: 88px !important;
 height: auto !important;
 border-radius: 12px !important;
 display: flex !important;
@@ -481,14 +436,14 @@ align-items: stretch !important;
 overflow: hidden !important;
 position: relative !important;
 background-position: right 4px bottom 4px !important;
-background-size: 32px auto !important;
+background-size: 30px auto !important;
 background-repeat: no-repeat !important;
 }
 .nd-grid-3-certs > * > a,
 .nd-grid-3-certs > * > div {
 width: 100% !important;
 height: 100% !important;
-min-height: 74px !important;
+min-height: 76px !important;
 margin: 0 !important;
 padding: 0 !important;
 display: flex !important;
@@ -497,14 +452,13 @@ justify-content: space-between !important;
 align-items: stretch !important;
 position: static !important;
 background-position: right bottom !important;
-background-size: 32px auto !important;
+background-size: 30px auto !important;
 background-repeat: no-repeat !important;
 }
-/ Текстовая часть строго сверху /
 .nd-grid-3-certs .nd-cert-text {
 position: relative !important;
 z-index: 3 !important;
-font-size: 9px !important;
+font-size: 9.5px !important;
 line-height: 1.15 !important;
 font-weight: 600 !important;
 text-align: left !important;
@@ -516,7 +470,6 @@ word-break: normal !important;
 overflow-wrap: break-word !important;
 order: -1 !important;
 }
-/ Нижний ряд для уменьшенных иконок карточки */
 .nd-grid-3-certs .nd-cert-icons-row {
 display: flex !important;
 flex-direction: row !important;
@@ -524,7 +477,7 @@ align-items: flex-end !important;
 justify-content: flex-end !important;
 gap: 3px !important;
 width: 100% !important;
-min-height: 22px !important;
+min-height: 20px !important;
 margin-top: auto !important;
 position: static !important;
 z-index: 1 !important;
@@ -538,8 +491,8 @@ left: auto !important;
 right: auto !important;
 bottom: auto !important;
 transform: none !important;
-max-width: 19px !important;
-max-height: 19px !important;
+max-width: 18px !important;
+max-height: 18px !important;
 width: auto !important;
 height: auto !important;
 object-fit: contain !important;
@@ -579,6 +532,35 @@ font-size: 12px !important;
 border-radius: 8px !important;
 margin: 0 !important;
 min-height: 0 !important;
+}
+/* 6. Компактный и лаконичный подвал сайта */
+footer, .footer, .nd-footer-compact {
+padding: 10px 12px !important;
+margin-top: 8px !important;
+margin-bottom: 0 !important;
+min-height: 0 !important;
+height: auto !important;
+}
+footer *, .footer *, .nd-footer-compact * {
+min-height: 0 !important;
+margin-top: 2px !important;
+margin-bottom: 2px !important;
+padding-top: 0 !important;
+padding-bottom: 0 !important;
+font-size: 10.5px !important;
+line-height: 1.25 !important;
+}
+footer img, .footer img, .nd-footer-compact img {
+max-height: 28px !important;
+width: auto !important;
+margin-bottom: 4px !important;
+}
+.nd-footer-compact .nd-footer-inner {
+display: flex !important;
+flex-direction: column !important;
+align-items: center !important;
+text-align: center !important;
+gap: 4px !important;
 }
 `;
 document.head.appendChild(style);
@@ -667,18 +649,18 @@ block.classList.add('nd-header-root');
 }
 }
 });
-// 2. Карточки направлений деятельности -> находим общий контейнер для "Художественная" и "Физкультурно-спортивная"
+// 2. Временно скрываем блоки направлений деятельности
 var elArt = null;
 var elSport = null;
 document.querySelectorAll('a, div, span, p, h2, h3, h4').forEach(function(el) {
 var t = (el.textContent || '').trim();
-if (t === 'Художественная' && el.children.length === 0) elArt = el;
-if ((t === 'Физкультурно-спортивная' || t === 'Физкультурно-спортивное') && el.children.length === 0) elSport = el;
+if (t === 'Художественная') elArt = el;
+if (t === 'Физкультурно-спортивная' || t === 'Физкультурно-спортивное') elSport = el;
 });
 if (elArt && elSport) {
 var dirsGrid = findCommonAncestor(elArt, elSport);
 if (dirsGrid && dirsGrid.children.length >= 2) {
-dirsGrid.classList.add('nd-grid-3-dirs');
+dirsGrid.classList.add('nd-hidden-dirs');
 compactAncestors(dirsGrid, 4);
 }
 }
@@ -688,9 +670,9 @@ var txt = (el.textContent || '').trim();
 if (txt.indexOf('Записаться на программу дополнительного образования') !== -1 && txt.length < 120) {
 var box = el;
 for (var i = 0; i < 4 && box; i++) {
-if (!isRootOrUnsafe(box) && box.offsetHeight >= 150 && box.offsetHeight <= 480 && box.querySelector('a, button')) {
+if (!isRootOrUnsafe(box) && box.offsetHeight >= 110 && box.offsetHeight <= 480 && box.querySelector('a, button')) {
 box.classList.add('nd-banner-compact');
-compactAncestors(box, 4);
+compactAncestors(box, 5);
 break;
 }
 box = box.parentElement;
@@ -701,21 +683,25 @@ box = box.parentElement;
 var elCert1 = null;
 var elCert2 = null;
 document.querySelectorAll('a, div, h2, h3, p, span').forEach(function(el) {
-var t = (el.textContent || '').trim();
-if (t.indexOf('Что такое сертификат') !== -1 && t.length < 60 && el.children.length === 0) elCert1 = el;
-if (t.indexOf('Как получить сертификат') !== -1 && t.length < 60 && el.children.length === 0) elCert2 = el;
+var t = (el.textContent || '').replace(/\s+/g, ' ').trim();
+if (t.indexOf('Что такое сертификат') !== -1 && t.length < 60) {
+if (!elCert1 || el.textContent.length < elCert1.textContent.length) elCert1 = el;
+}
+if (t.indexOf('Как получить сертификат') !== -1 && t.length < 60) {
+if (!elCert2 || el.textContent.length < elCert2.textContent.length) elCert2 = el;
+}
 });
 if (elCert1 && elCert2) {
 var certsGrid = findCommonAncestor(elCert1, elCert2);
 if (certsGrid && certsGrid.children.length >= 3) {
 certsGrid.classList.add('nd-grid-3-certs');
-compactAncestors(certsGrid, 4);
+compactAncestors(certsGrid, 5);
 Array.prototype.forEach.call(certsGrid.children, function(card) {
 fixCertCardInternalLayout(card);
 });
 }
 }
-// 5. Блоки "Наши контакты", "Часто задаваемые вопросы", "Информация..." -> 3 в ряд + сжатие отступов вокруг
+// 5. Блоки "Наши контакты", "Часто задаваемые вопросы", "Информация..." -> 3 в ряд + сжатие отступов
 var infoTitles = ['Наши контакты', 'Часто задаваемые вопросы', 'Информация о работе навигатора'];
 infoTitles.forEach(function(title) {
 document.querySelectorAll('a, div, span').forEach(function(el) {
@@ -723,12 +709,35 @@ if (el.textContent && el.textContent.indexOf(title) !== -1 && el.textContent.len
 var grid = findGridContainer(el, 3, 3);
 if (grid) {
 grid.classList.add('nd-grid-3');
-compactAncestors(grid, 4);
+compactAncestors(grid, 5);
 }
 }
 });
 });
-// 6. Плитки в Личном кабинете -> 3 в ряд
+// 6. Компактный подвал сайта
+document.querySelectorAll('footer, div').forEach(function(el) {
+var txt = (el.textContent || '').trim();
+if (txt.indexOf('Министерство образования Оренбургской области') !== -1 && txt.length < 300) {
+var footerBox = el;
+while (footerBox.parentElement && !isRootOrUnsafe(footerBox.parentElement) && footerBox.parentElement.textContent.length < 350) {
+footerBox = footerBox.parentElement;
+}
+footerBox.classList.add('nd-footer-compact');
+if (footerBox.firstElementChild) {
+footerBox.firstElementChild.classList.add('nd-footer-inner');
+}
+}
+});
+// 7. Скрываем пустые div-распорки без текста, картинок и инпутов
+document.querySelectorAll('main div, section div').forEach(function(d) {
+if (d.children.length === 0 && (d.textContent || '').trim() === '' && !d.querySelector('img, svg, input') && d.offsetHeight > 24) {
+var bg = window.getComputedStyle(d).backgroundImage;
+if (!bg || bg === 'none') {
+d.classList.add('nd-empty-spacer');
+}
+}
+});
+// 8. Плитки в Личном кабинете -> 3 в ряд
 if (window.location.pathname.indexOf('/acc') !== -1) {
 var cabinetTiles = ['Профиль', 'Дети', 'Сертификаты', 'Заявки', 'Избранное', 'Инвентаризация', 'Мои программы', 'Журналы ДО'];
 cabinetTiles.forEach(function(title) {
@@ -743,7 +752,7 @@ grid.classList.add('nd-grid-3');
 });
 });
 }
-// 7. Кнопки над таблицами
+// 9. Кнопки над таблицами
 document.querySelectorAll('a, button').forEach(function(btn) {
 if (btn.textContent && (btn.textContent.indexOf('Добавить учащегося') !== -1 || btn.textContent.indexOf('Предоставить доступ') !== -1)) {
 if (btn.parentElement && !isRootOrUnsafe(btn.parentElement)) {
