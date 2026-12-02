@@ -174,7 +174,7 @@ class WebViewerController extends GetxController {
   }
   meta.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes');
 
-  var styleId = 'navigator-do-mobile-fix-v22';
+  var styleId = 'navigator-do-mobile-fix-v23';
   [
     'navigator-do-mobile-fix-v4',
     'navigator-do-mobile-fix-v5',
@@ -193,7 +193,8 @@ class WebViewerController extends GetxController {
     'navigator-do-mobile-fix-v18',
     'navigator-do-mobile-fix-v19',
     'navigator-do-mobile-fix-v20',
-    'navigator-do-mobile-fix-v21'
+    'navigator-do-mobile-fix-v21',
+    'navigator-do-mobile-fix-v22'
   ].forEach(function(id) {
     var old = document.getElementById(id);
     if (old) old.remove();
@@ -294,7 +295,7 @@ class WebViewerController extends GetxController {
       /* Кнопка бургер-меню (три полоски) */
       header button,
       nav button,
-      .nd-header-root button,
+.nd-header-root button,
 .nd-header-fixed button,
 .navbar-toggler,
 [class*="burger"],
@@ -377,14 +378,12 @@ margin-top: 0 !important;
 }
 .nd-search-top-order {
 order: -10 !important;
-padding-top: 0 !important;
-margin-top: 0 !important;
 }
-/* Верхний блок поиска: поле поиска во всю ширину сверху + 2 кнопки в 1 строку снизу */
+/* Верхний блок поиска: опущен на 10px ниже шапки, поле поиска во всю ширину сверху + 2 кнопки в 1 строку снизу */
 .nd-search-hero-box {
 order: -10 !important;
 padding: 12px 12px !important;
-margin-top: 2px !important;
+margin-top: 10px !important;
 margin-bottom: 6px !important;
 min-height: 0 !important;
 height: auto !important;
@@ -1056,8 +1055,8 @@ cur = cur.parentElement;
 }
 }
 }
-// Убираем белый пустой отступ/блок между шапкой и searchBox (срабатывает только когда searchBox уже в DOM)
-var walk = searchBox;
+// Убираем белый пустой отступ/блок между шапкой и searchBox, сохраняя margin-top у самого searchBox
+var walk = searchBox.parentElement;
 while (walk && walk.tagName !== 'BODY' && walk.tagName !== 'HTML') {
 walk.style.setProperty('padding-top', '0px', 'important');
 walk.style.setProperty('margin-top', '0px', 'important');
