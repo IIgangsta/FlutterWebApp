@@ -174,7 +174,7 @@ class WebViewerController extends GetxController {
   }
   meta.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes');
 
-  var styleId = 'navigator-do-mobile-fix-v19';
+  var styleId = 'navigator-do-mobile-fix-v20';
   [
     'navigator-do-mobile-fix-v4',
     'navigator-do-mobile-fix-v5',
@@ -190,7 +190,8 @@ class WebViewerController extends GetxController {
     'navigator-do-mobile-fix-v15',
     'navigator-do-mobile-fix-v16',
     'navigator-do-mobile-fix-v17',
-    'navigator-do-mobile-fix-v18'
+    'navigator-do-mobile-fix-v18',
+    'navigator-do-mobile-fix-v19'
   ].forEach(function(id) {
     var old = document.getElementById(id);
     if (old) old.remove();
@@ -295,7 +296,7 @@ class WebViewerController extends GetxController {
       .nd-header-fixed button,
       .navbar-toggler,
       [class*="burger"],
-      [class*="menu-btn"],
+[class*="menu-btn"],
 [class*="hamburger"] {
 min-width: 34px !important;
 min-height: 34px !important;
@@ -333,10 +334,9 @@ nav button i,
 transform: scale(1.35) !important;
 font-size: 20px !important;
 }
-/* 2. Скрываем направления деятельности, синий баннер "Записаться...", боковое меню новостей и пустые распорки */
+/* 2. Скрываем направления деятельности и синий баннер "Записаться..." */
 .nd-hidden-dirs,
-.nd-hidden-block,
-.nd-empty-spacer {
+.nd-hidden-block {
 display: none !important;
 height: 0 !important;
 min-height: 0 !important;
@@ -520,7 +520,7 @@ max-width: 18px !important;
 max-height: 18px !important;
 margin-top: 2px !important;
 }
-/* 6. Второй ряд карточек: Сертификаты (3 в ряд, увеличены по высоте для заполнения экрана) */
+/* 6. Второй ряд карточек: Сертификаты (3 в ряд) */
 .nd-grid-3-certs {
 display: grid !important;
 grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
@@ -941,7 +941,6 @@ searchBox = searchBox.parentElement;
 }
 searchBox.classList.add('nd-search-hero-box');
 compactAncestors(searchBox, 5);
-// Безопасно поднимаем блок поиска только если его родитель не содержит footer
 var sectionsHost = searchBox.parentElement;
 if (sectionsHost && !isRootOrUnsafe(sectionsHost) && !sectionsHost.querySelector('footer, .nd-footer-root')) {
 if (sectionsHost.firstElementChild !== searchBox) {
@@ -949,7 +948,7 @@ sectionsHost.insertBefore(searchBox, sectionsHost.firstElementChild);
 }
 }
 }
-// 3. Скрываем блоки направлений деятельности
+// 3. Скрываем ТОЛЬКО саму сетку карточек направлений деятельности (без подъёма по parentElement!)
 var elArt = null;
 var elSport = null;
 document.querySelectorAll('a, div, span, p, h2, h3, h4').forEach(function(el) {
@@ -959,28 +958,20 @@ if (t === 'Физкультурно-спортивная' || t === 'Физкул
 });
 if (elArt && elSport) {
 var dirsGrid = findCommonAncestor(elArt, elSport);
-if (dirsGrid && dirsGrid.children.length >= 2) {
-var outer = dirsGrid;
-while (outer.parentElement && !isRootOrUnsafe(outer.parentElement) && outer.parentElement.children.length === 1) {
-outer = outer.parentElement;
-}
-outer.classList.add('nd-hidden-dirs');
+if (dirsGrid && dirsGrid.children.length >= 2 && !dirsGrid.querySelector('input') && dirsGrid.textContent.indexOf('Наши контакты') === -1) {
 dirsGrid.classList.add('nd-hidden-dirs');
-compactAncestors(outer, 5);
+compactAncestors(dirsGrid, 4);
 }
 }
-// 4. Скрываем синий баннер "Записаться на программу дополнительного образования"
+// 4. Скрываем ТОЛЬКО сам синий баннер "Записаться на программу дополнительного образования"
 document.querySelectorAll('div, section, a').forEach(function(el) {
 var txt = (el.textContent || '').trim();
 if (txt.indexOf('Записаться на программу дополнительного образования') !== -1 && txt.length < 120) {
 var box = el;
 for (var i = 0; i < 4 && box; i++) {
-if (!isRootOrUnsafe(box) && box.offsetHeight >= 60 && box.offsetHeight <= 480 && box.querySelector('a, button')) {
-while (box.parentElement && !isRootOrUnsafe(box.parentElement) && box.parentElement.children.length === 1) {
-box = box.parentElement;
-}
+if (!isRootOrUnsafe(box) && box.offsetHeight >= 60 && box.offsetHeight <= 480 && box.querySelector('a, button') && !box.querySelector('input') && box.textContent.indexOf('Наши контакты') === -1) {
 box.classList.add('nd-hidden-block');
-compactAncestors(box, 5);
+compactAncestors(box, 4);
 break;
 }
 box = box.parentElement;
@@ -1038,10 +1029,7 @@ if (t === 'Архив новостей' && el.children.length === 0) elNews2 = e
 });
 if (elNews1 && elNews2) {
 var newsSidebar = findCommonAncestor(elNews1, elNews2);
-if (newsSidebar && !isRootOrUnsafe(newsSidebar)) {
-while (newsSidebar.parentElement && !isRootOrUnsafe(newsSidebar.parentElement) && newsSidebar.parentElement.children.length === 1) {
-newsSidebar = newsSidebar.parentElement;
-}
+if (newsSidebar && !isRootOrUnsafe(newsSidebar) && newsSidebar.textContent.indexOf('Дата создания:') === -1) {
 newsSidebar.classList.add('nd-hidden-block');
 compactAncestors(newsSidebar, 4);
 }
@@ -1119,18 +1107,7 @@ el.classList.add('nd-scroll-top-btn');
 }
 }
 });
-// 10. Пустые блоки-распорки
-document.querySelectorAll('div, section').forEach(function(d) {
-if (isRootOrUnsafe(d)) return;
-if (d.classList.contains('nd-scroll-top-btn') || d.closest('.nd-scroll-top-btn')) return;
-if ((d.innerText || '').trim() === '' && !d.querySelector('img, svg, input, iframe, canvas, video') && d.offsetHeight > 14) {
-var bg = window.getComputedStyle(d).backgroundImage;
-if (!bg || bg === 'none') {
-d.classList.add('nd-empty-spacer');
-}
-}
-});
-// 11. Плитки в Личном кабинете -> 3 в ряд
+// 10. Плитки в Личном кабинете -> 3 в ряд
 if (window.location.pathname.indexOf('/acc') !== -1) {
 var cabinetTiles = ['Профиль', 'Дети', 'Сертификаты', 'Заявки', 'Избранное', 'Инвентаризация', 'Мои программы', 'Журналы ДО'];
 cabinetTiles.forEach(function(title) {
@@ -1145,7 +1122,7 @@ grid.classList.add('nd-grid-3');
 });
 });
 }
-// 12. Кнопки над таблицами
+// 11. Кнопки над таблицами
 document.querySelectorAll('a, button').forEach(function(btn) {
 if (btn.textContent && (btn.textContent.indexOf('Добавить учащегося') !== -1 || btn.textContent.indexOf('Предоставить доступ') !== -1)) {
 if (btn.parentElement && !isRootOrUnsafe(btn.parentElement)) {
