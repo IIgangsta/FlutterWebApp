@@ -174,8 +174,8 @@ class WebViewerController extends GetxController {
   }
   meta.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes');
 
-  var styleId = 'navigator-do-mobile-fix-v44';
-  for (var v = 4; v <= 43; v++) {
+  var styleId = 'navigator-do-mobile-fix-v45';
+  for (var v = 4; v <= 44; v++) {
     var old = document.getElementById('navigator-do-mobile-fix-v' + v);
     if (old) old.remove();
   }
@@ -291,11 +291,11 @@ class WebViewerController extends GetxController {
 '.nd-oo-login-card input:not([type="submit"]):not([type="button"]) { width: 100% !important; min-width: 100% !important; height: 42px !important; padding: 0 12px !important; margin-bottom: 14px !important; }',
 '.nd-oo-login-card .nd-oo-login-submit-btn { display: flex !important; align-items: center !important; justify-content: center !important; width: 78% !important; min-width: 78% !important; max-width: 78% !important; height: 44px !important; min-height: 44px !important; max-height: 44px !important; margin: 22px auto 4px auto !important; padding: 0 20px !important; font-size: 19px !important; font-weight: 600 !important; text-align: center !important; border-radius: 10px !important; }',
 '.nd-oo-login-card .nd-oo-login-submit-btn * { display: inline-block !important; width: auto !important; font-size: 19px !important; font-weight: 600 !important; text-align: center !important; margin: 0 auto !important; }',
-'header, nav, .header, .navbar, .nd-header-root, .v-app-bar, .v-toolbar { height: 44px !important; min-height: 44px !important; max-height: 44px !important; padding: 4px 10px !important; overflow: hidden !important; display: flex !important; align-items: center !important; }',
-'.v-toolbar__content, .v-app-bar > div { height: 36px !important; min-height: 36px !important; max-height: 36px !important; padding: 0 !important; margin: 0 !important; display: flex !important; align-items: center !important; width: 100% !important; }',
 '.nd-lk-modal-btn-center { margin: 16px auto 0 auto !important; float: none !important; align-self: center !important; }',
 '.nd-oo-login-card button, .nd-oo-login-card input[type="submit"], .nd-oo-login-card input[type="button"], .nd-oo-login-card .v-btn { display: flex !important; align-items: center !important; justify-content: center !important; width: 78% !important; min-width: 78% !important; max-width: 78% !important; height: 44px !important; min-height: 44px !important; max-height: 44px !important; margin: 20px auto 0 auto !important; padding: 0 20px !important; font-size: 19px !important; font-weight: 600 !important; text-align: center !important; border-radius: 10px !important; }',
-'.nd-oo-login-card button *, .nd-oo-login-card .v-btn * { display: inline-block !important; width: auto !important; text-align: center !important; margin: 0 auto !important; font-size: 19px !important; font-weight: 600 !important; }'
+'.nd-oo-login-card button *, .nd-oo-login-card .v-btn * { display: inline-block !important; width: auto !important; text-align: center !important; margin: 0 auto !important; font-size: 19px !important; font-weight: 600 !important; }',
+'header, nav, .header, .navbar, .nd-header-root, .v-app-bar, .v-toolbar { position: sticky !important; top: 0 !important; height: auto !important; min-height: 38px !important; max-height: none !important; padding: 4px 10px !important; margin: 0 !important; overflow: visible !important; display: flex !important; align-items: center !important; }',
+'header *, nav *, .nd-header-root *, .v-app-bar *, .v-toolbar * { margin-top: 0 !important; margin-bottom: 0 !important; padding-top: 0 !important; padding-bottom: 0 !important; top: auto !important; }'
     ].join('\n');
 document.head.appendChild(style);
 }
@@ -963,12 +963,7 @@ p = p.parentElement;
     });
 
         // v44: Фикс шапки (высота 44px), центрирование кнопки ГИС ЕЛК и кнопки Войти
-    document.querySelectorAll('header, nav, .nd-header-root, .v-app-bar, .v-toolbar').forEach(function(h) {
-      if (h.closest('.nd-lk-modal-card')) return;
-      h.style.setProperty('height', '44px', 'important');
-      h.style.setProperty('min-height', '44px', 'important');
-      h.style.setProperty('max-height', '44px', 'important');
-    });
+    
     document.querySelectorAll('.nd-lk-modal-card').forEach(function(dlgCard) {
       var btnEl = dlgCard.querySelector('.nd-lk-modal-btn-center');
       if (btnEl) {
