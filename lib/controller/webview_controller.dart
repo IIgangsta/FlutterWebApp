@@ -174,8 +174,8 @@ class WebViewerController extends GetxController {
   }
   meta.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes');
 
-  var styleId = 'navigator-do-mobile-fix-v42';
-  for (var v = 4; v <= 41; v++) {
+  var styleId = 'navigator-do-mobile-fix-v43';
+  for (var v = 4; v <= 42; v++) {
     var old = document.getElementById('navigator-do-mobile-fix-v' + v);
     if (old) old.remove();
   }
@@ -280,15 +280,17 @@ class WebViewerController extends GetxController {
 '.nd-oo-login-card input { display: block !important; width: 100% !important; max-width: 100% !important; min-width: 100% !important; height: 40px !important; padding: 0 12px !important; margin: 0 !important; box-sizing: border-box !important; }',
 '.nd-oo-login-card .nd-oo-login-submit-btn { display: flex !important; align-items: center !important; justify-content: center !important; width: 78% !important; max-width: 78% !important; min-width: 78% !important; height: 42px !important; min-height: 42px !important; max-height: 42px !important; padding: 0 20px !important; margin: 22px auto 0 auto !important; font-size: 18px !important; font-weight: 600 !important; line-height: 1.2 !important; text-align: center !important; }',
 '.nd-oo-login-card .nd-oo-login-submit-btn * { display: inline !important; width: auto !important; font-size: 18px !important; font-weight: 600 !important; line-height: 1.2 !important; text-align: center !important; }',
-'.nd-lk-modal-card{position:relative!important;height:auto!important;min-height:0!important;padding:16px 16px 20px 16px!important;display:flex!important;flex-direction:column!important;align-items:center!important}',
-'.nd-lk-modal-title-row{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;padding:2px 36px 8px 36px!important;margin:0!important}',
-'.nd-lk-modal-title-row *{white-space:nowrap!important;font-size:20px!important;line-height:1.2!important;text-align:center!important;margin:0!important}',
-'.nd-lk-modal-close-btn{position:absolute!important;top:8px!important;right:10px!important;width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important;display:flex!important;align-items:center!important;justify-content:center!important;font-size:26px!important;line-height:1!important;padding:0!important;margin:0!important;z-index:20!important}',
-'.nd-oo-login-card{display:block!important;width:88%!important;max-width:88%!important;margin:16px auto!important;padding:18px 16px!important;border-radius:12px!important;box-shadow:0 2px 10px rgba(0,0,0,0.08)!important;border:1px solid #e2e8f0!important}',
-'.nd-oo-login-card *{padding-left:0!important;padding-right:0!important;margin-left:0!important;margin-right:0!important;max-width:100%!important}',
-'.nd-oo-login-card input:not([type="submit"]):not([type="button"]){width:100%!important;min-width:100%!important;height:42px!important;padding:0 12px!important;margin-bottom:14px!important}',
-'.nd-oo-login-card .nd-oo-login-submit-btn{display:flex!important;align-items:center!important;justify-content:center!important;width:78%!important;min-width:78%!important;max-width:78%!important;height:44px!important;min-height:44px!important;max-height:44px!important;margin:20px auto 4px auto!important;padding:0 20px!important;font-size:19px!important;font-weight:600!important;text-align:center!important;border-radius:10px!important}',
-'.nd-oo-login-card .nd-oo-login-submit-btn *{display:inline-block!important;width:auto!important;font-size:19px!important;font-weight:600!important;text-align:center!important;margin:0 auto!important}'
+'.v-dialog, .v-dialog > .v-card, [role="dialog"] { position: relative !important; height: auto !important; min-height: 0 !important; max-height: none !important; overflow: visible !important; }',
+'.nd-lk-modal-card { position: relative !important; height: auto !important; min-height: 0 !important; padding: 14px 16px 20px 16px !important; }',
+'.nd-lk-modal-title-row { display: flex !important; align-items: center !important; justify-content: center !important; width: 100% !important; padding: 2px 36px 8px 36px !important; margin: 0 !important; }',
+'.nd-lk-modal-title-row * { white-space: nowrap !important; font-size: 20px !important; line-height: 1.2 !important; text-align: center !important; margin: 0 !important; }',
+'.nd-lk-modal-close-btn { position: absolute !important; top: 8px !important; right: 10px !important; width: 34px !important; height: 34px !important; min-width: 34px !important; min-height: 34px !important; display: flex !important; align-items: center !important; justify-content: center !important; font-size: 26px !important; line-height: 1 !important; padding: 0 !important; margin: 0 !important; z-index: 30 !important; }',
+'.nd-lk-modal-btn-wrap { position: static !important; bottom: auto !important; transform: none !important; margin: 14px 0 0 0 !important; padding: 0 !important; width: 100% !important; display: flex !important; justify-content: center !important; }',
+'.nd-oo-login-card { display: block !important; width: 88% !important; max-width: 88% !important; margin: 18px auto 14px auto !important; padding: 18px 16px !important; border-radius: 12px !important; box-shadow: 0 2px 10px rgba(0,0,0,0.08) !important; border: 1px solid #e2e8f0 !important; }',
+'.nd-oo-login-card > div, .nd-oo-login-card form, .nd-oo-login-card .v-form, .nd-oo-login-card .row, .nd-oo-login-card [class*="col-"] { padding-left: 0 !important; padding-right: 0 !important; margin-left: 0 !important; margin-right: 0 !important; width: 100% !important; max-width: 100% !important; }',
+'.nd-oo-login-card input:not([type="submit"]):not([type="button"]) { width: 100% !important; min-width: 100% !important; height: 42px !important; padding: 0 12px !important; margin-bottom: 14px !important; }',
+'.nd-oo-login-card .nd-oo-login-submit-btn { display: flex !important; align-items: center !important; justify-content: center !important; width: 78% !important; min-width: 78% !important; max-width: 78% !important; height: 44px !important; min-height: 44px !important; max-height: 44px !important; margin: 22px auto 4px auto !important; padding: 0 20px !important; font-size: 19px !important; font-weight: 600 !important; text-align: center !important; border-radius: 10px !important; }',
+'.nd-oo-login-card .nd-oo-login-submit-btn * { display: inline-block !important; width: auto !important; font-size: 19px !important; font-weight: 600 !important; text-align: center !important; margin: 0 auto !important; }'
     ].join('\n');
 document.head.appendChild(style);
 }
@@ -778,8 +780,7 @@ inner.style.setProperty('padding-bottom', '2px', 'important');
 }
 }
 });
-card.style.setProperty('position','relative','important');if(btnEl.parentElement!==card){card.appendChild(btnEl);}card.querySelectorAll('h1,h2,h3,h4,div,span,p').forEach(function(h){if((h.textContent||'').trim()==='Личный кабинет'&&h.children.length===0){h.style.setProperty('white-space','nowrap','important');h.style.setProperty('font-size','20px','important');if(h.parentElement&&h.parentElement!==card)h.parentElement.classList.add('nd-lk-modal-title-row');}});card.querySelectorAll('button,a,span,i,div').forEach(function(x){var xt=(x.textContent||'').trim();if((xt==='×'||xt==='✕'||xt==='x'||xt==='X'||(x.className&&String(x.className).indexOf('close')!==-1))&&x!==card&&!x.contains(btnEl)&&x.offsetWidth<=50){x.classList.add('nd-lk-modal-close-btn');x.style.setProperty('position','absolute','important');x.style.setProperty('top','8px','important');x.style.setProperty('right','10px','important');x.style.setProperty('width','34px','important');x.style.setProperty('height','34px','important');x.style.setProperty('font-size','26px','important');x.style.setProperty('display','flex','important');x.style.setProperty('align-items','center','important');x.style.setProperty('justify-content','center','important');}});
-    // 9. Страница "Вход в систему" (Логин / Пароль)
+// 9. Страница "Вход в систему" (Логин / Пароль)
 document.querySelectorAll('h1, h2, h3, h4, div, p, span').forEach(function(el) {
 if (el.closest('header') || el.closest('nav') || el.closest('footer')) return;
 var t = (el.textContent || '').replace(/\s+/g, ' ').trim();
@@ -880,7 +881,82 @@ p = p.parentElement;
 }
 }
 });
-box.style.setProperty('padding','18px 16px','important');box.style.setProperty('margin','16px auto','important');box.querySelectorAll('div').forEach(function(d){if((d.textContent||'').trim()===''&&!d.querySelector('input,button,hr')){d.style.setProperty('display','none','important');}});box.querySelectorAll('input[type="submit"],input[type="button"],button,.v-btn').forEach(function(b){var bt=(b.value||b.textContent||'').trim();if(bt==='Войти'){b.classList.add('nd-oo-login-submit-btn');b.style.setProperty('display','flex','important');b.style.setProperty('align-items','center','important');b.style.setProperty('justify-content','center','important');b.style.setProperty('width','78%','important');b.style.setProperty('min-width','78%','important');b.style.setProperty('max-width','78%','important');b.style.setProperty('height','44px','important');b.style.setProperty('min-height','44px','important');b.style.setProperty('max-height','44px','important');b.style.setProperty('margin','20px auto 4px auto','important');b.style.setProperty('font-size','19px','important');b.style.setProperty('font-weight','600','important');b.style.setProperty('text-align','center','important');}});
+    // v43: Фикс окна "Личный кабинет" (заголовок в 1 строку, крестик в угол, кнопка ГИС ЕЛК внутри карточки)
+    document.querySelectorAll('a, button, div, span').forEach(function(el) {
+      var t = (el.textContent || '').replace(/\s+/g, ' ').trim();
+      if (t === 'Вход через ГИС ЕЛК') {
+        var btnEl = el.closest('a, button, [role="button"]') || el;
+        var dlgCard = btnEl.closest('.v-card, .v-dialog, [role="dialog"]') || btnEl.parentElement.parentElement;
+        if (dlgCard && !isRootOrUnsafe(dlgCard)) {
+          dlgCard.classList.add('nd-lk-modal-card');
+          dlgCard.style.setProperty('position', 'relative', 'important');
+          dlgCard.style.setProperty('height', 'auto', 'important');
+          dlgCard.style.setProperty('min-height', '0px', 'important');
+          dlgCard.style.setProperty('padding', '14px 16px 20px 16px', 'important');
+          if (btnEl.parentElement && btnEl.parentElement !== dlgCard) {
+            btnEl.parentElement.classList.add('nd-lk-modal-btn-wrap');
+            btnEl.parentElement.style.setProperty('position', 'static', 'important');
+            btnEl.parentElement.style.setProperty('bottom', 'auto', 'important');
+            btnEl.parentElement.style.setProperty('transform', 'none', 'important');
+            btnEl.parentElement.style.setProperty('margin', '14px 0 0 0', 'important');
+          }
+          dlgCard.querySelectorAll('h1, h2, h3, h4, div, span, p').forEach(function(h) {
+            if ((h.textContent || '').replace(/\s+/g, ' ').trim() === 'Личный кабинет' && h.children.length === 0) {
+              h.style.setProperty('white-space', 'nowrap', 'important');
+              h.style.setProperty('font-size', '20px', 'important');
+              if (h.parentElement && h.parentElement !== dlgCard) h.parentElement.classList.add('nd-lk-modal-title-row');
+            }
+          });
+          dlgCard.querySelectorAll('button, a, span, i, div').forEach(function(x) {
+            var xt = (x.textContent || '').trim();
+            if ((xt === '×' || xt === '✕' || xt === 'x' || xt === 'X' || (x.className && String(x.className).indexOf('close') !== -1)) && x !== dlgCard && !x.contains(btnEl) && x.offsetWidth <= 50) {
+              x.classList.add('nd-lk-modal-close-btn');
+              x.style.setProperty('position', 'absolute', 'important');
+              x.style.setProperty('top', '8px', 'important');
+              x.style.setProperty('right', '10px', 'important');
+              x.style.setProperty('width', '34px', 'important');
+              x.style.setProperty('height', '34px', 'important');
+              x.style.setProperty('font-size', '26px', 'important');
+              x.style.setProperty('display', 'flex', 'important');
+              x.style.setProperty('align-items', 'center', 'important');
+              x.style.setProperty('justify-content', 'center', 'important');
+            }
+          });
+        }
+      }
+    });
+
+    // v43: Фикс карточки "Вход в систему" (убираем левый отступ формы и сжимаем высоту кнопки Войти)
+    document.querySelectorAll('.nd-oo-login-card').forEach(function(card) {
+      card.style.setProperty('padding', '18px 16px', 'important');
+      card.style.setProperty('margin', '18px auto 14px auto', 'important');
+      card.querySelectorAll('div, form, section, [class*="col-"], .row').forEach(function(w) {
+        w.style.setProperty('padding-left', '0px', 'important');
+        w.style.setProperty('padding-right', '0px', 'important');
+        w.style.setProperty('margin-left', '0px', 'important');
+        w.style.setProperty('margin-right', '0px', 'important');
+      });
+      card.querySelectorAll('button, input[type="submit"], input[type="button"], .v-btn, [role="button"]').forEach(function(b) {
+        var bt = (b.value || b.textContent || '').replace(/\s+/g, ' ').trim();
+        if (bt === 'Войти') {
+          b.classList.add('nd-oo-login-submit-btn');
+          b.style.setProperty('display', 'flex', 'important');
+          b.style.setProperty('align-items', 'center', 'important');
+          b.style.setProperty('justify-content', 'center', 'important');
+          b.style.setProperty('width', '78%', 'important');
+          b.style.setProperty('min-width', '78%', 'important');
+          b.style.setProperty('max-width', '78%', 'important');
+          b.style.setProperty('height', '44px', 'important');
+          b.style.setProperty('min-height', '44px', 'important');
+          b.style.setProperty('max-height', '44px', 'important');
+          b.style.setProperty('margin', '22px auto 4px auto', 'important');
+          b.style.setProperty('font-size', '19px', 'important');
+          b.style.setProperty('font-weight', '600', 'important');
+          b.style.setProperty('text-align', 'center', 'important');
+        }
+      });
+    });
+
     // 10. Подвал
 var elCopy = null;
 var elMail1 = null;
