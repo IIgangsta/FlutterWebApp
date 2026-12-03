@@ -174,7 +174,7 @@ class WebViewerController extends GetxController {
   }
   meta.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes');
 
-  var styleId = 'navigator-do-mobile-fix-v25';
+  var styleId = 'navigator-do-mobile-fix-v26';
   [
     'navigator-do-mobile-fix-v4',
     'navigator-do-mobile-fix-v5',
@@ -196,7 +196,8 @@ class WebViewerController extends GetxController {
     'navigator-do-mobile-fix-v21',
     'navigator-do-mobile-fix-v22',
     'navigator-do-mobile-fix-v23',
-    'navigator-do-mobile-fix-v24'
+    'navigator-do-mobile-fix-v24',
+    'navigator-do-mobile-fix-v25'
   ].forEach(function(id) {
     var old = document.getElementById(id);
     if (old) old.remove();
@@ -291,9 +292,8 @@ class WebViewerController extends GetxController {
         white-space: normal !important;
         word-break: normal !important;
         overflow-wrap: break-word !important;
-        text-align: left !important;
-      }
-
+text-align: left !important;
+}
 /* Кнопка бургер-меню (три полоски) /
 header button,
 nav button,
@@ -348,7 +348,7 @@ min-height: 0 !important;
 margin: 0 !important;
 padding: 0 !important;
 }
-/* 3. Полное удаление пустых расстояний между блоками и отступа Vuetify v-main */
+/* 3. Полное удаление пустых расстояний между блоками и отступа Vuetify v-main на всех страницах */
 #app, #root, #__nuxt, #__next, main, .v-main, .v-main__wrap, section, .section, .container, .container-fluid, .wrapper, .nd-compact-section {
 min-height: 0 !important;
 height: auto !important;
@@ -368,7 +368,7 @@ row-gap: 4px !important;
 }
 header + *, nav + *, .nd-header-root + * {
 margin-top: 0 !important;
-padding-top: 2px !important;
+padding-top: 0 !important;
 }
 /* 4. CSS-перестановка секций главной страницы без изменения DOM */
 .nd-home-flex-col {
@@ -628,7 +628,7 @@ object-fit: contain !important;
 margin: 0 !important;
 flex-shrink: 1 !important;
 }
-/* 7. Адаптация внутренних страниц (/blog/item/... и /doc/certificate): заголовок и карточка строго по ширине экрана */
+/* 7. Адаптация внутренних страниц (/blog/item/... и /doc/certificate) */
 .nd-breadcrumb-row {
 display: flex !important;
 flex-direction: row !important;
@@ -656,8 +656,8 @@ display: block !important;
 width: 100% !important;
 max-width: 100vw !important;
 min-width: 0 !important;
-padding-left: 8px !important;
-padding-right: 8px !important;
+padding-left: 6px !important;
+padding-right: 6px !important;
 margin-left: 0 !important;
 margin-right: 0 !important;
 overflow-x: hidden !important;
@@ -685,6 +685,20 @@ margin: 4px 0 8px 0 !important;
 padding: 12px 14px !important;
 overflow-x: hidden !important;
 text-align: left !important;
+background-image: none !important;
+}
+.nd-cert-doc-card::before,
+.nd-cert-doc-card::after,
+.nd-cert-doc-card *::before,
+.nd-cert-doc-card ::after {
+display: none !important;
+content: none !important;
+background-image: none !important;
+}
+/ Убираем декоративный синий значок внутри карточки "О сертификате" */
+.nd-cert-doc-card img,
+.nd-cert-doc-card svg {
+display: none !important;
 }
 .nd-article-card *,
 .nd-cert-doc-card * {
@@ -694,6 +708,7 @@ width: auto !important;
 white-space: normal !important;
 word-break: normal !important;
 overflow-wrap: break-word !important;
+background-image: none !important;
 }
 .nd-cert-doc-card h1,
 .nd-cert-doc-card h2,
@@ -721,8 +736,7 @@ text-align: left !important;
 }
 .nd-article-card img,
 .nd-article-card video,
-.nd-article-card iframe,
-.nd-cert-doc-card img {
+.nd-article-card iframe {
 width: 100% !important;
 max-width: 100% !important;
 height: auto !important;
@@ -741,32 +755,52 @@ max-width: 100% !important;
 font-size: 11px !important;
 margin-bottom: 8px !important;
 }
-/* 8. Модальное окно "Личный кабинет / Вход через ГИС ЕЛК" (физлица) -> опускаем ниже шапки */
+/* 8. Модальное окно "Личный кабинет / Вход через ГИС ЕЛК" (физлица) -> опускаем fixed/absolute окно строго ниже шапки */
 .v-dialog__content,
-.nd-lk-modal-host {
+.nd-lk-modal-fixed-layer {
+position: fixed !important;
+top: 46px !important;
+left: 0 !important;
+right: 0 !important;
+height: calc(100vh - 46px) !important;
+max-height: calc(100vh - 46px) !important;
 align-items: flex-start !important;
-padding-top: 52px !important;
-top: 0 !important;
+padding-top: 8px !important;
 z-index: 1002 !important;
 }
 .v-dialog,
 .nd-lk-modal-card {
-margin-top: 52px !important;
+margin-top: 8px !important;
 max-width: calc(100vw - 20px) !important;
 width: calc(100vw - 20px) !important;
 }
-/* 9. Страница "Вход в систему" (Вход для ОО) -> убираем пустоту сверху и растягиваем на всю ширину */
+/* 9. Страница "Вход в систему" (Логин / Пароль) -> убираем боковые сжатия и растягиваем на 100% ширины */
+.nd-oo-login-parent-reset {
+display: block !important;
+width: 100% !important;
+max-width: 100% !important;
+min-width: 0 !important;
+padding-left: 6px !important;
+padding-right: 6px !important;
+padding-top: 0 !important;
+margin-left: 0 !important;
+margin-right: 0 !important;
+margin-top: 0 !important;
+flex: none !important;
+}
 .nd-oo-login-card {
 display: block !important;
-width: calc(100vw - 16px) !important;
-max-width: calc(100vw - 16px) !important;
+width: 100% !important;
+max-width: 100% !important;
 min-width: 0 !important;
-margin: 6px auto 8px auto !important;
+margin: 6px 0 8px 0 !important;
 padding: 16px 14px !important;
+text-align: left !important;
 }
 .nd-oo-login-card * {
 max-width: 100% !important;
 min-width: 0 !important;
+white-space: normal !important;
 }
 .nd-oo-login-card input,
 .nd-oo-login-card .v-input,
@@ -776,6 +810,7 @@ min-width: 0 !important;
 .nd-oo-login-card .btn {
 width: 100% !important;
 max-width: 100% !important;
+display: block !important;
 }
 /* Таблицы (Дети, Сертификаты, Заявки) */
 .dataTables_wrapper, .table-responsive, table {
@@ -1186,6 +1221,23 @@ next = next.nextElementSibling;
 }
 walk = walk.parentElement;
 }
+// Дополнительно: убираем большой белый зазор между нижней границей шапки и блоком поиска на внутренних страницах
+var headerEl = document.querySelector('.nd-header-root') || document.querySelector('header') || document.querySelector('nav');
+if (headerEl) {
+var hRect = headerEl.getBoundingClientRect();
+var sRect = searchBox.getBoundingClientRect();
+if (sRect.top - hRect.bottom > 24) {
+var p = searchBox.parentElement;
+while (p && p !== document.body) {
+var cs = window.getComputedStyle(p);
+if (parseFloat(cs.paddingTop) > 12) p.style.setProperty('padding-top', '0px', 'important');
+if (parseFloat(cs.marginTop) > 12) p.style.setProperty('margin-top', '0px', 'important');
+if (parseFloat(cs.minHeight) > 40) p.style.setProperty('min-height', '0px', 'important');
+if (parseFloat(cs.height) > sRect.height + 30) p.style.setProperty('height', 'auto', 'important');
+p = p.parentElement;
+}
+}
+}
 }
 // 7. Страница статьи / новости (/blog/item/...) и сертификата (/doc/certificate):
 var elNews1 = null;
@@ -1264,7 +1316,7 @@ compactAncestors(card, 4);
 }
 }
 });
-// 7.4 Карточки на страницах "О сертификате" (/doc/certificate#tab1, #tab2, #tab3)
+// 7.4 Карточки на страницах "О сертификате" (/doc/certificate#tab1, #tab2, #tab3) — убираем декоративный значок и вписываем текст
 var certPhrases = [
 'Что такое сертификат?',
 'Как получить сертификат?',
@@ -1293,7 +1345,7 @@ wrap = wrap.parentElement;
 }
 });
 });
-// 8. Модальное окно "Личный кабинет / Вход через ГИС ЕЛК" (кнопка "Войти")
+// 8. Модальное окно "Личный кабинет / Вход через ГИС ЕЛК" (кнопка "Войти") — опускаем fixed/absolute слой ниже шапки
 document.querySelectorAll('div, section').forEach(function(el) {
 var t = (el.textContent || '').replace(/\s+/g, ' ').trim();
 if (t.indexOf('Личный кабинет') !== -1 && t.indexOf('Вход через ГИС ЕЛК') !== -1 && t.length < 120) {
@@ -1302,12 +1354,18 @@ while (card.parentElement && !isRootOrUnsafe(card.parentElement) && card.parentE
 card = card.parentElement;
 }
 card.classList.add('nd-lk-modal-card');
-if (card.parentElement && !isRootOrUnsafe(card.parentElement)) {
-card.parentElement.classList.add('nd-lk-modal-host');
+var layer = card.parentElement;
+while (layer && layer !== document.body) {
+var st = window.getComputedStyle(layer);
+if (st.position === 'fixed' || st.position === 'absolute') {
+layer.classList.add('nd-lk-modal-fixed-layer');
+break;
+}
+layer = layer.parentElement;
 }
 }
 });
-// 9. Страница "Вход в систему" (Логин / Пароль — "Вход для ОО")
+// 9. Страница "Вход в систему" (Логин / Пароль — "Вход для ОО") — растягиваем все родители на 100% ширины
 document.querySelectorAll('div, form, section').forEach(function(el) {
 var t = (el.textContent || '').replace(/\s+/g, ' ').trim();
 if (t.indexOf('Вход в систему') !== -1 && t.indexOf('Логин') !== -1 && t.indexOf('Пароль') !== -1 && t.length < 250) {
@@ -1318,12 +1376,9 @@ box = box.parentElement;
 if (!isRootOrUnsafe(box) && !box.querySelector('header, nav, footer, .nd-footer-root')) {
 box.classList.add('nd-oo-login-card');
 var p = box.parentElement;
-for (var m = 0; m < 5 && p && !isRootOrUnsafe(p); m++) {
-p.style.setProperty('padding-top', '0px', 'important');
-p.style.setProperty('margin-top', '0px', 'important');
-p.style.setProperty('min-height', '0px', 'important');
+for (var m = 0; m < 6 && p && !isRootOrUnsafe(p); m++) {
 if (!p.querySelector('header, nav, footer, .nd-footer-root')) {
-p.classList.add('nd-page-fullwidth-wrap');
+p.classList.add('nd-oo-login-parent-reset');
 }
 p = p.parentElement;
 }
