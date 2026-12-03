@@ -174,7 +174,7 @@ class WebViewerController extends GetxController {
   }
   meta.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes');
 
-  var styleId = 'navigator-do-mobile-fix-v29';
+  var styleId = 'navigator-do-mobile-fix-v30';
   [
     'navigator-do-mobile-fix-v4',
     'navigator-do-mobile-fix-v5',
@@ -200,7 +200,8 @@ class WebViewerController extends GetxController {
     'navigator-do-mobile-fix-v25',
     'navigator-do-mobile-fix-v26',
     'navigator-do-mobile-fix-v27',
-    'navigator-do-mobile-fix-v28'
+    'navigator-do-mobile-fix-v28',
+    'navigator-do-mobile-fix-v29'
   ].forEach(function(id) {
     var old = document.getElementById(id);
     if (old) old.remove();
@@ -289,7 +290,7 @@ class WebViewerController extends GetxController {
         position: static !important;
         transform: none !important;
         margin: 0 !important;
-        padding: 0 !important;
+padding: 0 !important;
 min-height: 0 !important;
 height: auto !important;
 font-size: 9px !important;
@@ -765,7 +766,7 @@ max-width: 100% !important;
 font-size: 11px !important;
 margin-bottom: 8px !important;
 }
-/* 8. Модальное окно "Личный кабинет / Вход через ГИС ЕЛК" (физлица) -> вся белая карточка сдвинута ниже шапки */
+/* 8. Модальное окно "Личный кабинет / Вход через ГИС ЕЛК" (физлица) -> опускаем всю карточку ниже шапки */
 .nd-lk-modal-card {
 transform: translateY(48px) !important;
 margin-top: 48px !important;
@@ -773,7 +774,7 @@ max-width: calc(100vw - 24px) !important;
 width: calc(100vw - 24px) !important;
 z-index: 1005 !important;
 }
-/* 9. Страница "Вход в систему" (Логин / Пароль) -> форма 84% ширины по центру, пустоты убраны, кнопка опущена, 78% ширины, шрифт 18px /
+/* 9. Страница "Вход в систему" (Логин / Пароль) /
 .nd-oo-login-parent-reset {
 display: block !important;
 width: 100% !important;
@@ -790,7 +791,7 @@ display: block !important;
 width: 84% !important;
 max-width: 84% !important;
 min-width: 0 !important;
-margin: 8px auto 8px auto !important;
+margin: 6px auto 8px auto !important;
 padding: 18px 16px !important;
 text-align: left !important;
 }
@@ -1389,35 +1390,53 @@ card.style.setProperty('background-image', 'none', 'important');
 }
 });
 });
-// 8. Модальное окно "Личный кабинет / Вход через ГИС ЕЛК" (кнопка "Войти") -> поднимаемся до внешней белой карточки диалога и сдвигаем её вниз
-document.querySelectorAll('div, section').forEach(function(el) {
+// 8. Модальное окно "Личный кабинет / Вход через ГИС ЕЛК" (кнопка "Войти") — без ограничения длины текста
+document.querySelectorAll('a, button, div, span').forEach(function(el) {
 var t = (el.textContent || '').replace(/\s+/g, ' ').trim();
-if (t.indexOf('Личный кабинет') !== -1 && t.indexOf('Вход через ГИС ЕЛК') !== -1 && t.length < 120) {
-var card = el;
+if (t === 'Вход через ГИС ЕЛК') {
+var card = el.parentElement;
 while (
+card &&
 card.parentElement &&
 !isRootOrUnsafe(card.parentElement) &&
-card.parentElement.textContent.trim().length < 220 &&
+!card.parentElement.querySelector('header, nav, footer, .nd-footer-root') &&
+card.parentElement.offsetWidth > 0 &&
 card.parentElement.offsetWidth < window.innerWidth
 ) {
 card = card.parentElement;
 }
+if (card && !isRootOrUnsafe(card)) {
 card.classList.add('nd-lk-modal-card');
 card.style.setProperty('transform', 'translateY(48px)', 'important');
 card.style.setProperty('margin-top', '48px', 'important');
 card.style.setProperty('z-index', '1005', 'important');
 }
+}
 });
-// 9. Страница "Вход в систему" (Логин / Пароль — "Вход для ОО")
-document.querySelectorAll('div, form, section').forEach(function(el) {
+// 9. Страница "Вход в систему" (Логин / Пароль — "Вход для ОО") — находим по заголовку "Вход в систему" без ограничения длины
+document.querySelectorAll('h1, h2, h3, h4, div, p, span').forEach(function(el) {
+if (el.closest('header') || el.closest('nav') || el.closest('footer')) return;
 var t = (el.textContent || '').replace(/\s+/g, ' ').trim();
-if (t.indexOf('Вход в систему') !== -1 && t.indexOf('Логин') !== -1 && t.indexOf('Пароль') !== -1 && t.length < 250) {
-var box = el;
-while (box.parentElement && !isRootOrUnsafe(box.parentElement) && box.parentElement.textContent.trim().length < 280 && box.parentElement.offsetHeight < 650) {
+if (t === 'Вход в систему') {
+var box = el.parentElement;
+while (box && !isRootOrUnsafe(box) && box.querySelectorAll('input').length < 2) {
 box = box.parentElement;
 }
-if (!isRootOrUnsafe(box) && !box.querySelector('header, nav, footer, .nd-footer-root')) {
+if (box && !isRootOrUnsafe(box) && !box.querySelector('header, nav, footer, .nd-footer-root')) {
+// Поднимаемся ещё на 1-2 обёртки самой карточки (пока ширина < 100% экрана или это белая карточка формы)
+while (
+box.parentElement &&
+!isRootOrUnsafe(box.parentElement) &&
+!box.parentElement.querySelector('header, nav, footer, .nd-footer-root') &&
+box.parentElement.querySelectorAll('input').length === 2 &&
+box.parentElement.offsetHeight < 520
+) {
+box = box.parentElement;
+}
 box.classList.add('nd-oo-login-card');
+box.style.setProperty('width', '84%', 'important');
+box.style.setProperty('max-width', '84%', 'important');
+box.style.setProperty('margin', '6px auto 8px auto', 'important');
 // Поля ввода на 100% ширины карточки
 box.querySelectorAll('input').forEach(function(inp) {
 if (inp.type === 'submit' || inp.type === 'button') return;
@@ -1432,10 +1451,10 @@ pInp.style.setProperty('display', 'block', 'important');
 pInp = pInp.parentElement;
 }
 });
-// Кнопка "Войти" (любой кликабельный элемент/кнопка внутри карточки входа)
+// Кнопка "Войти"
 box.querySelectorAll('button, [type="submit"], [type="button"], .v-btn, .btn, a, [role="button"]').forEach(function(btn) {
 var bt = (btn.value || btn.textContent || '').replace(/\s+/g, ' ').trim();
-if (bt.indexOf('Войти') !== -1 && bt.length < 20) {
+if (bt === 'Войти') {
 btn.classList.add('nd-oo-login-submit-btn');
 btn.style.setProperty('display', 'flex', 'important');
 btn.style.setProperty('align-items', 'center', 'important');
@@ -1453,6 +1472,11 @@ var p = box;
 for (var m = 0; m < 6 && p && !isRootOrUnsafe(p); m++) {
 if (!p.querySelector('header, nav, footer, .nd-footer-root')) {
 p.classList.add('nd-oo-login-parent-reset');
+p.style.setProperty('padding-top', '0px', 'important');
+p.style.setProperty('padding-bottom', '0px', 'important');
+p.style.setProperty('margin-top', '0px', 'important');
+p.style.setProperty('margin-bottom', '0px', 'important');
+p.style.setProperty('min-height', '0px', 'important');
 var prevSib = p.previousElementSibling;
 while (prevSib) {
 if (!prevSib.querySelector('input, header, nav, footer') && (prevSib.innerText || '').trim() === '') {
