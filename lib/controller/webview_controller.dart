@@ -164,7 +164,7 @@ class WebViewerController extends GetxController {
     if (currentUrl.value.contains('gosuslugi.ru')) return;
 
     try {
-      await controller.runJavaScript('''
+      await controller.runJavaScript(r'''
 (function() {
   var meta = document.querySelector('meta[name="viewport"]');
   if (!meta) {
@@ -174,7 +174,7 @@ class WebViewerController extends GetxController {
   }
   meta.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes');
 
-  var styleId = 'navigator-do-mobile-fix-v33';
+  var styleId = 'navigator-do-mobile-fix-v34';
   [
     'navigator-do-mobile-fix-v4',
     'navigator-do-mobile-fix-v5',
@@ -204,7 +204,8 @@ class WebViewerController extends GetxController {
     'navigator-do-mobile-fix-v29',
     'navigator-do-mobile-fix-v30',
     'navigator-do-mobile-fix-v31',
-    'navigator-do-mobile-fix-v32'
+    'navigator-do-mobile-fix-v32',
+    'navigator-do-mobile-fix-v33'
   ].forEach(function(id) {
     var old = document.getElementById(id);
     if (old) old.remove();
@@ -290,7 +291,7 @@ class WebViewerController extends GetxController {
         justify-content: center !important;
       }
       .nd-header-title-wrap * {
-        position: static !important;
+position: static !important;
 transform: none !important;
 margin: 0 !important;
 padding: 0 !important;
@@ -887,7 +888,7 @@ max-height: 10px !important;
 display: inline-block !important;
 vertical-align: middle !important;
 }
-/* 9. Модальное окно "Личный кабинет / Вход через ГИС ЕЛК" (финальный приоритет) */
+/* 9. Модальное окно "Личный кабинет / Вход через ГИС ЕЛК" */
 .nd-lk-modal-card {
 transform: translateY(48px) !important;
 margin-top: 48px !important;
@@ -928,7 +929,7 @@ font-size: 15px !important;
 white-space: nowrap !important;
 font-size: 15px !important;
 }
-/* 10. Страница "Вход в систему" (финальный приоритет) */
+/* 10. Страница "Вход в систему" */
 .nd-oo-login-parent-reset {
 display: block !important;
 width: 100% !important;
@@ -1409,8 +1410,7 @@ card.parentElement &&
 !isRootOrUnsafe(card.parentElement) &&
 card.parentElement.textContent.indexOf('Главная') === -1 &&
 card.parentElement.textContent.indexOf('Навигатор дополнительного образования') === -1 &&
-!card.parentElement.querySelector('header
-, nav, footer, .nd-footer-root')
+!card.parentElement.querySelector('header, nav, footer, .nd-footer-root')
 ) {
 card = card.parentElement;
 }
