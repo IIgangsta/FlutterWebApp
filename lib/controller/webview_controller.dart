@@ -297,6 +297,16 @@ class WebViewerController extends GetxController {
         font-size: 19px !important; font-weight: 600 !important; text-align: center !important; margin: 0 auto !important;
       }
 
+            '.nd-lk-modal-card { position: relative !important; }',
+      '.nd-lk-modal-title-row { display: flex !important; align-items: center !important; justify-content: center !important; width: 100% !important; padding: 4px 36px !important; position: relative !important; }',
+      '.nd-lk-modal-title-row * { white-space: nowrap !important; font-size: 20px !important; line-height: 1.2 !important; text-align: center !important; }',
+      '.nd-lk-modal-close-btn { position: absolute !important; top: 8px !important; right: 10px !important; width: 32px !important; height: 32px !important; min-width: 32px !important; min-height: 32px !important; display: flex !important; align-items: center !important; justify-content: center !important; font-size: 24px !important; line-height: 1 !important; padding: 0 !important; margin: 0 !important; cursor: pointer !important; z-index: 10 !important; }',
+      '.nd-lk-modal-close-btn svg, .nd-lk-modal-close-btn i { width: 22px !important; height: 22px !important; font-size: 22px !important; }',
+      '.nd-oo-login-card { border-radius: 12px !important; box-shadow: 0 2px 10px rgba(0,0,0,0.08) !important; border: 1px solid #e2e8f0 !important; }',
+      '.nd-oo-login-card input:not([type="submit"]):not([type="button"]) { margin-bottom: 14px !important; }',
+      '.nd-oo-login-card input[type="submit"], .nd-oo-login-card input[type="button"], .nd-oo-login-card button, .nd-oo-login-card .nd-oo-login-submit-btn { display: flex !important; align-items: center !important; justify-content: center !important; width: 78% !important; max-width: 78% !important; min-width: 78% !important; height: 44px !important; min-height: 44px !important; max-height: 44px !important; margin: 24px auto 4px auto !important; padding: 0 20px !important; font-size: 19px !important; font-weight: 600 !important; text-align: center !important; border-radius: 10px !important; }',
+      '.nd-oo-login-card .nd-oo-login-submit-btn * { display: inline-block !important; width: auto !important; font-size: 19px !important; font-weight: 600 !important; text-align: center !important; margin: 0 auto !important; }',
+
       /* 10. Страница "Вход в систему" */
 '.nd-oo-login-parent-reset { display: block !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; padding: 0 !important; margin: 0 !important; min-height: 0 !important; height: auto !important; flex: none !important; }',
 '.nd-oo-login-card { display: block !important; width: 86% !important; max-width: 86% !important; min-width: 0 !important; margin: 18px auto 14px auto !important; padding: 18px 16px !important; text-align: left !important; }',
@@ -812,6 +822,24 @@ inner.style.setProperty('padding-bottom', '2px', 'important');
             }
           });
 
+              card.style.setProperty('position', 'relative', 'important');
+          card.querySelectorAll('h1, h2, h3, h4, div, span, p').forEach(function(h) {
+            if ((h.textContent || '').trim() === 'Личный кабинет' && h.children.length === 0) {
+              h.style.setProperty('white-space', 'nowrap', 'important');
+              h.style.setProperty('font-size', '20px', 'important');
+              if (h.parentElement && h.parentElement !== card) h.parentElement.classList.add('nd-lk-modal-title-row');
+            }
+          });
+          card.querySelectorAll('button, a, span, i, div').forEach(function(x) {
+            var xt = (x.textContent || '').trim();
+            if ((xt === '×' || xt === '✕' || xt === 'x' || xt === 'X' || (x.className && String(x.className).indexOf('close') !== -1)) && x !== card && !x.contains(btnEl) && x.offsetWidth <= 45) {
+              x.classList.add('nd-lk-modal-close-btn');
+              ['position:absolute','top:8px','right:10px','width:32px','height:32px','font-size:24px','display:flex','align-items:center','justify-content:center'].forEach(function(r){
+                var kv = r.split(':'); x.style.setProperty(kv[0], kv[1], 'important');
+              });
+            }
+          });
+
     // 9. Страница "Вход в систему" (Логин / Пароль)
 document.querySelectorAll('h1, h2, h3, h4, div, p, span').forEach(function(el) {
 if (el.closest('header') || el.closest('nav') || el.closest('footer')) return;
@@ -914,6 +942,23 @@ p = p.parentElement;
 }
 });
           box.querySelectorAll('input[type="submit"], input[type="button"], button').forEach(function(b) {
+            b.classList.add('nd-oo-login-submit-btn');
+            b.style.setProperty('display', 'flex', 'important');
+            b.style.setProperty('align-items', 'center', 'important');
+            b.style.setProperty('justify-content', 'center', 'important');
+            b.style.setProperty('width', '78%', 'important');
+            b.style.setProperty('min-width', '78%', 'important');
+            b.style.setProperty('max-width', '78%', 'important');
+            b.style.setProperty('height', '44px', 'important');
+            b.style.setProperty('min-height', '44px', 'important');
+            b.style.setProperty('max-height', '44px', 'important');
+            b.style.setProperty('margin', '24px auto 4px auto', 'important');
+            b.style.setProperty('font-size', '19px', 'important');
+            b.style.setProperty('font-weight', '600', 'important');
+            b.style.setProperty('text-align', 'center', 'important');
+          });
+
+              box.querySelectorAll('input[type="submit"], input[type="button"], button').forEach(function(b) {
             b.classList.add('nd-oo-login-submit-btn');
             b.style.setProperty('display', 'flex', 'important');
             b.style.setProperty('align-items', 'center', 'important');
