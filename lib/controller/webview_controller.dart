@@ -174,7 +174,7 @@ class WebViewerController extends GetxController {
   }
   meta.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes');
 
-  var styleId = 'navigator-do-mobile-fix-v30';
+  var styleId = 'navigator-do-mobile-fix-v31';
   [
     'navigator-do-mobile-fix-v4',
     'navigator-do-mobile-fix-v5',
@@ -201,7 +201,8 @@ class WebViewerController extends GetxController {
     'navigator-do-mobile-fix-v26',
     'navigator-do-mobile-fix-v27',
     'navigator-do-mobile-fix-v28',
-    'navigator-do-mobile-fix-v29'
+    'navigator-do-mobile-fix-v29',
+    'navigator-do-mobile-fix-v30'
   ].forEach(function(id) {
     var old = document.getElementById(id);
     if (old) old.remove();
@@ -289,7 +290,7 @@ class WebViewerController extends GetxController {
       .nd-header-title-wrap * {
         position: static !important;
         transform: none !important;
-        margin: 0 !important;
+margin: 0 !important;
 padding: 0 !important;
 min-height: 0 !important;
 height: auto !important;
@@ -505,9 +506,12 @@ max-height: 15px !important;
 /* 5. Первый ряд карточек: "Наши контакты / Часто задаваемые вопросы / Информация о работе навигатора" */
 .nd-grid-3 {
 display: grid !important;
+visibility: visible !important;
+opacity: 1 !important;
 grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
 gap: 7px !important;
 width: 100% !important;
+height: auto !important;
 margin-top: 0 !important;
 margin-bottom: 6px !important;
 }
@@ -766,15 +770,34 @@ max-width: 100% !important;
 font-size: 11px !important;
 margin-bottom: 8px !important;
 }
-/* 8. Модальное окно "Личный кабинет / Вход через ГИС ЕЛК" (физлица) -> опускаем всю карточку ниже шапки */
+/* 8. Модальное окно "Личный кабинет / Вход через ГИС ЕЛК" (физлица) -> опускаем ниже шапки и убираем лишнюю пустоту внутри карточки */
 .nd-lk-modal-card {
 transform: translateY(48px) !important;
 margin-top: 48px !important;
 max-width: calc(100vw - 24px) !important;
 width: calc(100vw - 24px) !important;
+height: auto !important;
+min-height: 0 !important;
+padding: 16px 14px 20px 14px !important;
 z-index: 1005 !important;
 }
-/* 9. Страница "Вход в систему" (Логин / Пароль) /
+.nd-lk-modal-card > div {
+height: auto !important;
+min-height: 0 !important;
+padding-top: 6px !important;
+padding-bottom: 6px !important;
+margin-top: 0 !important;
+margin-bottom: 0 !important;
+}
+.nd-lk-modal-btn-center {
+display: flex !important;
+align-items: center !important;
+justify-content: center !important;
+margin: 18px auto 4px auto !important;
+width: 82% !important;
+max-width: 82% !important;
+}
+/* 9. Страница "Вход в систему" (Логин / Пароль) -> снимаем левый десктопный отступ, растягиваем поля на 100%, кнопку по центру */
 .nd-oo-login-parent-reset {
 display: block !important;
 width: 100% !important;
@@ -788,12 +811,20 @@ flex: none !important;
 }
 .nd-oo-login-card {
 display: block !important;
-width: 84% !important;
-max-width: 84% !important;
+width: 86% !important;
+max-width: 86% !important;
 min-width: 0 !important;
-margin: 6px auto 8px auto !important;
+margin: 6px auto 10px auto !important;
 padding: 18px 16px !important;
 text-align: left !important;
+}
+.nd-oo-login-card *:not(.nd-oo-login-submit-btn):not(.nd-oo-login-submit-btn ) {
+padding-left: 0 !important;
+padding-right: 0 !important;
+margin-left: 0 !important;
+margin-right: 0 !important;
+max-width: 100% !important;
+min-width: 0 !important;
 }
 .nd-oo-login-card > div,
 .nd-oo-login-card form,
@@ -810,10 +841,14 @@ width: 100% !important;
 max-width: 100% !important;
 min-width: 0 !important;
 flex: none !important;
-padding-left: 0 !important;
-padding-right: 0 !important;
-margin-left: 0 !important;
-margin-right: 0 !important;
+}
+.nd-oo-login-card h1,
+.nd-oo-login-card h2,
+.nd-oo-login-card h3,
+.nd-oo-login-card h4 {
+white-space: nowrap !important;
+font-size: 18px !important;
+margin-bottom: 10px !important;
 }
 .nd-oo-login-card input {
 display: block !important;
@@ -1081,7 +1116,7 @@ if (!isRootOrUnsafe(box) && box.offsetHeight >= 50 && box.offsetHeight <= 480 &&
 while (box.parentElement && !isRootOrUnsafe(box.parentElement) && box.parentElement.children.length === 1) {
 box = box.parentElement;
 }
-if (!box.querySelector('input') && box.textContent.indexOf('Наши контакты') === -1) {
+if (!box.querySelector('input') && box.textContent.indexOf('Наши контакты') === -1 && box.textContent.indexOf('Что такое сертификат') === -1) {
 box.classList.add('nd-hidden-block');
 compactAncestors(box, 5);
 }
@@ -1108,6 +1143,7 @@ if (elCert1 && elCert2) {
 certsGrid = findCommonAncestor(elCert1, elCert2);
 if (certsGrid && certsGrid.children.length >= 3) {
 certsGrid.classList.add('nd-grid-3-certs');
+certsGrid.classList.remove('nd-hidden-block');
 compactAncestors(certsGrid, 5);
 Array.prototype.forEach.call(certsGrid.children, function(card) {
 fixCertCardInternalLayout(card);
@@ -1123,6 +1159,7 @@ if (el.textContent && el.textContent.indexOf(title) !== -1 && el.textContent.len
 var grid = findGridContainer(el, 3, 3);
 if (grid) {
 grid.classList.add('nd-grid-3');
+grid.classList.remove('nd-hidden-block');
 if (!infoGrid) infoGrid = grid;
 compactAncestors(grid, 5);
 }
@@ -1317,7 +1354,8 @@ crumbs.classList.add('nd-breadcrumb-row');
 compactAncestors(crumbs, 5);
 }
 }
-document.querySelectorAll('h1, h2').forEach(function(h) {
+document.querySelectorAll('h1, h2').forEach(
+function(h) {
 if (h.closest('header') || h.closest('nav') || h.closest('footer')) return;
 var txt = (h.textContent || '').trim();
 if (txt.length > 3 && txt.length < 180) {
@@ -1390,10 +1428,13 @@ card.style.setProperty('background-image', 'none', 'important');
 }
 });
 });
-// 8. Модальное окно "Личный кабинет / Вход через ГИС ЕЛК" (кнопка "Войти") — без ограничения длины текста
+// 8. Модальное окно "Личный кабинет / Вход через ГИС ЕЛК" (кнопка "Войти") -> компактная высота без пустой дыры посередине
 document.querySelectorAll('a, button, div, span').forEach(function(el) {
 var t = (el.textContent || '').replace(/\s+/g, ' ').trim();
 if (t === 'Вход через ГИС ЕЛК') {
+var btnEl = el.closest('a, button, [role="button"]') || el;
+btnEl.classList.add('nd-lk-modal-btn-center');
+btnEl.style.setProperty('margin', '18px auto 4px auto', 'important');
 var card = el.parentElement;
 while (
 card &&
@@ -1409,11 +1450,22 @@ if (card && !isRootOrUnsafe(card)) {
 card.classList.add('nd-lk-modal-card');
 card.style.setProperty('transform', 'translateY(48px)', 'important');
 card.style.setProperty('margin-top', '48px', 'important');
+card.style.setProperty('height', 'auto', 'important');
+card.style.setProperty('min-height', '0px', 'important');
 card.style.setProperty('z-index', '1005', 'important');
+// Схлопываем пустую высоту внутренних контейнеров диалога между "Личный кабинет" и "Вход через ГИС ЕЛК"
+var curInner = btnEl.parentElement;
+while (curInner && curInner !== card) {
+curInner.style.setProperty('height', 'auto', 'important');
+curInner.style.setProperty('min-height', '0px', 'important');
+curInner.style.setProperty('padding-top', '4px', 'important');
+curInner.style.setProperty('padding-bottom', '4px', 'important');
+curInner = curInner.parentElement;
+}
 }
 }
 });
-// 9. Страница "Вход в систему" (Логин / Пароль — "Вход для ОО") — находим по заголовку "Вход в систему" без ограничения длины
+// 9. Страница "Вход в систему" (Логин / Пароль — "Вход для ОО")
 document.querySelectorAll('h1, h2, h3, h4, div, p, span').forEach(function(el) {
 if (el.closest('header') || el.closest('nav') || el.closest('footer')) return;
 var t = (el.textContent || '').replace(/\s+/g, ' ').trim();
@@ -1423,7 +1475,6 @@ while (box && !isRootOrUnsafe(box) && box.querySelectorAll('input').length < 2) 
 box = box.parentElement;
 }
 if (box && !isRootOrUnsafe(box) && !box.querySelector('header, nav, footer, .nd-footer-root')) {
-// Поднимаемся ещё на 1-2 обёртки самой карточки (пока ширина < 100% экрана или это белая карточка формы)
 while (
 box.parentElement &&
 !isRootOrUnsafe(box.parentElement) &&
@@ -1434,24 +1485,26 @@ box.parentElement.offsetHeight < 520
 box = box.parentElement;
 }
 box.classList.add('nd-oo-login-card');
-box.style.setProperty('width', '84%', 'important');
-box.style.setProperty('max-width', '84%', 'important');
-box.style.setProperty('margin', '6px auto 8px auto', 'important');
+box.style.setProperty('width', '86%', 'important');
+box.style.setProperty('max-width', '86%', 'important');
+box.style.setProperty('margin', '6px auto 10px auto', 'important');
+// Снимаем левый/правый отступ у всех внутренних обёрток формы
+box.querySelectorAll('div, form, section, label, h1, h2, h3, h4').forEach(function(child) {
+child.style.setProperty('padding-left', '0px', 'important');
+child.style.setProperty('padding-right', '0px', 'important');
+child.style.setProperty('margin-left', '0px', 'important');
+child.style.setProperty('margin-right', '0px', 'important');
+child.style.setProperty('width', '100%', 'important');
+child.style.setProperty('max-width', '100%', 'important');
+});
 // Поля ввода на 100% ширины карточки
 box.querySelectorAll('input').forEach(function(inp) {
 if (inp.type === 'submit' || inp.type === 'button') return;
 inp.style.setProperty('width', '100%', 'important');
 inp.style.setProperty('min-width', '100%', 'important');
 inp.style.setProperty('max-width', '100%', 'important');
-var pInp = inp.parentElement;
-for (var x = 0; x < 4 && pInp && pInp !== box; x++) {
-pInp.style.setProperty('width', '100%', 'important');
-pInp.style.setProperty('max-width', '100%', 'important');
-pInp.style.setProperty('display', 'block', 'important');
-pInp = pInp.parentElement;
-}
 });
-// Кнопка "Войти"
+// Кнопка "Войти" ровно по центру карточки
 box.querySelectorAll('button, [type="submit"], [type="button"], .v-btn, .btn, a, [role="button"]').forEach(function(btn) {
 var bt = (btn.value || btn.textContent || '').replace(/\s+/g, ' ').trim();
 if (bt === 'Войти') {
@@ -1467,7 +1520,7 @@ btn.style.setProperty('font-size', '18px', 'important');
 btn.style.setProperty('font-weight', '600', 'important');
 }
 });
-// Убираем пустые блоки ДО и ПОСЛЕ карточки входа (между поиском, формой и подвалом)
+// Убираем пустые блоки ДО и ПОСЛЕ карточки входа
 var p = box;
 for (var m = 0; m < 6 && p && !isRootOrUnsafe(p); m++) {
 if (!p.querySelector('header, nav, footer, .nd-footer-root')) {
