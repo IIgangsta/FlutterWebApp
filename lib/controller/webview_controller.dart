@@ -371,7 +371,27 @@ class WebViewerController extends GetxController {
 '.nd-grid-3 > *, .account-menu > * { min-height: 78px !important; height: auto !important; padding: 10px 4px !important; justify-content: center !important; gap: 6px !important; }',
 '.nd-grid-3 > * > a, .account-menu > * > a { min-height: 76px !important; height: auto !important; padding: 8px 4px !important; display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; gap: 6px !important; }',
 '.nd-grid-3 img, .nd-grid-3 svg, .account-menu img, .account-menu svg { margin: 0 0 4px 0 !important; width: 22px !important; height: 22px !important; max-width: 22px !important; max-height: 22px !important; }',
-'.nd-grid-3 p, .nd-grid-3 span, .nd-grid-3 div, .account-menu p, .account-menu span, .account-menu div { margin: 0 !important; padding: 0 !important; line-height: 1.15 !important; }'
+'.nd-grid-3 p, .nd-grid-3 span, .nd-grid-3 div, .account-menu p, .account-menu span, .account-menu div { margin: 0 !important; padding: 0 !important; line-height: 1.15 !important; }',
+'html, body { width: 100% !important; max-width: 100% !important; overflow-x: hidden !important; position: relative !important; }',
+'.nd-oo-login-card { width: 78% !important; max-width: 78% !important; padding: 14px 14px !important; margin: 12px auto !important; }',
+'.nd-oo-login-card h1, .nd-oo-login-card h2, .nd-oo-login-card h3, .nd-oo-login-card h4 { font-size: 16px !important; margin-bottom: 8px !important; }',
+'.nd-oo-login-card label { font-size: 12.5px !important; margin-bottom: 3px !important; }',
+'.nd-oo-login-card input:not([type="submit"]):not([type="button"]) { height: 36px !important; margin-bottom: 10px !important; font-size: 14px !important; }',
+'.nd-oo-login-card button, .nd-oo-login-card input[type="submit"], .nd-oo-login-card .v-btn { height: 38px !important; min-height: 38px !important; max-height: 38px !important; margin-top: 14px !important; font-size: 16px !important; }',
+'.breadcrumb { margin-top: 0 !important; padding-top: 4px !important; padding-bottom: 4px !important; }',
+'.nd-profile-title { font-size: 12.5px !important; line-height: 1.25 !important; font-weight: 700 !important; margin: 4px 0 8px 0 !important; }',
+'.nd-profile-actions-row { display: flex !important; flex-direction: row !important; gap: 8px !important; width: 100% !important; margin: 4px 0 8px 0 !important; }',
+'.nd-profile-actions-row > a, .nd-profile-actions-row > button, .nd-compact-edit-btn { flex: 1 1 0 !important; width: auto !important; height: 32px !important; min-height: 32px !important; max-height: 32px !important; padding: 0 8px !important; margin: 2px 0 !important; font-size: 12px !important; border-radius: 6px !important; }',
+'.nd-kv-inline-row { display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; align-items: baseline !important; justify-content: flex-start !important; gap: 6px !important; width: 100% !important; padding: 4px 0 !important; margin: 0 !important; border-bottom: 1px solid #f1f5f9 !important; }',
+'.nd-kv-inline-lbl { width: auto !important; max-width: none !important; flex: 0 0 auto !important; white-space: nowrap !important; font-size: 12px !important; color: #64748b !important; margin: 0 !important; padding: 0 !important; }',
+'.nd-kv-inline-val { width: auto !important; max-width: none !important; flex: 1 1 auto !important; font-size: 12.5px !important; color: #1e293b !important; margin: 0 !important; padding: 0 !important; text-align: left !important; }',
+'.nd-kv-stack-row { display: flex !important; flex-direction: column !important; align-items: stretch !important; width: 100% !important; padding: 5px 0 !important; margin: 0 !important; border-bottom: 1px solid #f1f5f9 !important; }',
+'.nd-kv-stack-lbl { display: block !important; width: 100% !important; max-width: 100% !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; font-size: 12px !important; line-height: 1.2 !important; color: #64748b !important; margin: 0 0 3px 0 !important; padding: 0 !important; text-align: left !important; }',
+'.nd-kv-stack-val, .nd-kv-stack-val * { display: block !important; width: 100% !important; max-width: 100% !important; margin-left: 0 !important; margin-right: 0 !important; padding-left: 0 !important; padding-right: 0 !important; font-size: 12.5px !important; line-height: 1.3 !important; color: #1e293b !important; text-align: left !important; white-space: normal !important; overflow-wrap: anywhere !important; }',
+'.nd-acc-card-compact { padding: 0 !important; margin: 0 0 5px 0 !important; min-height: 0 !important; height: auto !important; border-radius: 8px !important; }',
+'.nd-acc-head-compact { display: flex !important; align-items: center !important; justify-content: space-between !important; min-height: 34px !important; height: 34px !important; max-height: 34px !important; padding: 0 10px !important; margin: 0 !important; }',
+'.nd-acc-head-compact * { margin-top: 0 !important; margin-bottom: 0 !important; padding-top: 0 !important; padding-bottom: 0 !important; font-size: 12.5px !important; line-height: 1.2 !important; }',
+'.nd-acc-head-compact button, .nd-acc-head-compact .btn, .nd-acc-head-compact i, .nd-acc-head-compact svg { width: 22px !important; height: 22px !important; min-width: 22px !important; min-height: 22px !important; max-width: 22px !important; max-height: 22px !important; padding: 0 !important; }'
     ].join('\n');
 document.head.appendChild(style);
 }
@@ -1281,6 +1301,66 @@ p = p.parentElement;
           ch.style.setProperty('display', 'none', 'important');
         }
       });
+    });
+
+        // v69: Фикс отступа над хлебными крошками, полей Профиля и высоты свёрнутых аккордеонов
+    var hdr69 = document.querySelector('.nd-header-root') || document.querySelector('header');
+    var bc69 = document.querySelector('.breadcrumb, .nd-breadcrumb-row');
+    if (hdr69 && bc69) {
+      var cur69 = bc69;
+      while (cur69 && cur69 !== document.body && !cur69.contains(hdr69)) {
+        cur69.style.setProperty('margin-top', '0px', 'important');
+        cur69.style.setProperty('padding-top', '2px', 'important');
+        var prev69 = cur69.previousElementSibling;
+        while (prev69 && prev69 !== hdr69 && !prev69.contains(hdr69)) {
+          if ((prev69.innerText || '').trim() === '' && !prev69.querySelector('input, select, table, a, button')) {
+            prev69.style.setProperty('display', 'none', 'important');
+          }
+          prev69 = prev69.previousElementSibling;
+        }
+        cur69 = cur69.parentElement;
+      }
+    }
+
+    document.querySelectorAll('div, tr, dl, p').forEach(function(row) {
+      if (row.closest('header') || row.closest('nav') || row.closest('.dataTables_wrapper') || row.closest('.nd-grid-3')) return;
+      if (row.children.length === 2) {
+        var c1 = row.children[0], c2 = row.children[1];
+        var t1 = (c1.textContent || '').replace(/\s+/g, ' ').trim();
+        var t2 = (c2.textContent || '').replace(/\s+/g, ' ').trim();
+        if (t1.length > 2 && t1.length < 90 && t1.slice(-1) === ':' && (t2.length > 0 || c2.querySelector('img, a'))) {
+          row.classList.remove('nd-profile-field-row', 'nd-kv-inline-row', 'nd-kv-stack-row');
+          c1.classList.remove('nd-profile-field-label', 'nd-kv-inline-lbl', 'nd-kv-stack-lbl');
+          c2.classList.remove('nd-profile-field-val', 'nd-kv-inline-val', 'nd-kv-stack-val');
+          if (t2.length > 0 && t2.length <= 24 && !c2.querySelector('img')) {
+            row.classList.add('nd-kv-inline-row');
+            c1.classList.add('nd-kv-inline-lbl');
+            c2.classList.add('nd-kv-inline-val');
+          } else {
+            row.classList.add('nd-kv-stack-row');
+            c1.classList.add('nd-kv-stack-lbl');
+            c2.classList.add('nd-kv-stack-val');
+          }
+        }
+      }
+    });
+
+    var accTitles = ['Основное', 'Адреса', 'Сертификаты', 'Ответственные', 'Финансы', 'Подтверждения деятельности', 'Прочее'];
+    document.querySelectorAll('div, span, h2, h3, h4, a, button').forEach(function(el) {
+      if (el.closest('header') || el.closest('nav') || el.closest('.nd-grid-3') || el.closest('.account-menu')) return;
+      var t = (el.textContent || '').replace(/\s+/g, ' ').trim();
+      if (accTitles.indexOf(t) !== -1 && el.children.length === 0) {
+        var headRow = el.parentElement;
+        while (headRow && !isRootOrUnsafe(headRow) && headRow.offsetHeight < 95 && headRow.children.length === 1) {
+          headRow = headRow.parentElement;
+        }
+        if (headRow && !isRootOrUnsafe(headRow) && headRow.offsetHeight <= 110) {
+          headRow.classList.add('nd-acc-head-compact');
+          if (headRow.parentElement && !isRootOrUnsafe(headRow.parentElement)) {
+            headRow.parentElement.classList.add('nd-acc-card-compact');
+          }
+        }
+      }
     });
 
     // 10. Подвал
