@@ -348,7 +348,8 @@ class WebViewerController extends GetxController {
 '.dataTables_scroll, .dataTables_scrollHead, .dataTables_scrollBody { overflow: visible !important; width: max-content !important; min-width: 100% !important; }',
 '.dataTables_paginate { width: 100% !important; display: flex !important; justify-content: center !important; padding: 6px 0 !important; }',
 '.dataTables_paginate .pagination { display: flex !important; flex-wrap: nowrap !important; align-items: center !important; justify-content: center !important; gap: 3px !important; margin: 0 !important; }',
-'.dataTables_paginate .paginate_button a, .dataTables_paginate .page-link { min-width: 26px !important; width: auto !important; height: 28px !important; padding: 0 7px !important; font-size: 12px !important; }'
+'.dataTables_paginate .paginate_button a, .dataTables_paginate .page-link { min-width: 26px !important; width: auto !important; height: 28px !important; padding: 0 7px !important; font-size: 12px !important; }',
+'.nd-lk-tiles-parent { background: transparent !important; box-shadow: none !important; border: none !important; padding: 0 !important; }'
     ].join('\n');
 document.head.appendChild(style);
 }
@@ -1214,6 +1215,12 @@ p = p.parentElement;
       var pt = (pBtn.textContent || '').trim();
       if (pt.indexOf('Предыдущ') !== -1) pBtn.textContent = '‹';
       if (pt.indexOf('Следующ') !== -1) pBtn.textContent = '›';
+    });
+
+        // v62: Убираем белый фон у родительских обёрток плиток в Личном кабинете
+    document.querySelectorAll('.nd-grid-3').forEach(function(g) {
+      g.classList.add('nd-lk-tiles-parent');
+      if (g.parentElement && !isRootOrUnsafe(g.parentElement)) g.parentElement.classList.add('nd-lk-tiles-parent');
     });
 
     // 10. Подвал
