@@ -391,7 +391,10 @@ class WebViewerController extends GetxController {
 '.nd-acc-card-compact { padding: 0 !important; margin: 0 0 5px 0 !important; min-height: 0 !important; height: auto !important; border-radius: 8px !important; }',
 '.nd-acc-head-compact { display: flex !important; align-items: center !important; justify-content: space-between !important; min-height: 34px !important; height: 34px !important; max-height: 34px !important; padding: 0 10px !important; margin: 0 !important; }',
 '.nd-acc-head-compact * { margin-top: 0 !important; margin-bottom: 0 !important; padding-top: 0 !important; padding-bottom: 0 !important; font-size: 12.5px !important; line-height: 1.2 !important; }',
-'.nd-acc-head-compact button, .nd-acc-head-compact .btn, .nd-acc-head-compact i, .nd-acc-head-compact svg { width: 22px !important; height: 22px !important; min-width: 22px !important; min-height: 22px !important; max-width: 22px !important; max-height: 22px !important; padding: 0 !important; }'
+'.nd-acc-head-compact button, .nd-acc-head-compact .btn, .nd-acc-head-compact i, .nd-acc-head-compact svg { width: 22px !important; height: 22px !important; min-width: 22px !important; min-height: 22px !important; max-width: 22px !important; max-height: 22px !important; padding: 0 !important; }',
+'.nd-prof-page-fix, .nd-prof-page-fix * { max-width: 100% !important; box-sizing: border-box !important; }',
+'.nd-prof-btn-row { display: flex !important; flex-direction: row !important; align-items: center !important; justify-content: space-between !important; gap: 8px !important; width: 100% !important; max-width: 100% !important; margin: 4px 0 8px 0 !important; padding: 0 !important; }',
+'.nd-prof-btn-row > * { flex: 1 1 0 !important; width: 48% !important; max-width: 48% !important; min-width: 0 !important; height: 32px !important; min-height: 32px !important; max-height: 32px !important; margin: 0 !important; padding: 0 6px !important; font-size: 12px !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; border-radius: 6px !important; }'
     ].join('\n');
 document.head.appendChild(style);
 }
@@ -1362,6 +1365,127 @@ p = p.parentElement;
         }
       }
     });
+
+        // v70: Прямое переопределение инлайн-стилей страницы Профиля
+    var isProf70 = window.location.href.toLowerCase().indexOf('profile') !== -1 || document.body.textContent.indexOf('Публичное наименование:') !== -1;
+    if (isProf70) {
+      document.querySelectorAll('h1, h2, h3, h4, div').forEach(function(el) {
+        if (el.closest('header') || el.closest('nav')) return;
+        var t = (el.textContent || '').replace(/\s+/g, ' ').trim();
+        if (t.indexOf('Муниципальное бюджетное') === 0 && t.length < 220 && el.children.length <= 1) {
+          el.style.setProperty('font-size', '12.5px', 'important');
+          el.style.setProperty('line-height', '1.25', 'important');
+          el.style.setProperty('margin', '4px 0 6px 0', 'important');
+          el.style.setProperty('padding', '0', 'important');
+        }
+      });
+
+      var bEd = null, bSp = null;
+      document.querySelectorAll('a, button').forEach(function(b) {
+        var t = (b.textContent || '').replace(/\s+/g, ' ').trim();
+        if (t === 'Изменить' && !bEd) bEd = b;
+        if (t === 'Специалисты' && !bSp) bSp = b;
+      });
+      if (bEd && bSp) {
+        var rBtn = findCommonAncestor(bEd, bSp);
+        if (rBtn && !isRootOrUnsafe(rBtn)) {
+          rBtn.classList.add('nd-prof-btn-row');
+          rBtn.style.setProperty('margin-left', '0px', 'important');
+          rBtn.style.setProperty('margin-right', '0px', 'important');
+          rBtn.style.setProperty('padding-left', '0px', 'important');
+          rBtn.style.setProperty('padding-right', '0px', 'important');
+          rBtn.style.setProperty('width', '100%', 'important');
+          [bEd, bSp].forEach(function(btn) {
+            btn.style.setProperty('height', '32px', 'important');
+            btn.style.setProperty('min-height', '32px', 'important');
+            btn.style.setProperty('max-height', '32px', 'important');
+            btn.style.setProperty('font-size', '12px', 'important');
+            btn.style.setProperty('margin', '0px', 'important');
+            btn.style.setProperty('padding', '0 6px', 'important');
+          });
+        }
+      }
+
+      document.querySelectorAll('div, tr, dl, p, li').forEach(function(row) {
+        if (row.closest('header') || row.closest('nav') || row.closest('.dataTables_wrapper')) return;
+        if (row.children.length === 2) {
+          var c1 = row.children[0], c2 = row.children[1];
+          var t1 = (c1.textContent || '').replace(/\s+/g, ' ').trim();
+          var t2 = (c2.textContent || '').replace(/\s+/g, ' ').trim();
+          if (t1.length > 2 && t1.length < 90 && t1.indexOf(':') !== -1 && (t2.length > 0 || c2.querySelector('img, a'))) {
+            row.style.setProperty('margin', '0px', 'important');
+            row.style.setProperty('padding', '4px 0', 'important');
+            row.style.setProperty('width', '100%', 'important');
+            row.style.setProperty('max-width', '100%', 'important');
+            row.style.setProperty('border-bottom', '1px solid #f1f5f9', 'important');
+
+            c1.style.setProperty('margin', '0px', 'important');
+            c1.style.setProperty('padding', '0px', 'important');
+            c1.style.setProperty('font-size', '12px', 'important');
+            c1.style.setProperty('line-height', '1.2', 'important');
+            c1.style.setProperty('color', '#64748b', 'important');
+
+            c2.style.setProperty('margin', '0px', 'important');
+            c2.style.setProperty('padding', '0px', 'important');
+            c2.style.setProperty('font-size', '12.5px', 'important');
+            c2.style.setProperty('line-height', '1.28', 'important');
+            c2.style.setProperty('color', '#1e293b', 'important');
+            c2.style.setProperty('text-align', 'left', 'important');
+
+            if (t2.length > 0 && t2.length <= 24 && !c2.querySelector('img')) {
+              row.style.setProperty('display', 'flex', 'important');
+              row.style.setProperty('flex-direction', 'row', 'important');
+              row.style.setProperty('align-items', 'baseline', 'important');
+              row.style.setProperty('gap', '6px', 'important');
+              c1.style.setProperty('width', 'auto', 'important');
+              c1.style.setProperty('flex', '0 0 auto', 'important');
+              c1.style.setProperty('white-space', 'nowrap', 'important');
+              c2.style.setProperty('width', 'auto', 'important');
+              c2.style.setProperty('flex', '1 1 auto', 'important');
+            } else {
+              row.style.setProperty('display', 'flex', 'important');
+              row.style.setProperty('flex-direction', 'column', 'important');
+              row.style.setProperty('align-items', 'stretch', 'important');
+              c1.style.setProperty('display', 'block', 'important');
+              c1.style.setProperty('width', '100%', 'important');
+              c1.style.setProperty('white-space', 'nowrap', 'important');
+              c1.style.setProperty('margin-bottom', '2px', 'important');
+              c2.style.setProperty('display', 'block', 'important');
+              c2.style.setProperty('width', '100%', 'important');
+              c2.style.setProperty('max-width', '100%', 'important');
+              c2.style.setProperty('white-space', 'normal', 'important');
+            }
+          }
+        }
+      });
+
+      var accList70 = ['Основное', 'Адреса', 'Сертификаты', 'Ответственные', 'Финансы', 'Подтверждения деятельности', 'Прочее'];
+      document.querySelectorAll('div, span, h2, h3, h4, a, button').forEach(function(el) {
+        if (el.closest('header') || el.closest('nav')) return;
+        var t = (el.textContent || '').replace(/\s+/g, ' ').trim();
+        if (accList70.indexOf(t) !== -1 && el.children.length === 0) {
+          el.style.setProperty('font-size', '12.5px', 'important');
+          el.style.setProperty('line-height', '1.2', 'important');
+          el.style.setProperty('margin', '0px', 'important');
+          el.style.setProperty('padding', '0px', 'important');
+          var bar = el.parentElement;
+          for (var k = 0; k < 3 && bar && !isRootOrUnsafe(bar); k++) {
+            if (bar.offsetHeight > 0 && bar.offsetHeight <= 115 && !bar.querySelector('table') && bar.textContent.indexOf('Код ОО:') === -1) {
+              bar.style.setProperty('min-height', '34px', 'important');
+              bar.style.setProperty('height', '34px', 'important');
+              bar.style.setProperty('max-height', '34px', 'important');
+              bar.style.setProperty('padding-top', '0px', 'important');
+              bar.style.setProperty('padding-bottom', '0px', 'important');
+              bar.style.setProperty('margin-top', '0px', 'important');
+              bar.style.setProperty('margin-bottom', '0px', 'important');
+              bar.style.setProperty('display', 'flex', 'important');
+              bar.style.setProperty('align-items', 'center', 'important');
+            }
+            bar = bar.parentElement;
+          }
+        }
+      });
+    }
 
     // 10. Подвал
 var elCopy = null;
