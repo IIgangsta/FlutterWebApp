@@ -325,7 +325,20 @@ class WebViewerController extends GetxController {
 '.nd-docs-toggle-bar { display: flex !important; align-items: center !important; justify-content: space-between !important; width: 100% !important; font-weight: 600 !important; font-size: 13px !important; color: #0277bd !important; padding-bottom: 6px !important; cursor: pointer !important; }',
 '.nd-prog-btns-row { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; width: 100% !important; margin: 8px 0 !important; }',
 '.nd-prog-btns-row > a, .nd-prog-btns-row > button { width: 100% !important; height: 48px !important; min-height: 48px !important; max-height: 48px !important; padding: 4px 8px !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; text-align: center !important; font-size: 12px !important; line-height: 1.15 !important; }',
-'main button[type="submit"], .nd-page-fullwidth-wrap button { max-height: 46px !important; }'
+'main button[type="submit"], .nd-page-fullwidth-wrap button { max-height: 46px !important; }',
+'main p, main span, main label, main td, main th, main li, .v-main p, .v-main span, .v-main label { line-height: 1.3 !important; }',
+'main .row, main [class*="col-"], main .form-group, main .v-input { margin-top: 0 !important; margin-bottom: 6px !important; padding-top: 0 !important; padding-bottom: 0 !important; min-height: 0 !important; }',
+'main .row { display: flex !important; flex-direction: column !important; width: 100% !important; margin-left: 0 !important; margin-right: 0 !important; }',
+'main [class*="col-"] { width: 100% !important; max-width: 100% !important; flex: none !important; padding-left: 0 !important; padding-right: 0 !important; }',
+'main button:not(.close):not(.navbar-toggler), main .btn:not(.nd-search-btn-item), main a.btn:not(.nd-search-btn-item), main input[type="submit"], main input[type="button"] { height: auto !important; min-height: 38px !important; max-height: 46px !important; padding: 8px 14px !important; font-size: 14px !important; line-height: 1.2 !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; border-radius: 8px !important; }',
+'.dataTables_wrapper { width: 100% !important; max-width: 100% !important; overflow: hidden !important; }',
+'.dataTables_scrollBody, .table-responsive, table.dataTable { display: block !important; width: 100% !important; max-width: 100% !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch !important; }',
+'table.dataTable th, table.dataTable td { white-space: normal !important; min-width: 90px !important; max-width: 220px !important; padding: 6px 8px !important; font-size: 12px !important; line-height: 1.25 !important; vertical-align: middle !important; }',
+'table.dataTable th:first-child, table.dataTable td:first-child { min-width: 45px !important; max-width: 70px !important; }',
+'.dataTables_paginate .pagination { display: flex !important; flex-wrap: wrap !important; justify-content: center !important; gap: 4px !important; margin: 8px 0 !important; }',
+'.dataTables_paginate .paginate_button a, .dataTables_paginate .page-link { padding: 4px 8px !important; font-size: 12px !important; min-width: 28px !important; height: 28px !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; }',
+'.dataTables_length, .dataTables_filter { width: 100% !important; text-align: left !important; margin-bottom: 6px !important; }',
+'.dataTables_filter input { width: 100% !important; height: 36px !important; margin-left: 0 !important; margin-top: 4px !important; }'
     ].join('\n');
 document.head.appendChild(style);
 }
