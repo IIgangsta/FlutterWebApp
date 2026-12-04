@@ -174,8 +174,8 @@ class WebViewerController extends GetxController {
   }
   meta.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes');
 
-  var styleId = 'navigator-do-mobile-fix-v54';
-  for (var v = 4; v <= 53; v++) {
+  var styleId = 'navigator-do-mobile-fix-v55';
+  for (var v = 4; v <= 54; v++) {
     var old = document.getElementById('navigator-do-mobile-fix-v' + v);
     if (old) old.remove();
   }
@@ -304,7 +304,7 @@ class WebViewerController extends GetxController {
 '.nd-header-fixed { height: 38px !important; min-height: 38px !important; max-height: 38px !important; padding: 0 !important; margin: 0 !important; align-items: center !important; }',
 '.nd-header-root, header, nav, .navbar { height: auto !important; min-height: 0 !important; max-height: none !important; padding: 4px 10px !important; margin: 0 !important; }',
 '.nd-header-root > div:not(.nd-header-fixed):not(.nd-mobile-nav-list):not(.in):not(.show) { min-height: 0 !important; height: auto !important; padding-top: 0 !important; padding-bottom: 0 !important; }',
-'.navbar-collapse:not(.in):not(.show) { display: none !important; height: 0 !important; min-height: 0 !important; }',
+'.nd-unused-collapse-rule {}',
 '#loginForm .modal-dialog { margin: 56px auto 0 auto !important; width: calc(100vw - 24px) !important; max-width: calc(100vw - 24px) !important; transform: none !important; }',
 '#loginForm .modal-content { position: relative !important; height: auto !important; min-height: 0 !important; padding: 16px 16px 20px 16px !important; border-radius: 12px !important; display: flex !important; flex-direction: column !important; align-items: center !important; }',
 '#loginForm .modal-header { width: 100% !important; padding: 2px 32px 10px 32px !important; display: flex !important; align-items: center !important; justify-content: center !important; border-bottom: 1px solid #e5e7eb !important; position: static !important; }',
@@ -318,7 +318,8 @@ class WebViewerController extends GetxController {
 '.modal.hide:not(.in):not(.show), .modal[aria-hidden="true"]:not(.in):not(.show) { display: none !important; }',
 '.nd-lk-docs-box { width: 100% !important; max-width: 100% !important; margin: 6px 0 8px 0 !important; padding: 12px 14px !important; border-radius: 12px !important; }',
 '.nd-lk-docs-box a, .nd-lk-docs-box p, .nd-lk-docs-box div { font-size: 12px !important; line-height: 1.35 !important; word-break: break-word !important; overflow-wrap: break-word !important; white-space: normal !important; }',
-'.nd-grid-3 > * { justify-content: flex-start !important; padding-top: 16px !important; }'
+'.nd-grid-3 > * { justify-content: flex-start !important; padding-top: 16px !important; }',
+'header button, nav button, .nd-header-root button, .navbar-toggler, [class*="burger"], [class*="menu-btn"], [class*="hamburger"] { position: relative !important; z-index: 1050 !important; pointer-events: auto !important; cursor: pointer !important; }'
     ].join('\n');
 document.head.appendChild(style);
 }
@@ -1089,7 +1090,7 @@ p = p.parentElement;
       var fixed54 = hdr54.querySelector('.nd-header-fixed');
       if (fixed54) {
         hdr54.querySelectorAll('div, ul').forEach(function(d) {
-          if (d !== fixed54 && !fixed54.contains(d) && !d.contains(fixed54) && (d.innerText || '').trim() === '') {
+          if (false) {
             d.style.setProperty('display', 'none', 'important');
           }
         });
