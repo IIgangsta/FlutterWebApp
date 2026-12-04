@@ -408,7 +408,17 @@ class WebViewerController extends GetxController {
 '.nd-prof-tr-stack > *:first-child { display: block !important; width: 100% !important; max-width: 100% !important; margin: 0 0 3px 0 !important; padding: 0 !important; font-size: 12px !important; color: #64748b !important; white-space: nowrap !important; text-align: left !important; }',
 '.nd-prof-tr-stack > *:last-child, .nd-prof-tr-stack > *:last-child * { display: block !important; width: 100% !important; max-width: 100% !important; margin: 0 !important; padding: 0 !important; font-size: 12.5px !important; line-height: 1.3 !important; color: #1e293b !important; text-align: left !important; white-space: normal !important; overflow-wrap: anywhere !important; }',
 'header, .header, .nd-header-root { display: flex !important; flex-direction: column !important; align-items: stretch !important; justify-content: flex-start !important; height: auto !important; min-height: 44px !important; max-height: none !important; padding: 4px 10px !important; margin: 0 0 6px 0 !important; overflow: visible !important; background: #ffffff !important; }',
-'header > *:not(.nd-header-fixed), .header > *:not(.nd-header-fixed), .nd-header-root > *:not(.nd-header-fixed) { position: static !important; width: 100% !important; max-width: 100% !important; float: none !important; margin-left: 0 !important; margin-right: 0 !important; }'
+'header > *:not(.nd-header-fixed):not(#loginForm), .header > *:not(.nd-header-fixed):not(#loginForm), .nd-header-root > *:not(.nd-header-fixed):not(#loginForm) { position: static !important; width: 100% !important; max-width: 100% !important; float: none !important; margin-left: 0 !important; margin-right: 0 !important; }',
+'.nd-header-fixed { position: relative !important; width: 100% !important; padding-right: 42px !important; }',
+'.nd-header-fixed button, .navbar-toggler, [class*="burger"] { position: absolute !important; top: 50% !important; right: 0 !important; transform: translateY(-50%) !important; }',
+'#loginForm { position: fixed !important; top: 58px !important; left: 0 !important; right: 0 !important; width: 100vw !important; max-width: 100vw !important; margin: 0 !important; padding: 0 12px !important; z-index: 9999 !important; transform: none !important; display: block !important; }',
+'#loginForm.hide:not(.in):not(.show) { display: none !important; }',
+'#loginForm .modal-dialog, #loginForm .modal-content, #loginForm .nd-lk-modal-card { position: relative !important; top: 0 !important; left: 0 !important; right: 0 !important; margin: 0 auto !important; transform: none !important; width: 100% !important; max-width: 360px !important; padding: 14px 16px 20px 16px !important; border-radius: 12px !important; box-sizing: border-box !important; }',
+'#loginForm .modal-header { width: 100% !important; padding: 2px 32px 10px 32px !important; display: flex !important; justify-content: center !important; align-items: center !important; position: static !important; }',
+'#loginForm .modal-header * { white-space: nowrap !important; font-size: 20px !important; margin: 0 auto !important; text-align: center !important; }',
+'#loginForm button.close, #loginForm .close { position: absolute !important; top: 8px !important; right: 12px !important; width: 32px !important; height: 32px !important; font-size: 28px !important; line-height: 1 !important; color: #333 !important; opacity: 1 !important; z-index: 50 !important; display: flex !important; align-items: center !important; justify-content: center !important; }',
+'#loginForm .modal-body, #loginForm .modal-footer { width: 100% !important; padding: 14px 0 0 0 !important; margin: 0 !important; display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; }',
+'#loginForm a, #loginForm .btn, #loginForm button:not(.close) { margin: 0 auto !important; float: none !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; height: 42px !important; padding: 0 24px !important; white-space: nowrap !important; }'
     ].join('\n');
 document.head.appendChild(style);
 }
@@ -1520,6 +1530,74 @@ p = p.parentElement;
         }
       }
     });
+
+        // v73: Жесткий поиск строк "Ключ: Значение" в Профиле через TreeWalker
+    var walker73 = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+    var tNode;
+    while ((tNode = walker73.nextNode())) {
+      var txt = (tNode.nodeValue || '').replace(/\s+/g, ' ').trim();
+      if (txt.length > 2 && txt.length < 85 && txt.slice(-1) === ':') {
+        var el = tNode.parentElement;
+        if (!el || el.closest('header') || el.closest('nav') || el.closest('.dataTables_wrapper')) continue;
+        var row = el.parentElement;
+        while (row && !isRootOrUnsafe(row) && row.children.length < 2) {
+          row = row.parentElement;
+        }
+        if (row && !isRootOrUnsafe(row) && row.children.length === 2) {
+          var col1 = row.children[0];
+          var col2 = row.children[1];
+          var valTxt = (col2.textContent || '').replace(/\s+/g, ' ').trim();
+          row.style.setProperty('width', '100%', 'important');
+          row.style.setProperty('max-width', '100%', 'important');
+          row.style.setProperty('margin', '0px', 'important');
+          row.style.setProperty('padding', '5px 0', 'important');
+          row.style.setProperty('border-bottom', '1px solid #f1f5f9', 'important');
+
+          col1.style.setProperty('margin', '0px', 'important');
+          col1.style.setProperty('padding', '0px', 'important');
+          col1.style.setProperty('font-size', '12px', 'important');
+          col1.style.setProperty('color', '#64748b', 'important');
+
+          col2.style.setProperty('margin', '0px', 'important');
+          col2.style.setProperty('padding', '0px', 'important');
+          col2.style.setProperty('font-size', '12.5px', 'important');
+          col2.style.setProperty('color', '#1e293b', 'important');
+          col2.style.setProperty('text-align', 'left', 'important');
+
+          if (valTxt.length > 0 && valTxt.length <= 24 && !col2.querySelector('img')) {
+            row.style.setProperty('display', 'flex', 'important');
+            row.style.setProperty('flex-direction', 'row', 'important');
+            row.style.setProperty('align-items', 'baseline', 'important');
+            row.style.setProperty('gap', '6px', 'important');
+            col1.style.setProperty('width', 'auto', 'important');
+            col1.style.setProperty('flex', '0 0 auto', 'important');
+            col1.style.setProperty('white-space', 'nowrap', 'important');
+            col2.style.setProperty('width', 'auto', 'important');
+            col2.style.setProperty('flex', '1 1 auto', 'important');
+          } else {
+            row.style.setProperty('display', 'flex', 'important');
+            row.style.setProperty('flex-direction', 'column', 'important');
+            row.style.setProperty('align-items', 'stretch', 'important');
+            col1.style.setProperty('display', 'block', 'important');
+            col1.style.setProperty('width', '100%', 'important');
+            col1.style.setProperty('max-width', '100%', 'important');
+            col1.style.setProperty('white-space', 'nowrap', 'important');
+            col1.style.setProperty('margin-bottom', '3px', 'important');
+            col2.style.setProperty('display', 'block', 'important');
+            col2.style.setProperty('width', '100%', 'important');
+            col2.style.setProperty('max-width', '100%', 'important');
+            col2.style.setProperty('white-space', 'normal', 'important');
+            col2.querySelectorAll('*').forEach(function(ch) {
+              ch.style.setProperty('margin-left', '0px', 'important');
+              ch.style.setProperty('padding-left', '0px', 'important');
+              ch.style.setProperty('width', '100%', 'important');
+              ch.style.setProperty('max-width', '100%', 'important');
+              ch.style.setProperty('text-align', 'left', 'important');
+            });
+          }
+        }
+      }
+    }
 
     // 10. Подвал
 var elCopy = null;
