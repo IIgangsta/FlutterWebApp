@@ -454,7 +454,10 @@ class WebViewerController extends GetxController {
 '#loginForm .modal-body { padding: 12px 16px 16px 16px !important; box-shadow: none !important; }',
 '#loginForm .modal-body > div { box-shadow: none !important; border: none !important; background: transparent !important; padding: 0 !important; margin: 0 !important; }',
 'main .row-fluid.nd-inline-span-row, .content .row-fluid.nd-inline-span-row, .block-white .row-fluid.nd-inline-span-row { display: flex !important; flex-direction: row !important; align-items: baseline !important; gap: 6px !important; }',
-'main .row-fluid.nd-inline-span-row > [class*="span"], .content .row-fluid.nd-inline-span-row > [class*="span"], .block-white .row-fluid.nd-inline-span-row > [class*="span"] { width: auto !important; flex: 0 0 auto !important; margin: 0 !important; }'
+'main .row-fluid.nd-inline-span-row > [class*="span"], .content .row-fluid.nd-inline-span-row > [class*="span"], .block-white .row-fluid.nd-inline-span-row > [class*="span"] { width: auto !important; flex: 0 0 auto !important; margin: 0 !important; }',
+'.header__top, .nd-header-fixed { display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; align-items: center !important; justify-content: space-between !important; width: 100% !important; padding-right: 0 !important; position: relative !important; }',
+'.header__burger, .menu-btn, .header__top button, .nd-header-fixed button { position: static !important; top: auto !important; right: auto !important; transform: none !important; margin-left: auto !important; order: 10 !important; flex-shrink: 0 !important; }',
+'body > #loginForm, #loginForm { position: fixed !important; top: 64px !important; bottom: auto !important; left: 0 !important; right: 0 !important; width: 100vw !important; max-width: 100vw !important; z-index: 99999 !important; margin: 0 !important; padding: 0 12px !important; }'
     ].join('\n');
 document.head.appendChild(style);
 }
@@ -1662,6 +1665,20 @@ p = p.parentElement;
         }
       }
     });
+
+        // v76: Переносим #loginForm в document.body (чтобы вытащить из скрытого .header__content) и фиксируем на top:64px
+    var lf76 = document.getElementById('loginForm');
+    if (lf76) {
+      if (lf76.parentElement !== document.body) {
+        document.body.appendChild(lf76);
+      }
+      lf76.style.setProperty('position', 'fixed', 'important');
+      lf76.style.setProperty('top', '64px', 'important');
+      lf76.style.setProperty('bottom', 'auto', 'important');
+      lf76.style.setProperty('left', '0px', 'important');
+      lf76.style.setProperty('right', '0px', 'important');
+      lf76.style.setProperty('z-index', '99999', 'important');
+    }
 
     // 10. Подвал
 var elCopy = null;
