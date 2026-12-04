@@ -174,8 +174,8 @@ class WebViewerController extends GetxController {
   }
   meta.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes');
 
-  var styleId = 'navigator-do-mobile-fix-v50';
-  for (var v = 4; v <= 49; v++) {
+  var styleId = 'navigator-do-mobile-fix-v54';
+  for (var v = 4; v <= 53; v++) {
     var old = document.getElementById('navigator-do-mobile-fix-v' + v);
     if (old) old.remove();
   }
@@ -312,7 +312,13 @@ class WebViewerController extends GetxController {
 '#loginForm button.close, #loginForm .close { position: absolute !important; top: 8px !important; right: 12px !important; width: 34px !important; height: 34px !important; font-size: 28px !important; line-height: 1 !important; color: #333 !important; opacity: 0.85 !important; display: flex !important; align-items: center !important; justify-content: center !important; padding: 0 !important; margin: 0 !important; z-index: 30 !important; }',
 '#loginForm .modal-body, #loginForm .modal-footer { width: 100% !important; padding: 14px 0 0 0 !important; margin: 0 !important; display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; border: none !important; position: static !important; }',
 '#loginForm .modal-body > *, #loginForm .modal-footer > * { width: 100% !important; display: flex !important; justify-content: center !important; align-items: center !important; margin-left: auto !important; margin-right: auto !important; text-align: center !important; }',
-'#loginForm a, #loginForm .btn, #loginForm button:not(.close) { margin: 0 auto !important; float: none !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; white-space: nowrap !important; height: 42px !important; padding: 0 24px !important; font-size: 15px !important; }'
+'#loginForm a, #loginForm .btn, #loginForm button:not(.close) { margin: 0 auto !important; float: none !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; white-space: nowrap !important; height: 42px !important; padding: 0 24px !important; font-size: 15px !important; }',
+'header, nav, .header, .navbar, .nd-header-root, .v-app-bar, .v-toolbar { position: relative !important; top: auto !important; height: auto !important; min-height: 40px !important; max-height: none !important; background: #ffffff !important; padding: 4px 10px !important; margin: 0 0 6px 0 !important; }',
+'.nd-header-fixed { height: auto !important; min-height: 32px !important; max-height: none !important; }',
+'.modal.hide:not(.in):not(.show), .modal[aria-hidden="true"]:not(.in):not(.show) { display: none !important; }',
+'.nd-lk-docs-box { width: 100% !important; max-width: 100% !important; margin: 6px 0 8px 0 !important; padding: 12px 14px !important; border-radius: 12px !important; }',
+'.nd-lk-docs-box a, .nd-lk-docs-box p, .nd-lk-docs-box div { font-size: 12px !important; line-height: 1.35 !important; word-break: break-word !important; overflow-wrap: break-word !important; white-space: normal !important; }',
+'.nd-grid-3 > * { justify-content: flex-start !important; padding-top: 16px !important; }'
     ].join('\n');
 document.head.appendChild(style);
 }
@@ -1068,6 +1074,44 @@ p = p.parentElement;
           }
         });
       }
+    }
+
+        // v54: Фикс шапки на всех страницах, скрытие поиска в ЛК, оформление блоков .docx и скрытие закрытых модалок
+    var hdr54 = document.querySelector('.nd-header-root') || document.querySelector('header');
+    if (hdr54) {
+      var p54 = hdr54.parentElement;
+      while (p54 && p54.tagName !== 'BODY' && p54.tagName !== 'HTML') {
+        p54.style.setProperty('height', 'auto', 'important');
+        p54.style.setProperty('min-height', '0px', 'important');
+        p54.style.setProperty('max-height', 'none', 'important');
+        p54 = p54.parentElement;
+      }
+      var fixed54 = hdr54.querySelector('.nd-header-fixed');
+      if (fixed54) {
+        hdr54.querySelectorAll('div, ul').forEach(function(d) {
+          if (d !== fixed54 && !fixed54.contains(d) && !d.contains(fixed54) && (d.innerText || '').trim() === '') {
+            d.style.setProperty('display', 'none', 'important');
+          }
+        });
+      }
+    }
+
+    document.querySelectorAll('a').forEach(function(a) {
+      if ((a.textContent || '').indexOf('.docx') !== -1 || (a.textContent || '').indexOf('Инструкция по') !== -1) {
+        var box = a.parentElement;
+        while (box && box.parentElement && !box.parentElement.querySelector('.nd-grid-3') && box.parentElement.tagName !== 'MAIN' && box.parentElement.tagName !== 'BODY' && box.parentElement.offsetHeight < 360) {
+          box = box.parentElement;
+        }
+        if (box && !isRootOrUnsafe(box)) box.classList.add('nd-lk-docs-box');
+      }
+    });
+
+    var path54 = window.location.pathname.toLowerCase();
+    var isHome54 = (path54 === '/' || path54 === '/home' || path54 === '/home/index');
+    if (!isHome54 && (document.querySelector('.nd-breadcrumb-row') || document.querySelector('.nd-lk-docs-box') || document.querySelector('.dataTables_wrapper') || path54.indexOf('/acc') !== -1 || path54.indexOf('/login') !== -1)) {
+      document.querySelectorAll('.nd-search-hero-box').forEach(function(sb) {
+        sb.style.setProperty('display', 'none', 'important');
+      });
     }
 
     // 10. Подвал
