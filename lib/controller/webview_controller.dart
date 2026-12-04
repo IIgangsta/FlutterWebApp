@@ -338,7 +338,17 @@ class WebViewerController extends GetxController {
 '.dataTables_paginate .pagination { display: flex !important; flex-wrap: wrap !important; justify-content: center !important; gap: 4px !important; margin: 8px 0 !important; }',
 '.dataTables_paginate .paginate_button a, .dataTables_paginate .page-link { padding: 4px 8px !important; font-size: 12px !important; min-width: 28px !important; height: 28px !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; }',
 '.dataTables_length, .dataTables_filter { width: 100% !important; text-align: left !important; margin-bottom: 6px !important; }',
-'.dataTables_filter input { width: 100% !important; height: 36px !important; margin-left: 0 !important; margin-top: 4px !important; }'
+'.dataTables_filter input { width: 100% !important; height: 36px !important; margin-left: 0 !important; margin-top: 4px !important; }',
+'.nd-lk-docs-box, .nd-hidden-docs { display: none !important; height: 0 !important; margin: 0 !important; padding: 0 !important; }',
+'main h1, main h2, main h3, main h4, .v-main h1, .v-main h2, .v-main h3 { font-size: 15px !important; line-height: 1.25 !important; margin: 4px 0 6px 0 !important; }',
+'main select, main .form-control, .v-main select { height: 34px !important; min-height: 34px !important; max-height: 34px !important; padding: 2px 8px !important; margin: 0 0 3px 0 !important; font-size: 12.5px !important; }',
+'.nd-filter-btns-3 { display: grid !important; grid-template-columns: 1fr 1.2fr 0.9fr !important; gap: 6px !important; width: 100% !important; margin: 6px 0 !important; }',
+'.nd-filter-btns-3 > a, .nd-filter-btns-3 > button, .nd-filter-btns-3 > input { width: 100% !important; min-width: 0 !important; max-width: 100% !important; height: 38px !important; min-height: 38px !important; max-height: 38px !important; padding: 0 4px !important; margin: 0 !important; font-size: 11px !important; line-height: 1.15 !important; white-space: normal !important; text-align: center !important; }',
+'.dataTables_wrapper { width: 100% !important; max-width: 100% !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch !important; }',
+'.dataTables_scroll, .dataTables_scrollHead, .dataTables_scrollBody { overflow: visible !important; width: max-content !important; min-width: 100% !important; }',
+'.dataTables_paginate { width: 100% !important; display: flex !important; justify-content: center !important; padding: 6px 0 !important; }',
+'.dataTables_paginate .pagination { display: flex !important; flex-wrap: nowrap !important; align-items: center !important; justify-content: center !important; gap: 3px !important; margin: 0 !important; }',
+'.dataTables_paginate .paginate_button a, .dataTables_paginate .page-link { min-width: 26px !important; width: auto !important; height: 28px !important; padding: 0 7px !important; font-size: 12px !important; }'
     ].join('\n');
 document.head.appendChild(style);
 }
@@ -1160,6 +1170,51 @@ p = p.parentElement;
       var pRow = findCommonAncestor(btnExcel, btnAddProg);
       if (pRow && !isRootOrUnsafe(pRow)) pRow.classList.add('nd-prog-btns-row');
     }
+
+        // v60: Скрытие всех блоков с инструкциями .docx, пустоты под шапкой, фикс 3 кнопок фильтра и пагинации
+    document.querySelectorAll('a').forEach(function(a) {
+      var t = (a.textContent || '').trim();
+      if (t.indexOf('.docx') !== -1 || t.indexOf('Инструкция по') !== -1 || t.indexOf('Подача заявления на дополнительное') !== -1 || t.indexOf('Описание раздела') !== -1) {
+        var box = a.parentElement;
+        while (box && box.parentElement && !isRootOrUnsafe(box.parentElement) && !box.parentElement.querySelector('table, .nd-breadcrumb-row, .nd-grid-3') && box.parentElement.offsetHeight < 500) {
+          box = box.parentElement;
+        }
+        if (box && !isRootOrUnsafe(box)) box.classList.add('nd-hidden-docs');
+      }
+    });
+    var hdr60 = document.querySelector('.nd-header-root') || document.querySelector('header');
+    var crumb60 = document.querySelector('.nd-breadcrumb-row') || document.querySelector('main h1, main h2, main h3');
+    if (hdr60 && crumb60) {
+      var hb60 = hdr60.getBoundingClientRect().bottom;
+      var ct60 = crumb60.getBoundingClientRect().top;
+      if (ct60 - hb60 > 20) {
+        document.querySelectorAll('div, section').forEach(function(el) {
+          if (el === hdr60 || hdr60.contains(el) || el.contains(hdr60)) return;
+          if (el === crumb60 || crumb60.contains(el) || el.contains(crumb60)) return;
+          var r = el.getBoundingClientRect();
+          if (r.height > 15 && r.top >= hb60 - 5 && r.bottom <= ct60 + 5 && (el.innerText || '').trim() === '') {
+            el.style.setProperty('display', 'none', 'important');
+          }
+        });
+      }
+    }
+    var bFilt = null, bReset = null;
+    document.querySelectorAll('a, button, input[type="submit"], input[type="button"]').forEach(function(b) {
+      var t = (b.value || b.textContent || '').replace(/\s+/g, ' ').trim();
+      if (t === 'Фильтровать') bFilt = b;
+      if (t.indexOf('Сброс') !== -1) bReset = b;
+    });
+    if (bFilt && bReset) {
+      var fRow = findCommonAncestor(bFilt, bReset);
+      if (fRow && !isRootOrUnsafe(fRow) && fRow.children.length >= 2 && fRow.children.length <= 4) {
+        fRow.classList.add('nd-filter-btns-3');
+      }
+    }
+    document.querySelectorAll('.dataTables_paginate a, .dataTables_paginate button, .page-link').forEach(function(pBtn) {
+      var pt = (pBtn.textContent || '').trim();
+      if (pt.indexOf('Предыдущ') !== -1) pBtn.textContent = '‹';
+      if (pt.indexOf('Следующ') !== -1) pBtn.textContent = '›';
+    });
 
     // 10. Подвал
 var elCopy = null;
