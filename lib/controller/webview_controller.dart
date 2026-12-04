@@ -367,7 +367,11 @@ class WebViewerController extends GetxController {
 '.nd-lk-tiles-parent .nd-grid-3 > div > a, .nd-lk-tiles-parent .nd-grid-3 > a, .account-menu > div > a, .account-menu > a { width: 100% !important; height: 100% !important; min-height: 98px !important; background: #ffffff !important; border: 1px solid #dbe4ee !important; border-radius: 10px !important; padding: 12px 4px !important; margin: 0 !important; display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; text-align: center !important; box-shadow: 0 1px 3px rgba(0,0,0,0.04) !important; }',
 '.nd-grid-3::before, .nd-grid-3::after, .nd-grid-3 *::before, .nd-grid-3 *::after, .account-menu::before, .account-menu::after, .account-menu *::before, .account-menu *::after { display: none !important; content: none !important; background: none !important; }',
 '.nd-grid-3 > *, .account-menu > * { position: relative !important; overflow: hidden !important; background: #ffffff !important; border: 1px solid #dbe4ee !important; border-radius: 12px !important; box-shadow: 0 1px 3px rgba(0,0,0,0.04) !important; }',
-'.nd-grid-3 > * > a, .account-menu > * > a { border: none !important; box-shadow: none !important; background: transparent !important; }'
+'.nd-grid-3 > * > a, .account-menu > * > a { border: none !important; box-shadow: none !important; background: transparent !important; }',
+'.nd-grid-3 > *, .account-menu > * { min-height: 78px !important; height: auto !important; padding: 10px 4px !important; justify-content: center !important; gap: 6px !important; }',
+'.nd-grid-3 > * > a, .account-menu > * > a { min-height: 76px !important; height: auto !important; padding: 8px 4px !important; display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; gap: 6px !important; }',
+'.nd-grid-3 img, .nd-grid-3 svg, .account-menu img, .account-menu svg { margin: 0 0 4px 0 !important; width: 22px !important; height: 22px !important; max-width: 22px !important; max-height: 22px !important; }',
+'.nd-grid-3 p, .nd-grid-3 span, .nd-grid-3 div, .account-menu p, .account-menu span, .account-menu div { margin: 0 !important; padding: 0 !important; line-height: 1.15 !important; }'
     ].join('\n');
 document.head.appendChild(style);
 }
