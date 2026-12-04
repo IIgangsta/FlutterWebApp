@@ -418,7 +418,38 @@ class WebViewerController extends GetxController {
 '#loginForm .modal-header * { white-space: nowrap !important; font-size: 20px !important; margin: 0 auto !important; text-align: center !important; }',
 '#loginForm button.close, #loginForm .close { position: absolute !important; top: 8px !important; right: 12px !important; width: 32px !important; height: 32px !important; font-size: 28px !important; line-height: 1 !important; color: #333 !important; opacity: 1 !important; z-index: 50 !important; display: flex !important; align-items: center !important; justify-content: center !important; }',
 '#loginForm .modal-body, #loginForm .modal-footer { width: 100% !important; padding: 14px 0 0 0 !important; margin: 0 !important; display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; }',
-'#loginForm a, #loginForm .btn, #loginForm button:not(.close) { margin: 0 auto !important; float: none !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; height: 42px !important; padding: 0 24px !important; white-space: nowrap !important; }'
+'#loginForm a, #loginForm .btn, #loginForm button:not(.close) { margin: 0 auto !important; float: none !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; height: 42px !important; padding: 0 24px !important; white-space: nowrap !important; }',
+'header.header { display: block !important; position: relative !important; height: auto !important; min-height: 44px !important; max-height: none !important; padding: 6px 10px !important; margin: 0 0 6px 0 !important; background: #ffffff !important; overflow: visible !important; }',
+'.header__content, .header__submenu { display: none !important; height: 0 !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; }',
+'.header__top { display: flex !important; align-items: center !important; justify-content: space-between !important; width: 100% !important; min-height: 32px !important; height: auto !important; padding: 0 !important; margin: 0 !important; position: relative !important; }',
+'.header__burger, .menu-btn { position: static !important; transform: none !important; width: 34px !important; height: 34px !important; flex-shrink: 0 !important; }',
+'.header__menu { width: 100% !important; padding: 8px 0 4px 0 !important; margin: 0 !important; }',
+'.account-dropdown__menu, .dropdown-menu { width: 100% !important; max-width: 100% !important; margin-top: 8px !important; padding: 6px !important; box-sizing: border-box !important; }',
+'.account-dropdown__link { display: flex !important; align-items: center !important; justify-content: flex-start !important; gap: 10px !important; padding: 8px 10px !important; font-size: 13px !important; text-align: left !important; }',
+'.account-dropdown__icon { position: static !important; width: 18px !important; height: 18px !important; min-width: 18px !important; max-width: 18px !important; max-height: 18px !important; margin: 0 !important; flex-shrink: 0 !important; }',
+'#loginForm { position: fixed !important; top: 56px !important; left: 0 !important; right: 0 !important; width: 100vw !important; max-width: 100vw !important; margin: 0 !important; padding: 0 12px !important; z-index: 9999 !important; transform: none !important; background: transparent !important; }',
+'#loginForm.hide:not(.in) { display: none !important; }',
+'#loginForm.in { display: block !important; }',
+'#loginForm .modal-header { position: relative !important; width: 100% !important; padding: 12px 36px 10px 36px !important; background: #ffffff !important; border-radius: 12px 12px 0 0 !important; border-bottom: 1px solid #e5e7eb !important; display: flex !important; align-items: center !important; justify-content: center !important; box-sizing: border-box !important; }',
+'#loginForm .modal-header h3 { white-space: nowrap !important; font-size: 19px !important; line-height: 1.2 !important; margin: 0 auto !important; text-align: center !important; }',
+'#loginForm .modal-header .close { position: absolute !important; top: 8px !important; right: 12px !important; width: 32px !important; height: 32px !important; font-size: 26px !important; line-height: 1 !important; color: #333 !important; opacity: 1 !important; display: flex !important; align-items: center !important; justify-content: center !important; margin: 0 !important; padding: 0 !important; }',
+'#loginForm .modal-body { width: 100% !important; padding: 16px !important; background: #ffffff !important; border-radius: 0 0 12px 12px !important; box-shadow: 0 8px 24px rgba(0,0,0,0.18) !important; box-sizing: border-box !important; display: flex !important; justify-content: center !important; }',
+'#loginForm .modal-body .row-fluid, #loginForm .modal-body .span12 { width: 100% !important; margin: 0 !important; display: flex !important; justify-content: center !important; }',
+'#loginForm .modal-body .btn { margin: 0 auto !important; float: none !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; height: 42px !important; padding: 0 24px !important; white-space: nowrap !important; }',
+'.accordion-group { margin-bottom: 5px !important; border-radius: 8px !important; border: 1px solid #e2e8f0 !important; background: #ffffff !important; overflow: hidden !important; }',
+'.accordion-heading { min-height: 36px !important; height: auto !important; padding: 0 !important; margin: 0 !important; }',
+'.accordion-heading .accordion-toggle { display: flex !important; align-items: center !important; justify-content: space-between !important; min-height: 36px !important; padding: 7px 12px !important; font-size: 13px !important; line-height: 1.2 !important; }',
+'.accordion-inner { padding: 8px 10px !important; }',
+'.accordion-inner .row-fluid { display: flex !important; flex-direction: column !important; width: 100% !important; margin: 0 !important; padding: 5px 0 !important; border-bottom: 1px solid #f1f5f9 !important; }',
+'.accordion-inner .row-fluid > [class*="span"] { float: none !important; width: 100% !important; max-width: 100% !important; min-height: 0 !important; margin-left: 0 !important; margin-right: 0 !important; padding: 0 !important; text-align: left !important; }',
+'.accordion-inner .row-fluid > [class*="span"]:first-child { font-size: 11.5px !important; color: #64748b !important; margin-bottom: 2px !important; line-height: 1.2 !important; }',
+'.accordion-inner .row-fluid > [class*="span"]:last-child { font-size: 12.5px !important; color: #1e293b !important; line-height: 1.28 !important; white-space: normal !important; overflow-wrap: anywhere !important; }',
+'.accordion-inner .row-fluid.nd-inline-span-row { flex-direction: row !important; align-items: baseline !important; gap: 6px !important; }',
+'.accordion-inner .row-fluid.nd-inline-span-row > [class*="span"] { width: auto !important; margin-bottom: 0 !important; }',
+'.detail-view.table, .detail-view.table tbody { display: block !important; width: 100% !important; }',
+'.detail-view.table tr { display: flex !important; flex-direction: column !important; width: 100% !important; padding: 5px 0 !important; border-bottom: 1px solid #f1f5f9 !important; }',
+'.detail-view.table th { width: 100% !important; max-width: 100% !important; font-size: 11.5px !important; color: #64748b !important; text-align: left !important; padding: 0 0 2px 0 !important; border: none !important; background: transparent !important; }',
+'.detail-view.table td { width: 100% !important; max-width: 100% !important; font-size: 12.5px !important; color: #1e293b !important; text-align: left !important; padding: 0 !important; border: none !important; background: transparent !important; white-space: normal !important; overflow-wrap: anywhere !important; }'
     ].join('\n');
 document.head.appendChild(style);
 }
@@ -1597,6 +1628,22 @@ p = p.parentElement;
           }
         }
       }
+    }
+
+        // v74: Короткие поля внутри .accordion-inner .row-fluid (например, Код ОО: 340059) ставим в 1 строку
+    document.querySelectorAll('.accordion-inner .row-fluid').forEach(function(rf) {
+      var spans = rf.querySelectorAll(':scope > [class*="span"]');
+      if (spans.length === 2) {
+        var vTxt = (spans[1].textContent || '').replace(/\s+/g, ' ').trim();
+        if (vTxt.length > 0 && vTxt.length <= 24 && !spans[1].querySelector('img')) {
+          rf.classList.add('nd-inline-span-row');
+        }
+      }
+    });
+    // Переносим #loginForm в document.body, чтобы правила шапки никогда не перекрывали модальное окно входа
+    var lf74 = document.getElementById('loginForm');
+    if (lf74 && lf74.parentElement !== document.body) {
+      document.body.appendChild(lf74);
     }
 
     // 10. Подвал
