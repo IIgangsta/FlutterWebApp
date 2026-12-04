@@ -174,8 +174,8 @@ class WebViewerController extends GetxController {
   }
   meta.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes');
 
-  var styleId = 'navigator-do-mobile-fix-v46';
-  for (var v = 4; v <= 45; v++) {
+  var styleId = 'navigator-do-mobile-fix-v50';
+  for (var v = 4; v <= 49; v++) {
     var old = document.getElementById('navigator-do-mobile-fix-v' + v);
     if (old) old.remove();
   }
@@ -300,7 +300,19 @@ class WebViewerController extends GetxController {
 '.nd-mobile-nav-list { display: flex !important; flex-direction: column !important; align-items: stretch !important; width: 100% !important; gap: 6px !important; padding: 8px 4px !important; margin: 0 !important; }',
 '.nd-mobile-nav-list > a, .nd-mobile-nav-list > div, .nd-mobile-nav-list > li { display: block !important; width: 100% !important; text-align: left !important; padding: 8px 12px !important; margin: 0 !important; font-size: 15px !important; border-bottom: 1px solid #eef2f6 !important; }',
 '.nd-mobile-login-menu { display: flex !important; flex-direction: column !important; align-items: stretch !important; width: 100% !important; gap: 6px !important; margin-bottom: 8px !important; }',
-'.nd-mobile-login-menu > * { width: 100% !important; max-width: 100% !important; margin: 0 !important; text-align: center !important; justify-content: center !important; }'
+'.nd-mobile-login-menu > * { width: 100% !important; max-width: 100% !important; margin: 0 !important; text-align: center !important; justify-content: center !important; }',
+'.nd-header-fixed { height: 38px !important; min-height: 38px !important; max-height: 38px !important; padding: 0 !important; margin: 0 !important; align-items: center !important; }',
+'.nd-header-root, header, nav, .navbar { height: auto !important; min-height: 0 !important; max-height: none !important; padding: 4px 10px !important; margin: 0 !important; }',
+'.nd-header-root > div:not(.nd-header-fixed):not(.nd-mobile-nav-list):not(.in):not(.show) { min-height: 0 !important; height: auto !important; padding-top: 0 !important; padding-bottom: 0 !important; }',
+'.navbar-collapse:not(.in):not(.show) { display: none !important; height: 0 !important; min-height: 0 !important; }',
+'#loginForm .modal-dialog { margin: 56px auto 0 auto !important; width: calc(100vw - 24px) !important; max-width: calc(100vw - 24px) !important; transform: none !important; }',
+'#loginForm .modal-content { position: relative !important; height: auto !important; min-height: 0 !important; padding: 16px 16px 20px 16px !important; border-radius: 12px !important; display: flex !important; flex-direction: column !important; align-items: center !important; }',
+'#loginForm .modal-header { width: 100% !important; padding: 2px 32px 10px 32px !important; display: flex !important; align-items: center !important; justify-content: center !important; border-bottom: 1px solid #e5e7eb !important; position: static !important; }',
+'#loginForm .modal-header h1, #loginForm .modal-header h2, #loginForm .modal-header h3, #loginForm .modal-header h4, #loginForm .modal-header .modal-title { white-space: nowrap !important; font-size: 20px !important; line-height: 1.2 !important; margin: 0 auto !important; text-align: center !important; }',
+'#loginForm button.close, #loginForm .close { position: absolute !important; top: 8px !important; right: 12px !important; width: 34px !important; height: 34px !important; font-size: 28px !important; line-height: 1 !important; color: #333 !important; opacity: 0.85 !important; display: flex !important; align-items: center !important; justify-content: center !important; padding: 0 !important; margin: 0 !important; z-index: 30 !important; }',
+'#loginForm .modal-body, #loginForm .modal-footer { width: 100% !important; padding: 14px 0 0 0 !important; margin: 0 !important; display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; border: none !important; position: static !important; }',
+'#loginForm .modal-body > *, #loginForm .modal-footer > * { width: 100% !important; display: flex !important; justify-content: center !important; align-items: center !important; margin-left: auto !important; margin-right: auto !important; text-align: center !important; }',
+'#loginForm a, #loginForm .btn, #loginForm button:not(.close) { margin: 0 auto !important; float: none !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; white-space: nowrap !important; height: 42px !important; padding: 0 24px !important; font-size: 15px !important; }'
     ].join('\n');
 document.head.appendChild(style);
 }
@@ -1036,6 +1048,27 @@ p = p.parentElement;
         el.parentElement.classList.add('nd-mobile-login-menu');
       }
     });
+
+        // v50: Скрытие поиска и пустого отступа на странице /Account/Login
+    if (document.querySelector('.nd-oo-login-card') || window.location.href.toLowerCase().indexOf('login') !== -1) {
+      document.querySelectorAll('.nd-search-hero-box').forEach(function(sb) {
+        sb.style.setProperty('display', 'none', 'important');
+      });
+      var hdr50 = document.querySelector('.nd-header-root') || document.querySelector('header');
+      var card50 = document.querySelector('.nd-oo-login-card');
+      if (hdr50 && card50) {
+        var hb50 = hdr50.getBoundingClientRect().bottom;
+        var ct50 = card50.getBoundingClientRect().top;
+        document.querySelectorAll('div, section').forEach(function(el) {
+          if (el === hdr50 || hdr50.contains(el) || el.contains(hdr50)) return;
+          if (el === card50 || card50.contains(el) || el.contains(card50)) return;
+          var r = el.getBoundingClientRect();
+          if (r.height > 15 && r.top >= hb50 - 5 && r.bottom <= ct50 + 5 && (el.innerText || '').trim() === '') {
+            el.style.setProperty('display', 'none', 'important');
+          }
+        });
+      }
+    }
 
     // 10. Подвал
 var elCopy = null;
