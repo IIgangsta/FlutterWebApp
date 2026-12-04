@@ -394,7 +394,19 @@ class WebViewerController extends GetxController {
 '.nd-acc-head-compact button, .nd-acc-head-compact .btn, .nd-acc-head-compact i, .nd-acc-head-compact svg { width: 22px !important; height: 22px !important; min-width: 22px !important; min-height: 22px !important; max-width: 22px !important; max-height: 22px !important; padding: 0 !important; }',
 '.nd-prof-page-fix, .nd-prof-page-fix * { max-width: 100% !important; box-sizing: border-box !important; }',
 '.nd-prof-btn-row { display: flex !important; flex-direction: row !important; align-items: center !important; justify-content: space-between !important; gap: 8px !important; width: 100% !important; max-width: 100% !important; margin: 4px 0 8px 0 !important; padding: 0 !important; }',
-'.nd-prof-btn-row > * { flex: 1 1 0 !important; width: 48% !important; max-width: 48% !important; min-width: 0 !important; height: 32px !important; min-height: 32px !important; max-height: 32px !important; margin: 0 !important; padding: 0 6px !important; font-size: 12px !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; border-radius: 6px !important; }'
+'.nd-prof-btn-row > * { flex: 1 1 0 !important; width: 48% !important; max-width: 48% !important; min-width: 0 !important; height: 32px !important; min-height: 32px !important; max-height: 32px !important; margin: 0 !important; padding: 0 6px !important; font-size: 12px !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; border-radius: 6px !important; }',
+'header, .header, .nd-header-root { height: 48px !important; min-height: 48px !important; max-height: 48px !important; padding: 4px 10px !important; margin: 0 0 6px 0 !important; overflow: visible !important; background: #ffffff !important; }',
+'#loginForm { position: fixed !important; top: 54px !important; left: 0 !important; right: 0 !important; width: 100vw !important; z-index: 2500 !important; margin: 0 !important; transform: none !important; }',
+'#loginForm .modal-dialog, #loginForm .nd-lk-modal-card { position: relative !important; top: 0 !important; margin: 0 auto !important; transform: none !important; width: calc(100vw - 24px) !important; max-width: calc(100vw - 24px) !important; padding: 14px 16px 18px 16px !important; height: auto !important; min-height: 0 !important; }',
+'#loginForm .modal-body, #loginForm .modal-footer { padding: 12px 0 0 0 !important; margin: 0 !important; display: flex !important; justify-content: center !important; align-items: center !important; }',
+'#loginForm .modal-body > *, #loginForm .modal-footer > * { display: flex !important; justify-content: center !important; width: 100% !important; margin: 0 auto !important; }',
+'#loginForm a, #loginForm .btn, #loginForm button:not(.close) { margin: 0 auto !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; height: 40px !important; padding: 0 22px !important; }',
+'.nd-prof-tbl-block, .nd-prof-tbl-block tbody { display: block !important; width: 100% !important; max-width: 100% !important; }',
+'.nd-prof-tr-inline { display: flex !important; flex-direction: row !important; align-items: baseline !important; gap: 6px !important; width: 100% !important; padding: 4px 0 !important; border-bottom: 1px solid #f1f5f9 !important; }',
+'.nd-prof-tr-inline > * { display: inline-block !important; width: auto !important; max-width: none !important; margin: 0 !important; padding: 0 !important; font-size: 12.5px !important; white-space: nowrap !important; }',
+'.nd-prof-tr-stack { display: block !important; width: 100% !important; max-width: 100% !important; padding: 5px 0 !important; border-bottom: 1px solid #f1f5f9 !important; }',
+'.nd-prof-tr-stack > *:first-child { display: block !important; width: 100% !important; max-width: 100% !important; margin: 0 0 3px 0 !important; padding: 0 !important; font-size: 12px !important; color: #64748b !important; white-space: nowrap !important; text-align: left !important; }',
+'.nd-prof-tr-stack > *:last-child, .nd-prof-tr-stack > *:last-child * { display: block !important; width: 100% !important; max-width: 100% !important; margin: 0 !important; padding: 0 !important; font-size: 12.5px !important; line-height: 1.3 !important; color: #1e293b !important; text-align: left !important; white-space: normal !important; overflow-wrap: anywhere !important; }'
     ].join('\n');
 document.head.appendChild(style);
 }
@@ -1486,6 +1498,26 @@ p = p.parentElement;
         }
       });
     }
+
+        // v71: Жёсткий перехват ячеек Профиля (Код ОО в строку, длинные поля на 100% ширины) и возврат модалки #loginForm
+    document.querySelectorAll('td, th, div, span, dt').forEach(function(cell) {
+      if (cell.closest('header') || cell.closest('nav') || cell.closest('.dataTables_wrapper')) return;
+      var t = (cell.textContent || '').replace(/\s+/g, ' ').trim();
+      if (t.length > 2 && t.length < 85 && t.slice(-1) === ':' && cell.children.length === 0) {
+        var row = cell.parentElement;
+        if (row && row.children.length === 2) {
+          var valCell = row.children[1];
+          var vt = (valCell.textContent || '').replace(/\s+/g, ' ').trim();
+          var tbl = row.closest('table');
+          if (tbl) tbl.classList.add('nd-prof-tbl-block');
+          if (vt.length > 0 && vt.length <= 24 && !valCell.querySelector('img')) {
+            row.classList.add('nd-prof-tr-inline');
+          } else {
+            row.classList.add('nd-prof-tr-stack');
+          }
+        }
+      }
+    });
 
     // 10. Подвал
 var elCopy = null;
