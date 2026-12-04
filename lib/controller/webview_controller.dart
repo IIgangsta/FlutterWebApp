@@ -440,16 +440,21 @@ class WebViewerController extends GetxController {
 '.accordion-heading { min-height: 36px !important; height: auto !important; padding: 0 !important; margin: 0 !important; }',
 '.accordion-heading .accordion-toggle { display: flex !important; align-items: center !important; justify-content: space-between !important; min-height: 36px !important; padding: 7px 12px !important; font-size: 13px !important; line-height: 1.2 !important; }',
 '.accordion-inner { padding: 8px 10px !important; }',
-'.accordion-inner .row-fluid { display: flex !important; flex-direction: column !important; width: 100% !important; margin: 0 !important; padding: 5px 0 !important; border-bottom: 1px solid #f1f5f9 !important; }',
-'.accordion-inner .row-fluid > [class*="span"] { float: none !important; width: 100% !important; max-width: 100% !important; min-height: 0 !important; margin-left: 0 !important; margin-right: 0 !important; padding: 0 !important; text-align: left !important; }',
-'.accordion-inner .row-fluid > [class*="span"]:first-child { font-size: 11.5px !important; color: #64748b !important; margin-bottom: 2px !important; line-height: 1.2 !important; }',
-'.accordion-inner .row-fluid > [class*="span"]:last-child { font-size: 12.5px !important; color: #1e293b !important; line-height: 1.28 !important; white-space: normal !important; overflow-wrap: anywhere !important; }',
-'.accordion-inner .row-fluid.nd-inline-span-row { flex-direction: row !important; align-items: baseline !important; gap: 6px !important; }',
-'.accordion-inner .row-fluid.nd-inline-span-row > [class*="span"] { width: auto !important; margin-bottom: 0 !important; }',
+'main .row-fluid, .content .row-fluid, .block-white .row-fluid, .accordion-inner .row-fluid { display: flex !important; flex-direction: column !important; width: 100% !important; margin: 0 !important; padding: 5px 0 !important; border-bottom: 1px solid #f1f5f9 !important; }',
+'main .row-fluid, .content .row-fluid, .block-white .row-fluid, .accordion-inner .row-fluid > [class*="span"] { float: none !important; width: 100% !important; max-width: 100% !important; min-height: 0 !important; margin-left: 0 !important; margin-right: 0 !important; padding: 0 !important; text-align: left !important; }',
+'main .row-fluid, .content .row-fluid, .block-white .row-fluid, .accordion-inner .row-fluid > [class*="span"]:first-child { font-size: 11.5px !important; color: #64748b !important; margin-bottom: 2px !important; line-height: 1.2 !important; }',
+'main .row-fluid, .content .row-fluid, .block-white .row-fluid, .accordion-inner .row-fluid > [class*="span"]:last-child { font-size: 12.5px !important; color: #1e293b !important; line-height: 1.28 !important; white-space: normal !important; overflow-wrap: anywhere !important; }',
+'main .row-fluid, .content .row-fluid, .block-white .row-fluid, .accordion-inner .row-fluid.nd-inline-span-row { flex-direction: row !important; align-items: baseline !important; gap: 6px !important; }',
+'main .row-fluid, .content .row-fluid, .block-white .row-fluid, .accordion-inner .row-fluid.nd-inline-span-row > [class*="span"] { width: auto !important; margin-bottom: 0 !important; }',
 '.detail-view.table, .detail-view.table tbody { display: block !important; width: 100% !important; }',
 '.detail-view.table tr { display: flex !important; flex-direction: column !important; width: 100% !important; padding: 5px 0 !important; border-bottom: 1px solid #f1f5f9 !important; }',
 '.detail-view.table th { width: 100% !important; max-width: 100% !important; font-size: 11.5px !important; color: #64748b !important; text-align: left !important; padding: 0 0 2px 0 !important; border: none !important; background: transparent !important; }',
-'.detail-view.table td { width: 100% !important; max-width: 100% !important; font-size: 12.5px !important; color: #1e293b !important; text-align: left !important; padding: 0 !important; border: none !important; background: transparent !important; white-space: normal !important; overflow-wrap: anywhere !important; }'
+'.detail-view.table td { width: 100% !important; max-width: 100% !important; font-size: 12.5px !important; color: #1e293b !important; text-align: left !important; padding: 0 !important; border: none !important; background: transparent !important; white-space: normal !important; overflow-wrap: anywhere !important; }',
+'#loginForm, #loginForm.in { position: fixed !important; top: 64px !important; bottom: auto !important; left: 0 !important; right: 0 !important; width: 100vw !important; z-index: 99999 !important; margin: 0 !important; padding: 0 12px !important; }',
+'#loginForm .modal-body { padding: 12px 16px 16px 16px !important; box-shadow: none !important; }',
+'#loginForm .modal-body > div { box-shadow: none !important; border: none !important; background: transparent !important; padding: 0 !important; margin: 0 !important; }',
+'main .row-fluid.nd-inline-span-row, .content .row-fluid.nd-inline-span-row, .block-white .row-fluid.nd-inline-span-row { display: flex !important; flex-direction: row !important; align-items: baseline !important; gap: 6px !important; }',
+'main .row-fluid.nd-inline-span-row > [class*="span"], .content .row-fluid.nd-inline-span-row > [class*="span"], .block-white .row-fluid.nd-inline-span-row > [class*="span"] { width: auto !important; flex: 0 0 auto !important; margin: 0 !important; }'
     ].join('\n');
 document.head.appendChild(style);
 }
@@ -1630,8 +1635,8 @@ p = p.parentElement;
       }
     }
 
-        // v74: Короткие поля внутри .accordion-inner .row-fluid (например, Код ОО: 340059) ставим в 1 строку
-    document.querySelectorAll('.accordion-inner .row-fluid').forEach(function(rf) {
+        // v74: Короткие поля внутри main .row-fluid, .content .row-fluid, .block-white .row-fluid, .accordion-inner .row-fluid (например, Код ОО: 340059) ставим в 1 строку
+    document.querySelectorAll('main .row-fluid, .content .row-fluid, .block-white .row-fluid, .accordion-inner .row-fluid').forEach(function(rf) {
       var spans = rf.querySelectorAll(':scope > [class*="span"]');
       if (spans.length === 2) {
         var vTxt = (spans[1].textContent || '').replace(/\s+/g, ' ').trim();
@@ -1642,9 +1647,21 @@ p = p.parentElement;
     });
     // Переносим #loginForm в document.body, чтобы правила шапки никогда не перекрывали модальное окно входа
     var lf74 = document.getElementById('loginForm');
-    if (lf74 && lf74.parentElement !== document.body) {
-      document.body.appendChild(lf74);
-    }
+    if (lf74) { lf74.style.setProperty('position', 'fixed', 'important'); lf74.style.setProperty('top', '64px', 'important'); lf74.style.setProperty('bottom', 'auto', 'important'); lf74.style.setProperty('left', '0px', 'important'); lf74.style.setProperty('right', '0px', 'important'); lf74.style.setProperty('z-index', '99999', 'important'); }
+
+        // v75: Поиск всех .row-fluid с 2 колонками span* по всей странице Профиля
+    document.querySelectorAll('.row-fluid').forEach(function(rf) {
+      if (rf.closest('header') || rf.closest('nav') || rf.closest('#loginForm')) return;
+      var spans = Array.prototype.filter.call(rf.children, function(c) {
+        return c.className && String(c.className).indexOf('span') !== -1;
+      });
+      if (spans.length === 2) {
+        var vTxt = (spans[1].textContent || '').replace(/\s+/g, ' ').trim();
+        if (vTxt.length > 0 && vTxt.length <= 24 && !spans[1].querySelector('img')) {
+          rf.classList.add('nd-inline-span-row');
+        }
+      }
+    });
 
     // 10. Подвал
 var elCopy = null;
