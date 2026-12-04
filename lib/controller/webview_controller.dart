@@ -364,7 +364,10 @@ class WebViewerController extends GetxController {
 '.nd-group-btns-3 > a, .nd-group-btns-3 > button { width: 100% !important; min-width: 0 !important; max-width: 100% !important; height: 38px !important; min-height: 38px !important; max-height: 38px !important; padding: 0 4px !important; margin: 0 !important; font-size: 11.5px !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; text-align: center !important; }',
 '.nd-lk-tiles-parent, .account-menu { background: transparent !important; box-shadow: none !important; border: none !important; padding: 0 !important; }',
 '.nd-lk-tiles-parent .nd-grid-3 > div, .account-menu > div { background: transparent !important; border: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; }',
-'.nd-lk-tiles-parent .nd-grid-3 > div > a, .nd-lk-tiles-parent .nd-grid-3 > a, .account-menu > div > a, .account-menu > a { width: 100% !important; height: 100% !important; min-height: 98px !important; background: #ffffff !important; border: 1px solid #dbe4ee !important; border-radius: 10px !important; padding: 12px 4px !important; margin: 0 !important; display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; text-align: center !important; box-shadow: 0 1px 3px rgba(0,0,0,0.04) !important; }'
+'.nd-lk-tiles-parent .nd-grid-3 > div > a, .nd-lk-tiles-parent .nd-grid-3 > a, .account-menu > div > a, .account-menu > a { width: 100% !important; height: 100% !important; min-height: 98px !important; background: #ffffff !important; border: 1px solid #dbe4ee !important; border-radius: 10px !important; padding: 12px 4px !important; margin: 0 !important; display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; text-align: center !important; box-shadow: 0 1px 3px rgba(0,0,0,0.04) !important; }',
+'.nd-grid-3::before, .nd-grid-3::after, .nd-grid-3 *::before, .nd-grid-3 *::after, .account-menu::before, .account-menu::after, .account-menu *::before, .account-menu *::after { display: none !important; content: none !important; background: none !important; }',
+'.nd-grid-3 > *, .account-menu > * { position: relative !important; overflow: hidden !important; background: #ffffff !important; border: 1px solid #dbe4ee !important; border-radius: 12px !important; box-shadow: 0 1px 3px rgba(0,0,0,0.04) !important; }',
+'.nd-grid-3 > * > a, .account-menu > * > a { border: none !important; box-shadow: none !important; background: transparent !important; }'
     ].join('\n');
 document.head.appendChild(style);
 }
@@ -1265,6 +1268,15 @@ p = p.parentElement;
           c2.classList.add('nd-profile-field-val');
         }
       }
+    });
+
+        // v67: Удаляем пустые элементы-разделители внутри сетки плиток Личного кабинета
+    document.querySelectorAll('.nd-grid-3, .account-menu').forEach(function(grid) {
+      Array.prototype.slice.call(grid.children).forEach(function(ch) {
+        if ((ch.textContent || '').trim() === '' && !ch.querySelector('img, svg, a')) {
+          ch.style.setProperty('display', 'none', 'important');
+        }
+      });
     });
 
     // 10. Подвал
