@@ -319,7 +319,13 @@ class WebViewerController extends GetxController {
 '.nd-lk-docs-box { width: 100% !important; max-width: 100% !important; margin: 6px 0 8px 0 !important; padding: 12px 14px !important; border-radius: 12px !important; }',
 '.nd-lk-docs-box a, .nd-lk-docs-box p, .nd-lk-docs-box div { font-size: 12px !important; line-height: 1.35 !important; word-break: break-word !important; overflow-wrap: break-word !important; white-space: normal !important; }',
 '.nd-grid-3 > * { justify-content: flex-start !important; padding-top: 16px !important; }',
-'header button, nav button, .nd-header-root button, .navbar-toggler, [class*="burger"], [class*="menu-btn"], [class*="hamburger"] { position: relative !important; z-index: 1050 !important; pointer-events: auto !important; cursor: pointer !important; }'
+'header button, nav button, .nd-header-root button, .navbar-toggler, [class*="burger"], [class*="menu-btn"], [class*="hamburger"] { position: relative !important; z-index: 1050 !important; pointer-events: auto !important; cursor: pointer !important; }',
+'.card-header, .v-expansion-panel-header, [data-toggle="collapse"] { display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 8px !important; padding-right: 12px !important; white-space: normal !important; line-height: 1.25 !important; }',
+'.nd-lk-docs-box.nd-docs-collapsed { max-height: 44px !important; overflow: hidden !important; position: relative !important; cursor: pointer !important; }',
+'.nd-docs-toggle-bar { display: flex !important; align-items: center !important; justify-content: space-between !important; width: 100% !important; font-weight: 600 !important; font-size: 13px !important; color: #0277bd !important; padding-bottom: 6px !important; cursor: pointer !important; }',
+'.nd-prog-btns-row { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; width: 100% !important; margin: 8px 0 !important; }',
+'.nd-prog-btns-row > a, .nd-prog-btns-row > button { width: 100% !important; height: 48px !important; min-height: 48px !important; max-height: 48px !important; padding: 4px 8px !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; text-align: center !important; font-size: 12px !important; line-height: 1.15 !important; }',
+'main button[type="submit"], .nd-page-fullwidth-wrap button { max-height: 46px !important; }'
     ].join('\n');
 document.head.appendChild(style);
 }
@@ -1113,6 +1119,33 @@ p = p.parentElement;
       document.querySelectorAll('.nd-search-hero-box').forEach(function(sb) {
         sb.style.setProperty('display', 'none', 'important');
       });
+    }
+
+        // v57: Компактный сворачиваемый блок инструкций .docx и выравнивание кнопок "Выгрузить в Excel / Добавить..."
+    document.querySelectorAll('.nd-lk-docs-box').forEach(function(box) {
+      if (box.dataset.ndDocsToggle === '1') return;
+      box.dataset.ndDocsToggle = '1';
+      if (box.offsetHeight > 110) {
+        box.classList.add('nd-docs-collapsed');
+        var bar = document.createElement('div');
+        bar.className = 'nd-docs-toggle-bar';
+        bar.innerHTML = '<span>Инструкции по работе с разделом (.docx)</span><span>▼</span>';
+        bar.onclick = function() {
+          var collapsed = box.classList.toggle('nd-docs-collapsed');
+          bar.lastChild.textContent = collapsed ? '▼' : '▲';
+        };
+        box.insertBefore(bar, box.firstChild);
+      }
+    });
+    var btnExcel = null, btnAddProg = null;
+    document.querySelectorAll('a, button').forEach(function(b) {
+      var t = (b.textContent || '').replace(/\s+/g, ' ').trim();
+      if (t.indexOf('Выгрузить в Excel') !== -1) btnExcel = b;
+      if (t.indexOf('Добавить краткосрочную программу') !== -1) btnAddProg = b;
+    });
+    if (btnExcel && btnAddProg) {
+      var pRow = findCommonAncestor(btnExcel, btnAddProg);
+      if (pRow && !isRootOrUnsafe(pRow)) pRow.classList.add('nd-prog-btns-row');
     }
 
     // 10. Подвал
