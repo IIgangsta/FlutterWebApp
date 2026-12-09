@@ -1744,14 +1744,77 @@ function adaptOrgProfilePage() {
 }
 
 adaptNavigatorLayout();
+function adaptProgramsListPage() {
+  var filterForm = document.getElementById('page_filter_form');
+  var ajaxDt = document.getElementById('ajax_dt');
+  if (!filterForm && !ajaxDt) return;
+
+  var styleId = 'nd-programs-list-fix-v76';
+  if (!document.getElementById(styleId)) {
+    var st = document.createElement('style');
+    st.id = styleId;
+    st.textContent = [
+      'body .nd-prog-section { padding-top: 6px !important; padding-bottom: 6px !important; margin-top: 0 !important; margin-bottom: 0 !important; min-height: 0 !important; }',
+      'body .nd-prog-section .breadcrumbs { margin: 0 0 6px 0 !important; padding: 0 !important; font-size: 12px !important; }',
+      'body .nd-prog-section h1 { font-size: 16px !important; line-height: 1.25 !important; margin: 4px 0 10px 0 !important; }',
+      'body #page_filter_form { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 6px !important; width: 100% !important; margin: 0 0 10px 0 !important; padding: 0 !important; }',
+      'body #page_filter_form .btn-group { display: block !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; margin: 0 !important; padding: 0 !important; float: none !important; }',
+      'body #page_filter_form .bootstrap-select, body #page_filter_form select, body #page_filter_form .dropdown-toggle { display: flex !important; align-items: center !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; height: 34px !important; min-height: 34px !important; padding: 4px 22px 4px 8px !important; margin: 0 !important; font-size: 11.5px !important; line-height: 1.2 !important; border-radius: 8px !important; }',
+      'body #page_filter_form .filter-option, body #page_filter_form .filter-option-inner, body #page_filter_form .filter-option-inner-inner { font-size: 11.5px !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; }',
+      'body #page_filter_form > button, body #page_filter_form > input[type="submit"], body #page_filter_form > .nd-prog-submit-wrap { grid-column: 1 / -1 !important; justify-self: start !important; margin: 2px 0 0 0 !important; height: 34px !important; min-height: 34px !important; padding: 0 18px !important; font-size: 13px !important; border-radius: 8px !important; }',
+      'body #autoLoadListContainer { margin-top: 6px !important; margin-bottom: 0 !important; padding-top: 0 !important; padding-bottom: 0 !important; min-height: 0 !important; }',
+      'body #autoLoadListContainer > br, body #autoLoadListContainer .loading-list-box, body #autoLoadListContainer .content-create-page > h1:empty, body #autoLoadListContainer .content-create-page > h4.page-header { display: none !important; height: 0 !important; margin: 0 !important; padding: 0 !important; }',
+      'body #autoLoadListContainer .content-create-page { padding: 0 !important; margin: 0 !important; min-height: 0 !important; background: transparent !important; }',
+      'body .dataTables_length { margin: 4px 0 6px 0 !important; font-size: 12.5px !important; }',
+      'body .dataTables_filter { width: 100% !important; max-width: 100% !important; float: none !important; text-align: left !important; margin: 4px 0 8px 0 !important; }',
+      'body .dataTables_filter label { display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; align-items: center !important; gap: 8px !important; width: 100% !important; margin: 0 !important; font-size: 13px !important; font-weight: 500 !important; white-space: nowrap !important; }',
+      'body .dataTables_filter input { flex: 1 1 auto !important; width: auto !important; min-width: 0 !important; height: 34px !important; min-height: 34px !important; margin: 0 !important; padding: 4px 10px !important; font-size: 14px !important; border-radius: 8px !important; }',
+      'body #ajax_dt thead tr:nth-child(2), body .dataTables_scrollHead thead tr:nth-child(2) { display: none !important; }',
+      'body .dataTables_wrapper { margin-bottom: 0 !important; padding-bottom: 4px !important; }',
+      'body .dataTables_info, body .dataTables_paginate { margin-top: 6px !important; margin-bottom: 4px !important; padding-bottom: 0 !important; font-size: 12px !important; }'
+    ].join('\n');
+    document.head.appendChild(st);
+  }
+
+  var anchorEl = filterForm || ajaxDt;
+  if (anchorEl) {
+    var sec = anchorEl.closest('section') || anchorEl.parentElement;
+    while (sec && !isRootOrUnsafe(sec) && !sec.querySelector('header, nav, footer, .nd-footer-root')) {
+      sec.classList.add('nd-prog-section');
+      sec.style.setProperty('padding-top', '4px', 'important');
+      sec.style.setProperty('padding-bottom', '4px', 'important');
+      sec.style.setProperty('margin-top', '0px', 'important');
+      sec.style.setProperty('margin-bottom', '0px', 'important');
+      sec.style.setProperty('min-height', '0px', 'important');
+      sec = sec.parentElement;
+    }
+  }
+
+  if (filterForm) {
+    Array.from(filterForm.children).forEach(function(ch) {
+      if (!ch.classList.contains('btn-group') && ch.querySelector('button, input[type="submit"]')) {
+        ch.classList.add('nd-prog-submit-wrap');
+      }
+    });
+  }
+
+  document.querySelectorAll('#ajax_dt thead tr, .dataTables_scrollHead thead tr, table.datatable thead tr').forEach(function(tr) {
+    if (tr.querySelector('input, select')) {
+      tr.style.setProperty('display', 'none', 'important');
+    }
+  });
+}
+
 adaptOrgProfilePage();
+adaptProgramsListPage();
+
 
 if (!window._ndObserverAttached) {
 window._ndObserverAttached = true;
 var timer = null;
 var observer = new MutationObserver(function() {
 clearTimeout(timer);
-timer = setTimeout(function() { adaptNavigatorLayout(); adaptOrgProfilePage(); }, 250);
+timer = setTimeout(function() { adaptNavigatorLayout(); adaptOrgProfilePage(); adaptProgramsListPage(); }, 250);
 });
 observer.observe(document.body, { childList: true, subtree: true });
 }
