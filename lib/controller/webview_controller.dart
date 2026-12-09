@@ -461,6 +461,10 @@ class WebViewerController extends GetxController {
 'header.header, header, .nd-header-root { position: relative !important; }',
 '.header__top, .nd-header-fixed { display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; align-items: center !important; justify-content: flex-start !important; width: 100% !important; padding-right: 44px !important; box-sizing: border-box !important; }',
 '.header__burger, .menu-btn, .header__top button, .nd-header-fixed button, .navbar-toggler { position: absolute !important; top: 8px !important; right: 10px !important; left: auto !important; bottom: auto !important; transform: none !important; margin: 0 !important; width: 34px !important; height: 34px !important; z-index: 1200 !important; }',
+'#loginForm, #loginForm.in { position: fixed !important; top: 64px !important; bottom: auto !important; left: 0 !important; right: 0 !important; width: 100vw !important; max-width: 100vw !important; z-index: 99999 !important; margin: 0 !important; padding: 0 12px !important; }',
+'.header__top, .nd-header-fixed { display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; align-items: center !important; justify-content: space-between !important; width: 100% !important; padding-right: 0 !important; position: relative !important; }',
+'.header__logo-link, .nd-header-title-wrap { order: 1 !important; position: static !important; transform: none !important; }',
+'.header__burger, .menu-btn, .navbar-toggler { order: 10 !important; position: static !important; top: auto !important; right: auto !important; left: auto !important; transform: none !important; margin-left: auto !important; width: 34px !important; height: 34px !important; flex-shrink: 0 !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; }',
 '#loginForm, #loginForm.in { position: fixed !important; top: 64px !important; bottom: auto !important; left: 0 !important; right: 0 !important; width: 100vw !important; max-width: 100vw !important; z-index: 99999 !important; margin: 0 !important; padding: 0 12px !important; }'
     ].join('\n');
 document.head.appendChild(style);
@@ -1708,6 +1712,47 @@ p = p.parentElement;
     if (lfClose77 && lfClose77.dataset.ndCloseBound !== '1') {
       lfClose77.dataset.ndCloseBound = '1';
       lfClose77.addEventListener('click', function(e) {
+        var lf = document.getElementById('loginForm');
+        if (lf) {
+          e.preventDefault();
+          lf.classList.remove('in');
+          lf.classList.add('hide');
+          lf.style.setProperty('display', 'none', 'important');
+        }
+      }, true);
+    }
+
+        // v78: Выносим #loginForm в document.body прямо в момент клика по "Войти", чтобы выйти из скрытого .header__content
+    document.querySelectorAll('a, button').forEach(function(el) {
+      var t = (el.textContent || '').replace(/\s+/g, ' ').trim();
+      if (t === 'Войти' && !el.closest('#loginForm') && !el.closest('.nd-oo-login-card') && el.dataset.ndLoginV78 !== '1') {
+        el.dataset.ndLoginV78 = '1';
+        el.addEventListener('click', function(e) {
+          var lf = document.getElementById('loginForm');
+          if (lf) {
+            e.preventDefault();
+            e.stopPropagation();
+            if (lf.parentElement !== document.body) {
+              document.body.appendChild(lf);
+            }
+            lf.classList.remove('hide');
+            lf.classList.add('in');
+            lf.style.setProperty('display', 'block', 'important');
+            lf.style.setProperty('visibility', 'visible', 'important');
+            lf.style.setProperty('opacity', '1', 'important');
+            lf.style.setProperty('position', 'fixed', 'important');
+            lf.style.setProperty('top', '64px', 'important');
+            lf.style.setProperty('left', '0px', 'important');
+            lf.style.setProperty('right', '0px', 'important');
+            lf.style.setProperty('z-index', '99999', 'important');
+          }
+        }, true);
+      }
+    });
+    var lfClose78 = document.querySelector('#loginForm .close, #loginForm button.close');
+    if (lfClose78 && lfClose78.dataset.ndCloseV78 !== '1') {
+      lfClose78.dataset.ndCloseV78 = '1';
+      lfClose78.addEventListener('click', function(e) {
         var lf = document.getElementById('loginForm');
         if (lf) {
           e.preventDefault();
