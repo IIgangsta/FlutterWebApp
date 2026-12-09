@@ -174,8 +174,8 @@ class WebViewerController extends GetxController {
   }
   meta.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes');
 
-  var styleId = 'navigator-do-mobile-fix-v55';
-  for (var v = 4; v <= 54; v++) {
+  var styleId = 'navigator-do-mobile-fix-v79';
+  for (var v = 4; v <= 78; v++) {
     var old = document.getElementById('navigator-do-mobile-fix-v' + v);
     if (old) old.remove();
   }
@@ -184,24 +184,24 @@ class WebViewerController extends GetxController {
     var style = document.createElement('style');
     style.id = styleId;
     style.textContent = [
-      'html, body { max-width: 100vw !important; overflow-x: hidden !important; -webkit-text-size-adjust: 100% !important; margin: 0 !important; padding: 0 !important; }',
+      'html, body { width: 100% !important; max-width: 100vw !important; overflow-x: hidden !important; -webkit-text-size-adjust: 100% !important; margin: 0 !important; padding: 0 !important; position: relative !important; }',
       '*, *::before, *::after { box-sizing: border-box !important; }',
 
-      /* 1. Шапка */
-      'header, nav, .header, .navbar, .nd-header-root { position: sticky !important; top: 0 !important; z-index: 999 !important; width: 100% !important; max-width: 100vw !important; padding: 3px 10px !important; min-height: 36px !important; height: auto !important; max-height: none !important; margin: 0 !important; left: 0 !important; right: 0 !important; transform: none !important; overflow: visible !important; display: flex !important; align-items: center !important; }',
-      'header > *:not(.nd-lk-modal-card):not(.nd-lk-modal-fixed-layer), nav > *:not(.nd-lk-modal-card):not(.nd-lk-modal-fixed-layer), .nd-header-root > *:not(.nd-lk-modal-card):not(.nd-lk-modal-fixed-layer) { max-width: 100% !important; min-height: 0 !important; height: auto !important; margin: 0 !important; padding: 0 !important; top: 0 !important; left: 0 !important; transform: none !important; }',
-      'header img, nav img, .nd-header-root img { max-height: 22px !important; width: auto !important; flex-shrink: 0 !important; }',
-      '.nd-header-fixed { display: flex !important; align-items: center !important; justify-content: space-between !important; flex-wrap: nowrap !important; width: 100% !important; min-height: 0 !important; height: auto !important; padding: 0 !important; margin: 0 !important; gap: 8px !important; }',
-      '.nd-header-title-wrap { position: static !important; transform: none !important; margin: 0 !important; padding: 0 !important; min-height: 0 !important; height: auto !important; width: auto !important; max-width: calc(100vw - 64px) !important; flex: 1 1 auto !important; text-align: left !important; display: flex !important; flex-direction: column !important; justify-content: center !important; }',
+      /* 1. Шапка и кнопка бургер-меню строго в правом верхнем углу */
+      'header, nav, .header, .navbar, .nd-header-root { position: relative !important; top: auto !important; left: auto !important; right: auto !important; width: 100% !important; max-width: 100vw !important; height: auto !important; min-height: 46px !important; max-height: none !important; padding: 4px 10px !important; margin: 0 0 6px 0 !important; background: #ffffff !important; display: block !important; overflow: visible !important; z-index: 1030 !important; }',
+      'header > .container, .navbar > .container { position: relative !important; width: 100% !important; max-width: 100% !important; padding: 0 !important; margin: 0 !important; display: block !important; }',
+      '.header__content, .header__submenu, .banner, .main-banner { display: none !important; height: 0 !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; }',
+      'header img, nav img, .nd-header-root img { max-height: 24px !important; width: auto !important; flex-shrink: 0 !important; }',
+      '.header__top, .nd-header-fixed, header .navbar-header { position: relative !important; display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; align-items: center !important; justify-content: flex-start !important; width: 100% !important; min-height: 38px !important; height: auto !important; padding: 0 42px 0 0 !important; margin: 0 !important; gap: 8px !important; float: none !important; }',
+      '.header__logo-link, .nd-header-title-wrap, header .navbar-brand { position: static !important; transform: none !important; margin: 0 !important; padding: 0 !important; min-height: 0 !important; height: auto !important; width: auto !important; max-width: 100% !important; flex: 1 1 auto !important; text-align: left !important; display: flex !important; flex-direction: column !important; justify-content: center !important; float: none !important; }',
       '.nd-header-title-wrap * { position: static !important; transform: none !important; margin: 0 !important; padding: 0 !important; min-height: 0 !important; height: auto !important; font-size: 9px !important; line-height: 1.12 !important; white-space: normal !important; word-break: normal !important; overflow-wrap: break-word !important; text-align: left !important; }',
-
-      'header button, nav button, .nd-header-root button, .nd-header-fixed button, .navbar-toggler, [class*="burger"], [class*="menu-btn"], [class*="hamburger"] { min-width: 34px !important; min-height: 34px !important; width: 34px !important; height: 34px !important; padding: 4px !important; margin: 0 !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; flex-shrink: 0 !important; }',
-      'header button svg, nav button svg, .nd-header-root button svg, .nd-header-fixed button svg, .navbar-toggler svg, header button img, nav button img, .nd-header-root button img, .nd-header-fixed button img { width: 22px !important; height: 22px !important; max-width: 22px !important; max-height: 22px !important; }',
-      'header button span, nav button span, .nd-header-root button span, .nd-header-fixed button span, header button i, nav button i, .nd-header-root button i, .nd-header-fixed button i { transform: scale(1.35) !important; font-size: 20px !important; }',
-
-      /* 2. Скрытие лишних блоков */
-      '.nd-hidden-dirs, .nd-hidden-block { display: none !important; height: 0 !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; }',
-
+      'header button.navbar-toggle, header .menu-btn, .header__burger, .menu-btn, .nd-header-fixed button, .navbar-toggler, [class*="burger"], [class*="hamburger"] { position: absolute !important; top: 2px !important; right: 0 !important; left: auto !important; bottom: auto !important; transform: none !important; width: 34px !important; height: 34px !important; min-width: 34px !important; min-height: 34px !important; max-width: 34px !important; max-height: 34px !important; padding: 4px !important; margin: 0 !important; display: flex !important; align-items: center !important; justify-content: center !important; z-index: 1060 !important; pointer-events: auto !important; cursor: pointer !important; float: none !important; }',
+'header button svg, nav button svg, .nd-header-root button svg, .navbar-toggler svg, header button img, nav button img, .nd-header-root button img { width: 22px !important; height: 22px !important; max-width: 22px !important; max-height: 22px !important; }',
+'.header__menu, .logo_menu_wrap, #bs-navbar-collapse-1 { position: static !important; width: 100% !important; max-width: 100% !important; padding: 6px 0 2px 0 !important; margin: 0 !important; float: none !important; }',
+'#bs-navbar-collapse-1.collapse:not(.in):not(.show) { display: none !important; }',
+'#bs-navbar-collapse-1.in, #bs-navbar-collapse-1.show { display: block !important; }',
+/* 2. Скрытие лишних блоков */
+'.nd-hidden-dirs, .nd-hidden-block { display: none !important; height: 0 !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; }',
 /* 3. Компактные обёртки */
 '#app, #root, #__nuxt, #__next, main, .v-main, .v-main__wrap, section, .section, .container, .container-fluid, .wrapper, .nd-compact-section { min-height: 0 !important; height: auto !important; }',
 '#app > div, main, .v-main, .v-main__wrap, .v-application--wrap { padding-top: 0 !important; padding-bottom: 0 !important; margin-top: 0 !important; margin-bottom: 0 !important; }',
@@ -223,11 +223,14 @@ class WebViewerController extends GetxController {
 '.nd-search-btns-row > *, .nd-search-btn-item { width: 100% !important; max-width: 100% !important; min-width: 0 !important; height: 36px !important; min-height: 36px !important; max-height: 36px !important; padding: 4px 8px !important; margin: 0 !important; border-radius: 10px !important; font-size: 12px !important; line-height: 1.15 !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; gap: 6px !important; }',
 '.nd-search-btns-row *, .nd-search-btn-item * { font-size: 12px !important; line-height: 1.15 !important; margin: 0 !important; padding: 0 !important; }',
 '.nd-search-btns-row svg, .nd-search-btns-row img, .nd-search-btn-item svg, .nd-search-btn-item img { width: 15px !important; height: 15px !important; max-width: 15px !important; max-height: 15px !important; }',
-/* 5. Первый ряд карточек на главной */
-'.nd-grid-3 { display: grid !important; visibility: visible !important; opacity: 1 !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 7px !important; width: 100% !important; height: auto !important; margin-top: 0 !important; margin-bottom: 6px !important; }',
-'.nd-grid-3 > * { width: 100% !important; max-width: 100% !important; min-width: 0 !important; margin: 0 !important; padding: 12px 6px !important; min-height: 112px !important; height: auto !important; border-radius: 12px !important; display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; gap: 8px !important; text-align: center !important; }',
-'.nd-grid-3 * { font-size: 10px !important; font-weight: 400 !important; line-height: 1.18 !important; word-break: normal !important; overflow-wrap: break-word !important; hyphens: auto !important; margin: 0 !important; padding-top: 0 !important; padding-bottom: 0 !important; }',
-'.nd-grid-3 > * img, .nd-grid-3 > * svg { max-width: 18px !important; max-height: 18px !important; margin-top: 2px !important; }',
+/* 5. Карточки главной и Личного кабинета */
+'.nd-grid-3, .account-menu { display: grid !important; visibility: visible !important; opacity: 1 !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 7px !important; width: 100% !important; height: auto !important; margin-top: 0 !important; margin-bottom: 6px !important; }',
+'.nd-lk-tiles-parent, .account-menu { background: transparent !important; box-shadow: none !important; border: none !important; padding: 0 !important; }',
+'.nd-grid-3::before, .nd-grid-3::after, .nd-grid-3 *::before, .nd-grid-3 *::after, .account-menu::before, .account-menu::after, .account-menu *::before, .account-menu *::after { display: none !important; content: none !important; background: none !important; }',
+'.nd-grid-3 > *, .account-menu > * { position: relative !important; overflow: hidden !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; margin: 0 !important; padding: 10px 4px !important; min-height: 78px !important; height: auto !important; background: #ffffff !important; border: 1px solid #dbe4ee !important; border-radius: 12px !important; box-shadow: 0 1px 3px rgba(0,0,0,0.04) !important; display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; gap: 6px !important; text-align: center !important; }',
+'.nd-grid-3 > * > a, .account-menu > * > a { border: none !important; box-shadow: none !important; background: transparent !important; width: 100% !important; min-height: 76px !important; height: auto !important; padding: 8px 4px !important; margin: 0 !important; display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; gap: 6px !important; }',
+'.nd-grid-3 *, .account-menu * { font-size: 10px !important; font-weight: 400 !important; line-height: 1.15 !important; word-break: normal !important; overflow-wrap: break-word !important; hyphens: auto !important; margin: 0 !important; padding-top: 0 !important; padding-bottom: 0 !important; }',
+'.nd-grid-3 img, .nd-grid-3 svg, .account-menu img, .account-menu svg { margin: 0 0 4px 0 !important; width: 22px !important; height: 22px !important; max-width: 22px !important; max-height: 22px !important; }',
 /* 6. Второй ряд карточек: Сертификаты */
 '.nd-grid-3-certs { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 7px !important; width: 100% !important; margin-top: 0 !important; margin-bottom: 6px !important; }',
 '.nd-grid-3-certs > * { width: 100% !important; max-width: 100% !important; min-width: 0 !important; flex: none !important; margin: 0 !important; padding: 10px 6px 5px 7px !important; min-height: 114px !important; height: auto !important; border-radius: 12px !important; display: flex !important; flex-direction: column !important; justify-content: space-between !important; align-items: stretch !important; gap: 4px !important; overflow: hidden !important; position: relative !important; background-position: right 5px bottom 5px !important; background-size: 52px auto !important; background-repeat: no-repeat !important; }',
@@ -235,9 +238,9 @@ class WebViewerController extends GetxController {
 '.nd-grid-3-certs .nd-cert-text { position: relative !important; z-index: 3 !important; font-size: 10px !important; line-height: 1.18 !important; font-weight: 400 !important; text-align: left !important; margin: 0 !important; padding: 0 !important; width: 100% !important; max-width: 100% !important; word-break: normal !important; overflow-wrap: break-word !important; order: -1 !important; }',
 '.nd-grid-3-certs .nd-cert-icons-row { display: flex !important; flex-direction: row !important; align-items: center !important; justify-content: flex-end !important; gap: 5px !important; width: 100% !important; min-height: 52px !important; margin-top: auto !important; position: static !important; z-index: 1 !important; }',
 '.nd-grid-3-certs img, .nd-grid-3-certs svg { position: static !important; inset: auto !important; top: auto !important; left: auto !important; right: auto !important; bottom: auto !important; transform: none !important; max-width: 52px !important; max-height: 52px !important; width: 52px !important; height: 52px !important; object-fit: contain !important; margin: 0 !important; flex-shrink: 1 !important; }',
-/* 7. Внутренние страницы */
-'.nd-breadcrumb-row { display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; align-items: center !important; gap: 4px !important; width: 100% !important; max-width: 100% !important; padding: 6px 10px !important; margin: 4px 0 !important; overflow: hidden !important; }',
-'.nd-breadcrumb-row * { font-size: 10.5px !important; line-height: 1.15 !important; margin: 0 !important; padding: 0 !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; min-width: 0 !important; }',
+/* 7. Внутренние страницы, хлебные крошки, таблицы */
+'.nd-breadcrumb-row, .breadcrumb { display: flex !important; flex-direction: row !important; flex-wrap: wrap !important; align-items: center !important; gap: 4px !important; width: 100% !important; max-width: 100% !important; padding: 4px 8px !important; margin: 0 0 6px 0 !important; }',
+'.nd-breadcrumb-row *, .breadcrumb li, .breadcrumb a, .breadcrumb span { font-size: 11px !important; line-height: 1.2 !important; margin: 0 !important; padding: 0 !important; white-space: normal !important; word-break: break-word !important; max-width: 100% !important; }',
 '.nd-page-fullwidth-wrap { display: block !important; width: 100% !important; max-width: 100vw !important; min-width: 0 !important; padding-left: 6px !important; padding-right: 6px !important; margin-left: 0 !important; margin-right: 0 !important; overflow-x: hidden !important; }',
 '.nd-page-title-fit { font-size: 16px !important; line-height: 1.25 !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; white-space: normal !important; word-break: normal !important; overflow-wrap: break-word !important; padding: 4px 2px !important; margin: 4px 0 6px 0 !important; text-align: left !important; }',
 '.nd-article-card, .nd-cert-doc-card { display: block !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; margin: 4px 0 8px 0 !important; padding: 12px 14px !important; overflow-x: hidden !important; text-align: left !important; background-image: none !important; }',
@@ -249,14 +252,16 @@ class WebViewerController extends GetxController {
 '.nd-article-card p, .nd-article-card div, .nd-article-card span, .nd-article-card li { font-size: 12.5px !important; line-height: 1.4 !important; text-align: left !important; }',
 '.nd-article-card img, .nd-article-card video, .nd-article-card iframe { width: 100% !important; max-width: 100% !important; height: auto !important; max-height: 240px !important; object-fit: contain !important; }',
 '.nd-article-meta-row { display: flex !important; flex-direction: row !important; flex-wrap: wrap !important; justify-content: space-between !important; align-items: center !important; gap: 4px !important; width: 100% !important; max-width: 100% !important; font-size: 11px !important; margin-bottom: 8px !important; }',
-/* Таблицы */
-'.dataTables_wrapper, .table-responsive, table { display: block !important; width: 100% !important; max-width: 100% !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch !important; }',
-'table th, table td { white-space: nowrap !important; word-break: normal !important; overflow-wrap: normal !important; padding: 8px 10px !important; font-size: 13px !important; }',
-'button, .btn, a.btn, [role="button"] { max-width: 100% !important; white-space: normal !important; height: auto !important; font-size: 13px !important; }',
-/* Кнопка "Наверх" */
-'.nd-scroll-top-btn, .nd-scroll-top-btn button, .nd-scroll-top-btn a { width: 36px !important; height: 36px !important; min-width: 36px !important; min-height: 36px !important; max-width: 36px !important; max-height: 36px !important; border-radius: 50% !important; padding: 0 !important; margin: 0 !important; display: flex !important; align-items: center !important; justify-content: center !important; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.28) !important; overflow: hidden !important; }',
-'.nd-scroll-top-btn svg, .nd-scroll-top-btn img { width: 16px !important; height: 16px !important; max-width: 16px !important; max-height: 16px !important; }',
-'input:not([type="checkbox"]):not([type="radio"]), select, textarea { max-width: 100% !important; font-size: 16px !important; }',
+'.nd-lk-docs-box, .nd-hidden-docs { display: none !important; height: 0 !important; margin: 0 !important; padding: 0 !important; }',
+'.dataTables_wrapper { width: 100% !important; max-width: 100% !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch !important; }',
+'.dataTables_scroll, .dataTables_scrollHead, .dataTables_scrollBody { overflow: visible !important; width: max-content !important; min-width: 100% !important; }',
+'table.dataTable th, table.dataTable td { white-space: normal !important; min-width: 90px !important; max-width: 220px !important; padding: 6px 8px !important; font-size: 12px !important; line-height: 1.25 !important; vertical-align: middle !important; }',
+'table.dataTable th:first-child, table.dataTable td:first-child { min-width: 45px !important; max-width: 70px !important; }',
+'.dataTables_paginate { width: 100% !important; display: flex !important; justify-content: center !important; padding: 6px 0 !important; }',
+'.dataTables_paginate .pagination { display: flex !important; flex-wrap: nowrap !important; align-items: center !important; justify-content: center !important; gap: 3px !important; margin: 0 !important; }',
+'.dataTables_paginate .paginate_button a, .dataTables_paginate .page-link { min-width: 26px !important; width: auto !important; height: 28px !important; padding: 0 7px !important; font-size: 12px !important; }',
+'.nd-filter-btns-3, .nd-group-btns-3 { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6px !important; width: 100% !important; margin: 6px 0 !important; }',
+'.nd-filter-btns-3 > *, .nd-group-btns-3 > * { width: 100% !important; min-width: 0 !important; max-width: 100% !important; height: 38px !important; min-height: 38px !important; max-height: 38px !important; padding: 0 4px !important; margin: 0 !important; font-size: 11px !important; line-height: 1.15 !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; text-align: center !important; }',
 /* 8. Подвал */
 'footer, .footer, .nd-footer-root { position: static !important; padding-top: 6px !important; padding-bottom: 8px !important; margin-top: 4px !important; margin-bottom: 0 !important; min-height: 0 !important; height: auto !important; }',
 '.nd-footer-title-box { padding: 5px 8px !important; margin: 0 0 3px 0 !important; min-height: 0 !important; height: auto !important; }',
@@ -266,207 +271,45 @@ class WebViewerController extends GetxController {
 '.nd-footer-bottom-row > * { flex: 1 1 0 !important; min-width: 0 !important; margin: 0 !important; padding: 0 !important; min-height: 0 !important; height: auto !important; text-align: center !important; }',
 '.nd-footer-bottom-row * { font-size: 7.5px !important; line-height: 1.1 !important; margin: 0 !important; padding: 0 !important; white-space: normal !important; word-break: break-word !important; }',
 '.nd-footer-bottom-row svg, .nd-footer-bottom-row img { max-width: 10px !important; max-height: 10px !important; display: inline-block !important; vertical-align: middle !important; }',
-/* 9. Модальное окно "Личный кабинет / Вход через ГИС ЕЛК" */
-'.nd-lk-modal-card { transform: translateY(48px) !important; margin-top: 48px !important; max-width: calc(100vw - 24px) !important; width: calc(100vw - 24px) !important; height: auto !important; min-height: 0 !important; padding: 14px 14px 18px 14px !important; z-index: 1005 !important; display: flex !important; flex-direction: column !important; align-items: center !important; }',
-'.nd-lk-modal-card * { position: static !important; top: auto !important; bottom: auto !important; left: auto !important; right: auto !important; transform: none !important; }',
-'.nd-lk-modal-card *:not(.nd-lk-modal-btn-center):not(.nd-lk-modal-btn-center *) { height: auto !important; min-height: 0 !important; max-height: none !important; margin-top: 0 !important; margin-bottom: 0 !important; padding-top: 2px !important; padding-bottom: 2px !important; flex: none !important; }',
-'.nd-lk-modal-btn-center { position: static !important; top: auto !important; bottom: auto !important; left: auto !important; right: auto !important; transform: none !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; white-space: nowrap !important; width: auto !important; max-width: 90% !important; min-width: 210px !important; height: 42px !important; min-height: 42px !important; max-height: 42px !important; padding: 0 24px !important; margin: 16px auto 4px auto !important; font-size: 15px !important; }',
-'.nd-lk-modal-btn-center * { white-space: nowrap !important; font-size: 15px !important; }',
-/* 10. Страница "Вход в систему" */
+/* 9. Модальное окно "Личный кабинет / Вход через ГИС ЕЛК" (#loginForm) */
+'#loginForm, body > #loginForm { position: fixed !important; top: 0 !important; left: 0 !important; right: 0 !important; bottom: 0 !important; width: 100vw !important; max-width: 100vw !important; height: 100vh !important; background: rgba(15, 23, 42, 0.55) !important; z-index: 99999 !important; margin: 0 !important; padding: 64px 12px 16px 12px !important; overflow-y: auto !important; transform: none !important; }',
+'#loginForm.in, #loginForm.show, #loginForm.nd-modal-open { display: block !important; opacity: 1 !important; visibility: visible !important; }',
+'#loginForm:not(.in):not(.show):not(.nd-modal-open) { display: none !important; }',
+'#loginForm .modal-dialog { position: relative !important; top: auto !important; left: auto !important; right: auto !important; transform: none !important; width: 100% !important; max-width: 340px !important; margin: 0 auto !important; padding: 0 !important; }',
+'#loginForm .modal-content { position: relative !important; width: 100% !important; height: auto !important; min-height: 0 !important; padding: 16px 16px 20px 16px !important; border-radius: 14px !important; background: #ffffff !important; box-shadow: 0 10px 30px rgba(0,0,0,0.25) !important; display: flex !important; flex-direction: column !important; align-items: center !important; }',
+'#loginForm .modal-header { position: static !important; width: 100% !important; min-height: 36px !important; padding: 2px 34px 10px 34px !important; margin: 0 !important; background: #ffffff !important; border-bottom: 1px solid #e2e8f0 !important; display: flex !important; align-items: center !important; justify-content: center !important; }',
+'#loginForm .modal-header h1, #loginForm .modal-header h2, #loginForm .modal-header h3, #loginForm .modal-header .modal-title { white-space: nowrap !important; font-size: 19px !important; font-weight: 700 !important; line-height: 1.2 !important; margin: 0 auto !important; padding: 0 !important; text-align: center !important; color: #0f172a !important; }',
+'#loginForm button.close, #loginForm .close { position: absolute !important; top: 8px !important; right: 10px !important; left: auto !important; transform: none !important; width: 32px !important; height: 32px !important; min-width: 32px !important; min-height: 32px !important; font-size: 26px !important; line-height: 1 !important; color: #334155 !important; opacity: 1 !important; background: transparent !important; border: none !important; display: flex !important; align-items: center !important; justify-content: center !important; padding: 0 !important; margin: 0 !important; z-index: 50 !important; }',
+'#loginForm .modal-body { width: 100% !important; padding: 16px 0 4px 0 !important; margin: 0 !important; background: #ffffff !important; box-shadow: none !important; display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; }',
+'#loginForm .modal-body > *, #loginForm .modal-body form, #loginForm .modal-body .form-group, #loginForm .modal-body .row-fluid, #loginForm .modal-body .span12 { width: 100% !important; padding: 0 !important; margin: 0 !important; border: none !important; box-shadow: none !important; background: transparent !important; display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; float: none !important; }',
+'#loginForm .modal-body br, #loginForm .modal-footer { display: none !important; height: 0 !important; margin: 0 !important; padding: 0 !important; }',
+'#loginForm #esia_login_link, #loginForm .black-blue-button, #loginForm a, #loginForm .btn, #loginForm button:not(.close) { display: inline-flex !important; align-items: center !important; justify-content: center !important; width: auto !important; min-width: 220px !important; max-width: 100% !important; height: 42px !important; min-height: 42px !important; max-height: 42px !important; padding: 0 24px !important; margin: 0 auto !important; float: none !important; white-space: nowrap !important; font-size: 15px !important; font-weight: 600 !important; border-radius: 10px !important; text-align: center !important; }',
+/* 10. Страница "Вход в систему" (/Account/Login) */
 '.nd-oo-login-parent-reset { display: block !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; padding: 0 !important; margin: 0 !important; min-height: 0 !important; height: auto !important; flex: none !important; }',
-'.nd-oo-login-card { display: block !important; width: 86% !important; max-width: 86% !important; min-width: 0 !important; margin: 6px auto 10px auto !important; padding: 18px 16px !important; text-align: left !important; }',
-'.nd-oo-login-card *:not(input):not(.nd-oo-login-submit-btn):not(.nd-oo-login-submit-btn *) { display: block !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; flex: none !important; padding-left: 0 !important; padding-right: 0 !important; margin-left: 0 !important; margin-right: 0 !important; text-align: left !important; }',
-'.nd-oo-login-card h1, .nd-oo-login-card h2, .nd-oo-login-card h3, .nd-oo-login-card h4 { white-space: nowrap !important; font-size: 18px !important; margin-bottom: 10px !important; }',
-'.nd-oo-login-card input { display: block !important; width: 100% !important; max-width: 100% !important; min-width: 100% !important; height: 40px !important; padding: 0 12px !important; margin: 0 !important; box-sizing: border-box !important; }',
-'.nd-oo-login-card .nd-oo-login-submit-btn { display: flex !important; align-items: center !important; justify-content: center !important; width: 78% !important; max-width: 78% !important; min-width: 78% !important; height: 42px !important; min-height: 42px !important; max-height: 42px !important; padding: 0 20px !important; margin: 22px auto 0 auto !important; font-size: 18px !important; font-weight: 600 !important; line-height: 1.2 !important; text-align: center !important; }',
-'.nd-oo-login-card .nd-oo-login-submit-btn * { display: inline !important; width: auto !important; font-size: 18px !important; font-weight: 600 !important; line-height: 1.2 !important; text-align: center !important; }',
-'.v-dialog, .v-dialog > .v-card, [role="dialog"] { position: relative !important; height: auto !important; min-height: 0 !important; max-height: none !important; overflow: visible !important; }',
-'.nd-lk-modal-card { position: relative !important; height: auto !important; min-height: 0 !important; padding: 14px 16px 20px 16px !important; }',
-'.nd-lk-modal-title-row { display: flex !important; align-items: center !important; justify-content: center !important; width: 100% !important; padding: 2px 36px 8px 36px !important; margin: 0 !important; }',
-'.nd-lk-modal-title-row * { white-space: nowrap !important; font-size: 20px !important; line-height: 1.2 !important; text-align: center !important; margin: 0 !important; }',
-'.nd-lk-modal-close-btn { position: absolute !important; top: 8px !important; right: 10px !important; width: 34px !important; height: 34px !important; min-width: 34px !important; min-height: 34px !important; display: flex !important; align-items: center !important; justify-content: center !important; font-size: 26px !important; line-height: 1 !important; padding: 0 !important; margin: 0 !important; z-index: 30 !important; }',
-'.nd-lk-modal-btn-wrap { position: static !important; bottom: auto !important; transform: none !important; margin: 14px 0 0 0 !important; padding: 0 !important; width: 100% !important; display: flex !important; justify-content: center !important; }',
-'.nd-oo-login-card { display: block !important; width: 88% !important; max-width: 88% !important; margin: 18px auto 14px auto !important; padding: 18px 16px !important; border-radius: 12px !important; box-shadow: 0 2px 10px rgba(0,0,0,0.08) !important; border: 1px solid #e2e8f0 !important; }',
-'.nd-oo-login-card > div, .nd-oo-login-card form, .nd-oo-login-card .v-form, .nd-oo-login-card .row, .nd-oo-login-card [class*="col-"] { padding-left: 0 !important; padding-right: 0 !important; margin-left: 0 !important; margin-right: 0 !important; width: 100% !important; max-width: 100% !important; }',
-'.nd-oo-login-card input:not([type="submit"]):not([type="button"]) { width: 100% !important; min-width: 100% !important; height: 42px !important; padding: 0 12px !important; margin-bottom: 14px !important; }',
-'.nd-oo-login-card .nd-oo-login-submit-btn { display: flex !important; align-items: center !important; justify-content: center !important; width: 78% !important; min-width: 78% !important; max-width: 78% !important; height: 44px !important; min-height: 44px !important; max-height: 44px !important; margin: 22px auto 4px auto !important; padding: 0 20px !important; font-size: 19px !important; font-weight: 600 !important; text-align: center !important; border-radius: 10px !important; }',
-'.nd-oo-login-card .nd-oo-login-submit-btn * { display: inline-block !important; width: auto !important; font-size: 19px !important; font-weight: 600 !important; text-align: center !important; margin: 0 auto !important; }',
-'.nd-lk-modal-btn-center { margin: 16px auto 0 auto !important; float: none !important; align-self: center !important; }',
-'.nd-oo-login-card button, .nd-oo-login-card input[type="submit"], .nd-oo-login-card input[type="button"], .nd-oo-login-card .v-btn { display: flex !important; align-items: center !important; justify-content: center !important; width: 78% !important; min-width: 78% !important; max-width: 78% !important; height: 44px !important; min-height: 44px !important; max-height: 44px !important; margin: 20px auto 0 auto !important; padding: 0 20px !important; font-size: 19px !important; font-weight: 600 !important; text-align: center !important; border-radius: 10px !important; }',
-'.nd-oo-login-card button *, .nd-oo-login-card .v-btn * { display: inline-block !important; width: auto !important; text-align: center !important; margin: 0 auto !important; font-size: 19px !important; font-weight: 600 !important; }',
-'header, nav, .header, .navbar, .nd-header-root, .v-app-bar, .v-toolbar { position: sticky !important; top: 0 !important; height: auto !important; min-height: 38px !important; max-height: none !important; padding: 4px 10px !important; margin: 0 !important; overflow: visible !important; display: flex !important; align-items: center !important; }',
-'header *, nav *, .nd-header-root *, .v-app-bar *, .v-toolbar * { margin-top: 0 !important; margin-bottom: 0 !important; padding-top: 0 !important; padding-bottom: 0 !important; top: auto !important; }',
-'header, nav, .header, .navbar, .nd-header-root, .v-app-bar, .v-toolbar, .v-toolbar__content { height: auto !important; min-height: 0 !important; max-height: none !important; padding-top: 4px !important; padding-bottom: 4px !important; margin-top: 0 !important; margin-bottom: 0 !important; }',
-'.nd-mobile-nav-list { display: flex !important; flex-direction: column !important; align-items: stretch !important; width: 100% !important; gap: 6px !important; padding: 8px 4px !important; margin: 0 !important; }',
-'.nd-mobile-nav-list > a, .nd-mobile-nav-list > div, .nd-mobile-nav-list > li { display: block !important; width: 100% !important; text-align: left !important; padding: 8px 12px !important; margin: 0 !important; font-size: 15px !important; border-bottom: 1px solid #eef2f6 !important; }',
-'.nd-mobile-login-menu { display: flex !important; flex-direction: column !important; align-items: stretch !important; width: 100% !important; gap: 6px !important; margin-bottom: 8px !important; }',
-'.nd-mobile-login-menu > * { width: 100% !important; max-width: 100% !important; margin: 0 !important; text-align: center !important; justify-content: center !important; }',
-'.nd-header-fixed { height: 38px !important; min-height: 38px !important; max-height: 38px !important; padding: 0 !important; margin: 0 !important; align-items: center !important; }',
-'.nd-header-root, header, nav, .navbar { height: auto !important; min-height: 0 !important; max-height: none !important; padding: 4px 10px !important; margin: 0 !important; }',
-'.nd-header-root > div:not(.nd-header-fixed):not(.nd-mobile-nav-list):not(.in):not(.show) { min-height: 0 !important; height: auto !important; padding-top: 0 !important; padding-bottom: 0 !important; }',
-'.nd-unused-collapse-rule {}',
-'#loginForm .modal-dialog { margin: 56px auto 0 auto !important; width: calc(100vw - 24px) !important; max-width: calc(100vw - 24px) !important; transform: none !important; }',
-'#loginForm .modal-content { position: relative !important; height: auto !important; min-height: 0 !important; padding: 16px 16px 20px 16px !important; border-radius: 12px !important; display: flex !important; flex-direction: column !important; align-items: center !important; }',
-'#loginForm .modal-header { width: 100% !important; padding: 2px 32px 10px 32px !important; display: flex !important; align-items: center !important; justify-content: center !important; border-bottom: 1px solid #e5e7eb !important; position: static !important; }',
-'#loginForm .modal-header h1, #loginForm .modal-header h2, #loginForm .modal-header h3, #loginForm .modal-header h4, #loginForm .modal-header .modal-title { white-space: nowrap !important; font-size: 20px !important; line-height: 1.2 !important; margin: 0 auto !important; text-align: center !important; }',
-'#loginForm button.close, #loginForm .close { position: absolute !important; top: 8px !important; right: 12px !important; width: 34px !important; height: 34px !important; font-size: 28px !important; line-height: 1 !important; color: #333 !important; opacity: 0.85 !important; display: flex !important; align-items: center !important; justify-content: center !important; padding: 0 !important; margin: 0 !important; z-index: 30 !important; }',
-'#loginForm .modal-body, #loginForm .modal-footer { width: 100% !important; padding: 14px 0 0 0 !important; margin: 0 !important; display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; border: none !important; position: static !important; }',
-'#loginForm .modal-body > *, #loginForm .modal-footer > * { width: 100% !important; display: flex !important; justify-content: center !important; align-items: center !important; margin-left: auto !important; margin-right: auto !important; text-align: center !important; }',
-'#loginForm a, #loginForm .btn, #loginForm button:not(.close) { margin: 0 auto !important; float: none !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; white-space: nowrap !important; height: 42px !important; padding: 0 24px !important; font-size: 15px !important; }',
-'header, nav, .header, .navbar, .nd-header-root, .v-app-bar, .v-toolbar { position: relative !important; top: auto !important; height: auto !important; min-height: 40px !important; max-height: none !important; background: #ffffff !important; padding: 4px 10px !important; margin: 0 0 6px 0 !important; }',
-'.nd-header-fixed { height: auto !important; min-height: 32px !important; max-height: none !important; }',
-'.modal.hide:not(.in):not(.show), .modal[aria-hidden="true"]:not(.in):not(.show) { display: none !important; }',
-'.nd-lk-docs-box { width: 100% !important; max-width: 100% !important; margin: 6px 0 8px 0 !important; padding: 12px 14px !important; border-radius: 12px !important; }',
-'.nd-lk-docs-box a, .nd-lk-docs-box p, .nd-lk-docs-box div { font-size: 12px !important; line-height: 1.35 !important; word-break: break-word !important; overflow-wrap: break-word !important; white-space: normal !important; }',
-'.nd-grid-3 > * { justify-content: flex-start !important; padding-top: 16px !important; }',
-'header button, nav button, .nd-header-root button, .navbar-toggler, [class*="burger"], [class*="menu-btn"], [class*="hamburger"] { position: relative !important; z-index: 1050 !important; pointer-events: auto !important; cursor: pointer !important; }',
-'.card-header, .v-expansion-panel-header, [data-toggle="collapse"] { display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 8px !important; padding-right: 12px !important; white-space: normal !important; line-height: 1.25 !important; }',
-'.nd-lk-docs-box.nd-docs-collapsed { max-height: 44px !important; overflow: hidden !important; position: relative !important; cursor: pointer !important; }',
-'.nd-docs-toggle-bar { display: flex !important; align-items: center !important; justify-content: space-between !important; width: 100% !important; font-weight: 600 !important; font-size: 13px !important; color: #0277bd !important; padding-bottom: 6px !important; cursor: pointer !important; }',
-'.nd-prog-btns-row { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; width: 100% !important; margin: 8px 0 !important; }',
-'.nd-prog-btns-row > a, .nd-prog-btns-row > button { width: 100% !important; height: 48px !important; min-height: 48px !important; max-height: 48px !important; padding: 4px 8px !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; text-align: center !important; font-size: 12px !important; line-height: 1.15 !important; }',
-'main button[type="submit"], .nd-page-fullwidth-wrap button { max-height: 46px !important; }',
-'main p, main span, main label, main td, main th, main li, .v-main p, .v-main span, .v-main label { line-height: 1.3 !important; }',
-'main .row, main [class*="col-"], main .form-group, main .v-input { margin-top: 0 !important; margin-bottom: 6px !important; padding-top: 0 !important; padding-bottom: 0 !important; min-height: 0 !important; }',
-'main .row { display: flex !important; flex-direction: column !important; width: 100% !important; margin-left: 0 !important; margin-right: 0 !important; }',
-'main [class*="col-"] { width: 100% !important; max-width: 100% !important; flex: none !important; padding-left: 0 !important; padding-right: 0 !important; }',
-'main button:not(.close):not(.navbar-toggler), main .btn:not(.nd-search-btn-item), main a.btn:not(.nd-search-btn-item), main input[type="submit"], main input[type="button"] { height: auto !important; min-height: 38px !important; max-height: 46px !important; padding: 8px 14px !important; font-size: 14px !important; line-height: 1.2 !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; border-radius: 8px !important; }',
-'.dataTables_wrapper { width: 100% !important; max-width: 100% !important; overflow: hidden !important; }',
-'.dataTables_scrollBody, .table-responsive, table.dataTable { display: block !important; width: 100% !important; max-width: 100% !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch !important; }',
-'table.dataTable th, table.dataTable td { white-space: normal !important; min-width: 90px !important; max-width: 220px !important; padding: 6px 8px !important; font-size: 12px !important; line-height: 1.25 !important; vertical-align: middle !important; }',
-'table.dataTable th:first-child, table.dataTable td:first-child { min-width: 45px !important; max-width: 70px !important; }',
-'.dataTables_paginate .pagination { display: flex !important; flex-wrap: wrap !important; justify-content: center !important; gap: 4px !important; margin: 8px 0 !important; }',
-'.dataTables_paginate .paginate_button a, .dataTables_paginate .page-link { padding: 4px 8px !important; font-size: 12px !important; min-width: 28px !important; height: 28px !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; }',
-'.dataTables_length, .dataTables_filter { width: 100% !important; text-align: left !important; margin-bottom: 6px !important; }',
-'.dataTables_filter input { width: 100% !important; height: 36px !important; margin-left: 0 !important; margin-top: 4px !important; }',
-'.nd-lk-docs-box, .nd-hidden-docs { display: none !important; height: 0 !important; margin: 0 !important; padding: 0 !important; }',
-'main h1, main h2, main h3, main h4, .v-main h1, .v-main h2, .v-main h3 { font-size: 15px !important; line-height: 1.25 !important; margin: 4px 0 6px 0 !important; }',
-'main select, main .form-control, .v-main select { height: 34px !important; min-height: 34px !important; max-height: 34px !important; padding: 2px 8px !important; margin: 0 0 3px 0 !important; font-size: 12.5px !important; }',
-'.nd-filter-btns-3 { display: grid !important; grid-template-columns: 1fr 1.2fr 0.9fr !important; gap: 6px !important; width: 100% !important; margin: 6px 0 !important; }',
-'.nd-filter-btns-3 > a, .nd-filter-btns-3 > button, .nd-filter-btns-3 > input { width: 100% !important; min-width: 0 !important; max-width: 100% !important; height: 38px !important; min-height: 38px !important; max-height: 38px !important; padding: 0 4px !important; margin: 0 !important; font-size: 11px !important; line-height: 1.15 !important; white-space: normal !important; text-align: center !important; }',
-'.dataTables_wrapper { width: 100% !important; max-width: 100% !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch !important; }',
-'.dataTables_scroll, .dataTables_scrollHead, .dataTables_scrollBody { overflow: visible !important; width: max-content !important; min-width: 100% !important; }',
-'.dataTables_paginate { width: 100% !important; display: flex !important; justify-content: center !important; padding: 6px 0 !important; }',
-'.dataTables_paginate .pagination { display: flex !important; flex-wrap: nowrap !important; align-items: center !important; justify-content: center !important; gap: 3px !important; margin: 0 !important; }',
-'.dataTables_paginate .paginate_button a, .dataTables_paginate .page-link { min-width: 26px !important; width: auto !important; height: 28px !important; padding: 0 7px !important; font-size: 12px !important; }',
-'.nd-lk-tiles-parent { background: transparent !important; box-shadow: none !important; border: none !important; padding: 0 !important; }',
-'.header__content, .banner, .main-banner { display: none !important; height: 0 !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; }',
-'.header, header { height: auto !important; min-height: 44px !important; padding: 6px 10px !important; margin: 0 0 6px 0 !important; background: #ffffff !important; }',
-'.dropdown-menu-account, .header__account-menu { margin-top: 10px !important; padding: 6px !important; width: 100% !important; max-width: 100% !important; box-sizing: border-box !important; }',
-'.dropdown-menu-account a, .dropdown-menu-account li, .header__account-menu a { display: flex !important; align-items: center !important; justify-content: flex-start !important; gap: 10px !important; padding: 8px 10px !important; margin: 0 !important; text-align: left !important; font-size: 13px !important; line-height: 1.2 !important; white-space: normal !important; }',
-'.dropdown-menu-account img, .dropdown-menu-account svg, .dropdown-menu-account i, .header__account-menu img, .header__account-menu svg { position: static !important; width: 18px !important; height: 18px !important; min-width: 18px !important; max-width: 18px !important; max-height: 18px !important; margin: 0 !important; flex-shrink: 0 !important; }',
-'.nd-lk-tiles-parent { display: block !important; width: 100% !important; background: #eef3f8 !important; padding: 6px !important; border-radius: 12px !important; }',
-'.account-menu, .nd-grid-3 { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px !important; background: #eef3f8 !important; padding: 8px !important; border-radius: 12px !important; width: 100% !important; }',
-'.account-menu > a, .account-menu > div, .nd-grid-3 > * { background: #ffffff !important; border: 1px solid #dbe4ee !important; border-radius: 10px !important; padding: 12px 4px !important; margin: 0 !important; min-height: 98px !important; display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; text-align: center !important; box-shadow: 0 1px 3px rgba(0,0,0,0.04) !important; }',
-'.breadcrumb { display: flex !important; flex-wrap: wrap !important; align-items: center !important; gap: 4px !important; padding: 6px 8px !important; margin: 0 0 6px 0 !important; width: 100% !important; }',
-'.breadcrumb li, .breadcrumb a, .breadcrumb span { font-size: 11px !important; line-height: 1.2 !important; white-space: normal !important; word-break: break-word !important; max-width: 100% !important; }',
-'.nd-group-btns-3 { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6px !important; width: 100% !important; margin: 8px 0 !important; }',
-'.nd-group-btns-3 > a, .nd-group-btns-3 > button { width: 100% !important; min-width: 0 !important; max-width: 100% !important; height: 38px !important; min-height: 38px !important; max-height: 38px !important; padding: 0 4px !important; margin: 0 !important; font-size: 11.5px !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; text-align: center !important; }',
-'.nd-lk-tiles-parent, .account-menu { background: transparent !important; box-shadow: none !important; border: none !important; padding: 0 !important; }',
-'.nd-lk-tiles-parent .nd-grid-3 > div, .account-menu > div { background: transparent !important; border: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; }',
-'.nd-lk-tiles-parent .nd-grid-3 > div > a, .nd-lk-tiles-parent .nd-grid-3 > a, .account-menu > div > a, .account-menu > a { width: 100% !important; height: 100% !important; min-height: 98px !important; background: #ffffff !important; border: 1px solid #dbe4ee !important; border-radius: 10px !important; padding: 12px 4px !important; margin: 0 !important; display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; text-align: center !important; box-shadow: 0 1px 3px rgba(0,0,0,0.04) !important; }',
-'.nd-grid-3::before, .nd-grid-3::after, .nd-grid-3 *::before, .nd-grid-3 *::after, .account-menu::before, .account-menu::after, .account-menu *::before, .account-menu *::after { display: none !important; content: none !important; background: none !important; }',
-'.nd-grid-3 > *, .account-menu > * { position: relative !important; overflow: hidden !important; background: #ffffff !important; border: 1px solid #dbe4ee !important; border-radius: 12px !important; box-shadow: 0 1px 3px rgba(0,0,0,0.04) !important; }',
-'.nd-grid-3 > * > a, .account-menu > * > a { border: none !important; box-shadow: none !important; background: transparent !important; }',
-'.nd-grid-3 > *, .account-menu > * { min-height: 78px !important; height: auto !important; padding: 10px 4px !important; justify-content: center !important; gap: 6px !important; }',
-'.nd-grid-3 > * > a, .account-menu > * > a { min-height: 76px !important; height: auto !important; padding: 8px 4px !important; display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; gap: 6px !important; }',
-'.nd-grid-3 img, .nd-grid-3 svg, .account-menu img, .account-menu svg { margin: 0 0 4px 0 !important; width: 22px !important; height: 22px !important; max-width: 22px !important; max-height: 22px !important; }',
-'.nd-grid-3 p, .nd-grid-3 span, .nd-grid-3 div, .account-menu p, .account-menu span, .account-menu div { margin: 0 !important; padding: 0 !important; line-height: 1.15 !important; }',
-'html, body { width: 100% !important; max-width: 100% !important; overflow-x: hidden !important; position: relative !important; }',
-'.nd-oo-login-card { width: 78% !important; max-width: 78% !important; padding: 14px 14px !important; margin: 12px auto !important; }',
-'.nd-oo-login-card h1, .nd-oo-login-card h2, .nd-oo-login-card h3, .nd-oo-login-card h4 { font-size: 16px !important; margin-bottom: 8px !important; }',
+'.nd-oo-login-card { display: block !important; width: 78% !important; max-width: 78% !important; margin: 12px auto !important; padding: 14px 14px !important; border-radius: 12px !important; box-shadow: 0 2px 10px rgba(0,0,0,0.08) !important; border: 1px solid #e2e8f0 !important; text-align: left !important; }',
+'.nd-oo-login-card h1, .nd-oo-login-card h2, .nd-oo-login-card h3, .nd-oo-login-card h4 { white-space: nowrap !important; font-size: 16px !important; margin-bottom: 8px !important; }',
 '.nd-oo-login-card label { font-size: 12.5px !important; margin-bottom: 3px !important; }',
-'.nd-oo-login-card input:not([type="submit"]):not([type="button"]) { height: 36px !important; margin-bottom: 10px !important; font-size: 14px !important; }',
-'.nd-oo-login-card button, .nd-oo-login-card input[type="submit"], .nd-oo-login-card .v-btn { height: 38px !important; min-height: 38px !important; max-height: 38px !important; margin-top: 14px !important; font-size: 16px !important; }',
-'.breadcrumb { margin-top: 0 !important; padding-top: 4px !important; padding-bottom: 4px !important; }',
-'.nd-profile-title { font-size: 12.5px !important; line-height: 1.25 !important; font-weight: 700 !important; margin: 4px 0 8px 0 !important; }',
-'.nd-profile-actions-row { display: flex !important; flex-direction: row !important; gap: 8px !important; width: 100% !important; margin: 4px 0 8px 0 !important; }',
-'.nd-profile-actions-row > a, .nd-profile-actions-row > button, .nd-compact-edit-btn { flex: 1 1 0 !important; width: auto !important; height: 32px !important; min-height: 32px !important; max-height: 32px !important; padding: 0 8px !important; margin: 2px 0 !important; font-size: 12px !important; border-radius: 6px !important; }',
-'.nd-kv-inline-row { display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; align-items: baseline !important; justify-content: flex-start !important; gap: 6px !important; width: 100% !important; padding: 4px 0 !important; margin: 0 !important; border-bottom: 1px solid #f1f5f9 !important; }',
-'.nd-kv-inline-lbl { width: auto !important; max-width: none !important; flex: 0 0 auto !important; white-space: nowrap !important; font-size: 12px !important; color: #64748b !important; margin: 0 !important; padding: 0 !important; }',
-'.nd-kv-inline-val { width: auto !important; max-width: none !important; flex: 1 1 auto !important; font-size: 12.5px !important; color: #1e293b !important; margin: 0 !important; padding: 0 !important; text-align: left !important; }',
-'.nd-kv-stack-row { display: flex !important; flex-direction: column !important; align-items: stretch !important; width: 100% !important; padding: 5px 0 !important; margin: 0 !important; border-bottom: 1px solid #f1f5f9 !important; }',
-'.nd-kv-stack-lbl { display: block !important; width: 100% !important; max-width: 100% !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; font-size: 12px !important; line-height: 1.2 !important; color: #64748b !important; margin: 0 0 3px 0 !important; padding: 0 !important; text-align: left !important; }',
-'.nd-kv-stack-val, .nd-kv-stack-val * { display: block !important; width: 100% !important; max-width: 100% !important; margin-left: 0 !important; margin-right: 0 !important; padding-left: 0 !important; padding-right: 0 !important; font-size: 12.5px !important; line-height: 1.3 !important; color: #1e293b !important; text-align: left !important; white-space: normal !important; overflow-wrap: anywhere !important; }',
-'.nd-acc-card-compact { padding: 0 !important; margin: 0 0 5px 0 !important; min-height: 0 !important; height: auto !important; border-radius: 8px !important; }',
-'.nd-acc-head-compact { display: flex !important; align-items: center !important; justify-content: space-between !important; min-height: 34px !important; height: 34px !important; max-height: 34px !important; padding: 0 10px !important; margin: 0 !important; }',
-'.nd-acc-head-compact * { margin-top: 0 !important; margin-bottom: 0 !important; padding-top: 0 !important; padding-bottom: 0 !important; font-size: 12.5px !important; line-height: 1.2 !important; }',
-'.nd-acc-head-compact button, .nd-acc-head-compact .btn, .nd-acc-head-compact i, .nd-acc-head-compact svg { width: 22px !important; height: 22px !important; min-width: 22px !important; min-height: 22px !important; max-width: 22px !important; max-height: 22px !important; padding: 0 !important; }',
-'.nd-prof-page-fix, .nd-prof-page-fix * { max-width: 100% !important; box-sizing: border-box !important; }',
-'.nd-prof-btn-row { display: flex !important; flex-direction: row !important; align-items: center !important; justify-content: space-between !important; gap: 8px !important; width: 100% !important; max-width: 100% !important; margin: 4px 0 8px 0 !important; padding: 0 !important; }',
-'.nd-prof-btn-row > * { flex: 1 1 0 !important; width: 48% !important; max-width: 48% !important; min-width: 0 !important; height: 32px !important; min-height: 32px !important; max-height: 32px !important; margin: 0 !important; padding: 0 6px !important; font-size: 12px !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; border-radius: 6px !important; }',
-'header, .header, .nd-header-root { height: 48px !important; min-height: 48px !important; max-height: 48px !important; padding: 4px 10px !important; margin: 0 0 6px 0 !important; overflow: visible !important; background: #ffffff !important; }',
-'#loginForm { position: fixed !important; top: 54px !important; left: 0 !important; right: 0 !important; width: 100vw !important; z-index: 2500 !important; margin: 0 !important; transform: none !important; }',
-'#loginForm .modal-dialog, #loginForm .nd-lk-modal-card { position: relative !important; top: 0 !important; margin: 0 auto !important; transform: none !important; width: calc(100vw - 24px) !important; max-width: calc(100vw - 24px) !important; padding: 14px 16px 18px 16px !important; height: auto !important; min-height: 0 !important; }',
-'#loginForm .modal-body, #loginForm .modal-footer { padding: 12px 0 0 0 !important; margin: 0 !important; display: flex !important; justify-content: center !important; align-items: center !important; }',
-'#loginForm .modal-body > *, #loginForm .modal-footer > * { display: flex !important; justify-content: center !important; width: 100% !important; margin: 0 auto !important; }',
-'#loginForm a, #loginForm .btn, #loginForm button:not(.close) { margin: 0 auto !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; height: 40px !important; padding: 0 22px !important; }',
-'.nd-prof-tbl-block, .nd-prof-tbl-block tbody { display: block !important; width: 100% !important; max-width: 100% !important; }',
-'.nd-prof-tr-inline { display: flex !important; flex-direction: row !important; align-items: baseline !important; gap: 6px !important; width: 100% !important; padding: 4px 0 !important; border-bottom: 1px solid #f1f5f9 !important; }',
-'.nd-prof-tr-inline > * { display: inline-block !important; width: auto !important; max-width: none !important; margin: 0 !important; padding: 0 !important; font-size: 12.5px !important; white-space: nowrap !important; }',
-'.nd-prof-tr-stack { display: block !important; width: 100% !important; max-width: 100% !important; padding: 5px 0 !important; border-bottom: 1px solid #f1f5f9 !important; }',
-'.nd-prof-tr-stack > *:first-child { display: block !important; width: 100% !important; max-width: 100% !important; margin: 0 0 3px 0 !important; padding: 0 !important; font-size: 12px !important; color: #64748b !important; white-space: nowrap !important; text-align: left !important; }',
-'.nd-prof-tr-stack > *:last-child, .nd-prof-tr-stack > *:last-child * { display: block !important; width: 100% !important; max-width: 100% !important; margin: 0 !important; padding: 0 !important; font-size: 12.5px !important; line-height: 1.3 !important; color: #1e293b !important; text-align: left !important; white-space: normal !important; overflow-wrap: anywhere !important; }',
-'header, .header, .nd-header-root { display: flex !important; flex-direction: column !important; align-items: stretch !important; justify-content: flex-start !important; height: auto !important; min-height: 44px !important; max-height: none !important; padding: 4px 10px !important; margin: 0 0 6px 0 !important; overflow: visible !important; background: #ffffff !important; }',
-'header > *:not(.nd-header-fixed):not(#loginForm), .header > *:not(.nd-header-fixed):not(#loginForm), .nd-header-root > *:not(.nd-header-fixed):not(#loginForm) { position: static !important; width: 100% !important; max-width: 100% !important; float: none !important; margin-left: 0 !important; margin-right: 0 !important; }',
-'.nd-header-fixed { position: relative !important; width: 100% !important; padding-right: 42px !important; }',
-'.nd-header-fixed button, .navbar-toggler, [class*="burger"] { position: absolute !important; top: 50% !important; right: 0 !important; transform: translateY(-50%) !important; }',
-'#loginForm { position: fixed !important; top: 58px !important; left: 0 !important; right: 0 !important; width: 100vw !important; max-width: 100vw !important; margin: 0 !important; padding: 0 12px !important; z-index: 9999 !important; transform: none !important; display: block !important; }',
-'#loginForm.hide:not(.in):not(.show) { display: none !important; }',
-'#loginForm .modal-dialog, #loginForm .modal-content, #loginForm .nd-lk-modal-card { position: relative !important; top: 0 !important; left: 0 !important; right: 0 !important; margin: 0 auto !important; transform: none !important; width: 100% !important; max-width: 360px !important; padding: 14px 16px 20px 16px !important; border-radius: 12px !important; box-sizing: border-box !important; }',
-'#loginForm .modal-header { width: 100% !important; padding: 2px 32px 10px 32px !important; display: flex !important; justify-content: center !important; align-items: center !important; position: static !important; }',
-'#loginForm .modal-header * { white-space: nowrap !important; font-size: 20px !important; margin: 0 auto !important; text-align: center !important; }',
-'#loginForm button.close, #loginForm .close { position: absolute !important; top: 8px !important; right: 12px !important; width: 32px !important; height: 32px !important; font-size: 28px !important; line-height: 1 !important; color: #333 !important; opacity: 1 !important; z-index: 50 !important; display: flex !important; align-items: center !important; justify-content: center !important; }',
-'#loginForm .modal-body, #loginForm .modal-footer { width: 100% !important; padding: 14px 0 0 0 !important; margin: 0 !important; display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; }',
-'#loginForm a, #loginForm .btn, #loginForm button:not(.close) { margin: 0 auto !important; float: none !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; height: 42px !important; padding: 0 24px !important; white-space: nowrap !important; }',
-'header.header { display: block !important; position: relative !important; height: auto !important; min-height: 44px !important; max-height: none !important; padding: 6px 10px !important; margin: 0 0 6px 0 !important; background: #ffffff !important; overflow: visible !important; }',
-'.header__content, .header__submenu { display: none !important; height: 0 !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; }',
-'.header__top { display: flex !important; align-items: center !important; justify-content: space-between !important; width: 100% !important; min-height: 32px !important; height: auto !important; padding: 0 !important; margin: 0 !important; position: relative !important; }',
-'.header__burger, .menu-btn { position: static !important; transform: none !important; width: 34px !important; height: 34px !important; flex-shrink: 0 !important; }',
-'.header__menu { width: 100% !important; padding: 8px 0 4px 0 !important; margin: 0 !important; }',
-'.account-dropdown__menu, .dropdown-menu { width: 100% !important; max-width: 100% !important; margin-top: 8px !important; padding: 6px !important; box-sizing: border-box !important; }',
-'.account-dropdown__link { display: flex !important; align-items: center !important; justify-content: flex-start !important; gap: 10px !important; padding: 8px 10px !important; font-size: 13px !important; text-align: left !important; }',
-'.account-dropdown__icon { position: static !important; width: 18px !important; height: 18px !important; min-width: 18px !important; max-width: 18px !important; max-height: 18px !important; margin: 0 !important; flex-shrink: 0 !important; }',
-'#loginForm { position: fixed !important; top: 56px !important; left: 0 !important; right: 0 !important; width: 100vw !important; max-width: 100vw !important; margin: 0 !important; padding: 0 12px !important; z-index: 9999 !important; transform: none !important; background: transparent !important; }',
-'#loginForm.hide:not(.in) { display: none !important; }',
-'#loginForm.in { display: block !important; }',
-'#loginForm .modal-header { position: relative !important; width: 100% !important; padding: 12px 36px 10px 36px !important; background: #ffffff !important; border-radius: 12px 12px 0 0 !important; border-bottom: 1px solid #e5e7eb !important; display: flex !important; align-items: center !important; justify-content: center !important; box-sizing: border-box !important; }',
-'#loginForm .modal-header h3 { white-space: nowrap !important; font-size: 19px !important; line-height: 1.2 !important; margin: 0 auto !important; text-align: center !important; }',
-'#loginForm .modal-header .close { position: absolute !important; top: 8px !important; right: 12px !important; width: 32px !important; height: 32px !important; font-size: 26px !important; line-height: 1 !important; color: #333 !important; opacity: 1 !important; display: flex !important; align-items: center !important; justify-content: center !important; margin: 0 !important; padding: 0 !important; }',
-'#loginForm .modal-body { width: 100% !important; padding: 16px !important; background: #ffffff !important; border-radius: 0 0 12px 12px !important; box-shadow: 0 8px 24px rgba(0,0,0,0.18) !important; box-sizing: border-box !important; display: flex !important; justify-content: center !important; }',
-'#loginForm .modal-body .row-fluid, #loginForm .modal-body .span12 { width: 100% !important; margin: 0 !important; display: flex !important; justify-content: center !important; }',
-'#loginForm .modal-body .btn { margin: 0 auto !important; float: none !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; height: 42px !important; padding: 0 24px !important; white-space: nowrap !important; }',
-'.accordion-group { margin-bottom: 5px !important; border-radius: 8px !important; border: 1px solid #e2e8f0 !important; background: #ffffff !important; overflow: hidden !important; }',
-'.accordion-heading { min-height: 36px !important; height: auto !important; padding: 0 !important; margin: 0 !important; }',
-'.accordion-heading .accordion-toggle { display: flex !important; align-items: center !important; justify-content: space-between !important; min-height: 36px !important; padding: 7px 12px !important; font-size: 13px !important; line-height: 1.2 !important; }',
-'.accordion-inner { padding: 8px 10px !important; }',
-'main .row-fluid, .content .row-fluid, .block-white .row-fluid, .accordion-inner .row-fluid { display: flex !important; flex-direction: column !important; width: 100% !important; margin: 0 !important; padding: 5px 0 !important; border-bottom: 1px solid #f1f5f9 !important; }',
-'main .row-fluid, .content .row-fluid, .block-white .row-fluid, .accordion-inner .row-fluid > [class*="span"] { float: none !important; width: 100% !important; max-width: 100% !important; min-height: 0 !important; margin-left: 0 !important; margin-right: 0 !important; padding: 0 !important; text-align: left !important; }',
-'main .row-fluid, .content .row-fluid, .block-white .row-fluid, .accordion-inner .row-fluid > [class*="span"]:first-child { font-size: 11.5px !important; color: #64748b !important; margin-bottom: 2px !important; line-height: 1.2 !important; }',
-'main .row-fluid, .content .row-fluid, .block-white .row-fluid, .accordion-inner .row-fluid > [class*="span"]:last-child { font-size: 12.5px !important; color: #1e293b !important; line-height: 1.28 !important; white-space: normal !important; overflow-wrap: anywhere !important; }',
-'main .row-fluid, .content .row-fluid, .block-white .row-fluid, .accordion-inner .row-fluid.nd-inline-span-row { flex-direction: row !important; align-items: baseline !important; gap: 6px !important; }',
-'main .row-fluid, .content .row-fluid, .block-white .row-fluid, .accordion-inner .row-fluid.nd-inline-span-row > [class*="span"] { width: auto !important; margin-bottom: 0 !important; }',
-'.detail-view.table, .detail-view.table tbody { display: block !important; width: 100% !important; }',
-'.detail-view.table tr { display: flex !important; flex-direction: column !important; width: 100% !important; padding: 5px 0 !important; border-bottom: 1px solid #f1f5f9 !important; }',
-'.detail-view.table th { width: 100% !important; max-width: 100% !important; font-size: 11.5px !important; color: #64748b !important; text-align: left !important; padding: 0 0 2px 0 !important; border: none !important; background: transparent !important; }',
-'.detail-view.table td { width: 100% !important; max-width: 100% !important; font-size: 12.5px !important; color: #1e293b !important; text-align: left !important; padding: 0 !important; border: none !important; background: transparent !important; white-space: normal !important; overflow-wrap: anywhere !important; }',
-'#loginForm, #loginForm.in { position: fixed !important; top: 64px !important; bottom: auto !important; left: 0 !important; right: 0 !important; width: 100vw !important; z-index: 99999 !important; margin: 0 !important; padding: 0 12px !important; }',
-'#loginForm .modal-body { padding: 12px 16px 16px 16px !important; box-shadow: none !important; }',
-'#loginForm .modal-body > div { box-shadow: none !important; border: none !important; background: transparent !important; padding: 0 !important; margin: 0 !important; }',
-'main .row-fluid.nd-inline-span-row, .content .row-fluid.nd-inline-span-row, .block-white .row-fluid.nd-inline-span-row { display: flex !important; flex-direction: row !important; align-items: baseline !important; gap: 6px !important; }',
-'main .row-fluid.nd-inline-span-row > [class*="span"], .content .row-fluid.nd-inline-span-row > [class*="span"], .block-white .row-fluid.nd-inline-span-row > [class*="span"] { width: auto !important; flex: 0 0 auto !important; margin: 0 !important; }',
-'.header__top, .nd-header-fixed { display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; align-items: center !important; justify-content: space-between !important; width: 100% !important; padding-right: 0 !important; position: relative !important; }',
-'.header__burger, .menu-btn, .header__top button, .nd-header-fixed button { position: static !important; top: auto !important; right: auto !important; transform: none !important; margin-left: auto !important; order: 10 !important; flex-shrink: 0 !important; }',
-'body > #loginForm, #loginForm { position: fixed !important; top: 64px !important; bottom: auto !important; left: 0 !important; right: 0 !important; width: 100vw !important; max-width: 100vw !important; z-index: 99999 !important; margin: 0 !important; padding: 0 12px !important; }',
-'header.header, header, .nd-header-root { position: relative !important; }',
-'.header__top, .nd-header-fixed { display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; align-items: center !important; justify-content: flex-start !important; width: 100% !important; padding-right: 44px !important; box-sizing: border-box !important; }',
-'.header__burger, .menu-btn, .header__top button, .nd-header-fixed button, .navbar-toggler { position: absolute !important; top: 8px !important; right: 10px !important; left: auto !important; bottom: auto !important; transform: none !important; margin: 0 !important; width: 34px !important; height: 34px !important; z-index: 1200 !important; }',
-'#loginForm, #loginForm.in { position: fixed !important; top: 64px !important; bottom: auto !important; left: 0 !important; right: 0 !important; width: 100vw !important; max-width: 100vw !important; z-index: 99999 !important; margin: 0 !important; padding: 0 12px !important; }',
-'.header__top, .nd-header-fixed { display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; align-items: center !important; justify-content: space-between !important; width: 100% !important; padding-right: 0 !important; position: relative !important; }',
-'.header__logo-link, .nd-header-title-wrap { order: 1 !important; position: static !important; transform: none !important; }',
-'.header__burger, .menu-btn, .navbar-toggler { order: 10 !important; position: static !important; top: auto !important; right: auto !important; left: auto !important; transform: none !important; margin-left: auto !important; width: 34px !important; height: 34px !important; flex-shrink: 0 !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; }',
-'#loginForm, #loginForm.in { position: fixed !important; top: 64px !important; bottom: auto !important; left: 0 !important; right: 0 !important; width: 100vw !important; max-width: 100vw !important; z-index: 99999 !important; margin: 0 !important; padding: 0 12px !important; }'
-    ].join('\n');
+'.nd-oo-login-card input:not([type="submit"]):not([type="button"]) { width: 100% !important; min-width: 100% !important; height: 36px !important; padding: 0 12px !important; margin-bottom: 10px !important; font-size: 14px !important; }',
+'.nd-oo-login-card button, .nd-oo-login-card input[type="submit"], .nd-oo-login-card .v-btn, .nd-oo-login-card .nd-oo-login-submit-btn { display: flex !important; align-items: center !important; justify-content: center !important; width: 78% !important; min-width: 78% !important; max-width: 78% !important; height: 38px !important; min-height: 38px !important; max-height: 38px !important; margin: 14px auto 0 auto !important; padding: 0 20px !important; font-size: 16px !important; font-weight: 600 !important; text-align: center !important; border-radius: 10px !important; }',
+/* 11. Страница "Профиль" (/org/profile) — поля и компактный аккордеон */
+'.profile-container h1 { font-size: 13px !important; line-height: 1.25 !important; font-weight: 700 !important; margin: 4px 0 8px 0 !important; }',
+'.profile-container .btn-top-links, .nd-prof-btn-row { display: flex !important; flex-direction: row !important; align-items: center !important; gap: 8px !important; width: 100% !important; margin: 4px 0 8px 0 !important; padding: 0 !important; }',
+'.profile-container .btn-top-links > a, .profile-container .btn-top-links > button, .nd-prof-btn-row > * { flex: 1 1 0 !important; width: 48% !important; max-width: 50% !important; height: 32px !important; min-height: 32px !important; max-height: 32px !important; padding: 0 8px !important; margin: 0 !important; font-size: 12px !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; border-radius: 6px !important; }',
+'.profile-container .org3 .panel, .org3.program_entry .panel, .accordion-group, .nd-acc-card-compact { margin: 0 0 5px 0 !important; border-radius: 8px !important; border: 1px solid #e2e8f0 !important; background: #ffffff !important; overflow: hidden !important; }',
+'.profile-container .org3 .panel-heading, .org3.program_entry .panel-heading, .accordion-heading .accordion-toggle, .nd-acc-head-compact { display: flex !important; align-items: center !important; justify-content: space-between !important; min-height: 32px !important; height: 32px !important; max-height: 32px !important; padding: 0 10px !important; margin: 0 !important; font-size: 12.5px !important; font-weight: 600 !important; line-height: 1.15 !important; }',
+'.profile-container .org3 .panel-body, .org3.program_entry .panel-body, .accordion-inner { padding: 8px 10px !important; }',
+'dl.dl-horizontal.org2 { display: block !important; width: 100% !important; max-width: 100% !important; margin: 0 !important; padding: 0 !important; }',
+'dl.dl-horizontal.org2 h3 { font-size: 13px !important; font-weight: 700 !important; margin: 8px 0 4px 0 !important; padding-bottom: 2px !important; border-bottom: 1px solid #cbd5e1 !important; }',
+'dl.dl-horizontal.org2 dt { float: none !important; width: 100% !important; max-width: 100% !important; text-align: left !important; white-space: normal !important; overflow: visible !important; text-overflow: clip !important; font-size: 11.5px !important; font-weight: 600 !important; line-height: 1.25 !important; color: #64748b !important; margin: 6px 0 2px 0 !important; padding: 0 !important; }',
+'dl.dl-horizontal.org2 dd { float: none !important; width: 100% !important; max-width: 100% !important; margin-left: 0 !important; margin-right: 0 !important; margin-bottom: 0 !important; padding: 0 0 6px 0 !important; border-bottom: 1px solid #f1f5f9 !important; font-size: 12.5px !important; line-height: 1.32 !important; color: #0f172a !important; text-align: left !important; white-space: normal !important; word-break: normal !important; overflow-wrap: break-word !important; }',
+'dl.dl-horizontal.org2 dd img { max-width: 100% !important; height: auto !important; border-radius: 6px !important; margin-top: 4px !important; }',
+'dl.dl-horizontal.org2 dt.nd-dt-inline { display: inline-block !important; width: auto !important; max-width: none !important; margin: 4px 6px 4px 0 !important; padding: 0 !important; vertical-align: baseline !important; }',
+'dl.dl-horizontal.org2 dd.nd-dd-inline { display: inline-block !important; width: auto !important; max-width: none !important; margin: 4px 0 !important; padding: 0 !important; border-bottom: none !important; vertical-align: baseline !important; }',
+'dl.dl-horizontal.org2 dd.nd-dd-inline::after { content: ""; display: block !important; width: 100% !important; border-bottom: 1px solid #f1f5f9 !important; padding-bottom: 4px !important; }',
+/* 12. Кнопка "Наверх" */
+'.nd-scroll-top-btn, .nd-scroll-top-btn button, .nd-scroll-top-btn a { width: 36px !important; height: 36px !important; min-width: 36px !important; min-height: 36px !important; max-width: 36px !important; max-height: 36px !important; border-radius: 50% !important; padding: 0 !important; margin: 0 !important; display: flex !important; align-items: center !important; justify-content: center !important; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.28) !important; overflow: hidden !important; }',
+'.nd-scroll-top-btn svg, .nd-scroll-top-btn img { width: 16px !important; height: 16px !important; max-width: 16px !important; max-height: 16px !important; }'
+].join('\n');
 document.head.appendChild(style);
 }
 function isRootOrUnsafe(el) {
@@ -486,9 +329,7 @@ cur = cur.parentElement;
 }
 cur = el2.parentElement;
 while (cur && !isRootOrUnsafe(cur)) {
-if (ancestors.indexOf(cur) !== -1) {
-return cur;
-}
+if (ancestors.indexOf(cur) !== -1) return cur;
 cur = cur.parentElement;
 }
 return null;
@@ -506,9 +347,7 @@ for (var i = 0; i < 5 && cur; i++) {
 var parent = cur.parentElement;
 if (parent && !isRootOrUnsafe(parent)) {
 var count = parent.children.length;
-if (count >= minChildren && count <= maxChildren) {
-return parent;
-}
+if (count >= minChildren && count <= maxChildren) return parent;
 }
 cur = parent;
 }
@@ -545,17 +384,12 @@ while (block.parentElement && !isRootOrUnsafe(block.parentElement) && block.pare
 block = block.parentElement;
 }
 el.classList.add('nd-header-title-wrap');
-if (el.parentElement) {
-el.parentElement.classList.add('nd-header-fixed');
-}
-if (block) {
-block.classList.add('nd-header-root');
-}
+if (el.parentElement) el.parentElement.classList.add('nd-header-fixed');
+if (block) block.classList.add('nd-header-root');
 }
 });
 // 2. Направления деятельности
-var elArt = null;
-var elSport = null;
+var elArt = null, elSport = null;
 document.querySelectorAll('a, div, span, p, h2, h3, h4').forEach(function(el) {
 var t = (el.textContent || '').trim();
 if (t === 'Художественная') elArt = el;
@@ -594,9 +428,7 @@ box = box.parentElement;
 }
 });
 // 4. Карточки сертификатов
-var certsGrid = null;
-var elCert1 = null;
-var elCert2 = null;
+var certsGrid = null, elCert1 = null, elCert2 = null;
 document.querySelectorAll('a, div, h2, h3, p, span').forEach(function(el) {
 var t = (el.textContent || '').replace(/\s+/g, ' ').trim();
 if (t.indexOf('Что такое сертификат') !== -1 && t.length < 60) {
@@ -640,41 +472,18 @@ el.textContent = 'Информация о работе навигатора';
 }
 });
 // 6. Блок поиска
-var btnKarto = null;
-var btnMap = null;
+var btnKarto = null, btnMap = null;
 document.querySelectorAll('a, button').forEach(function(el) {
 var t = (el.textContent || '').replace(/\s+/g, ' ').toLowerCase().trim();
 if (t.indexOf('в картотеке') !== -1 && t.length < 30) btnKarto = el;
 if (t.indexOf('на карте') !== -1 && t.length < 25) btnMap = el;
 });
-if (!btnKarto || !btnMap) {
-document.querySelectorAll('div, span').forEach(function(el) {
-var t = (el.textContent || '').replace(/\s+/g, ' ').toLowerCase().trim();
-if (!btnKarto && t === 'в картотеке') btnKarto = el.closest('a, button') || el;
-if (!btnMap && t === 'на карте') btnMap = el.closest('a, button') || el;
-});
-}
 var searchInput = null;
 document.querySelectorAll('input').forEach(function(inp) {
 var ph = (inp.getAttribute('placeholder') || '').toLowerCase();
-if (ph.indexOf('начните вводить') !== -1 || ph.indexOf('программ') !== -1) {
-searchInput = inp;
-}
+if (ph.indexOf('начните вводить') !== -1 || ph.indexOf('программ') !== -1) searchInput = inp;
 });
-if (!searchInput && btnKarto) {
-var probe = btnKarto.parentElement;
-for (var k = 0; k < 6 && probe && !isRootOrUnsafe(probe); k++) {
-var foundInp = probe.querySelector('input[type="text"], input[type="search"], input:not([type="hidden"])');
-if (foundInp) {
-searchInput = foundInp;
-break;
-}
-probe = probe.parentElement;
-}
-}
-if (searchInput) {
-searchInput.classList.add('nd-search-input-field');
-}
+if (searchInput) searchInput.classList.add('nd-search-input-field');
 if (btnKarto) btnKarto.classList.add('nd-search-btn-item');
 if (btnMap) btnMap.classList.add('nd-search-btn-item');
 if (btnKarto && btnMap) {
@@ -686,23 +495,13 @@ var inputCell = searchInput;
 while (inputCell.parentElement && inputCell.parentElement !== btnsRow) {
 inputCell = inputCell.parentElement;
 }
-if (inputCell && inputCell.parentElement === btnsRow) {
-inputCell.classList.add('nd-search-input-cell');
-}
+if (inputCell && inputCell.parentElement === btnsRow) inputCell.classList.add('nd-search-input-cell');
 } else {
 btnsRow.classList.add('nd-search-btns-row');
 }
 }
 }
-var searchBox = null;
-if (searchInput && btnKarto) {
-searchBox = findCommonAncestor(searchInput, btnKarto);
-} else if (searchInput) {
-searchBox = searchInput.parentElement;
-while (searchBox && !isRootOrUnsafe(searchBox) && searchBox.offsetHeight < 90) {
-searchBox = searchBox.parentElement;
-}
-}
+var searchBox = (searchInput && btnKarto) ? findCommonAncestor(searchInput, btnKarto) : null;
 if (searchBox && !isRootOrUnsafe(searchBox)) {
 while (searchBox.parentElement && !isRootOrUnsafe(searchBox.parentElement) && searchBox.parentElement.children.length === 1) {
 searchBox = searchBox.parentElement;
@@ -715,247 +514,68 @@ if (homeContainer && !isRootOrUnsafe(homeContainer) && !homeContainer.querySelec
 homeContainer.classList.add('nd-home-flex-col');
 var cur = searchBox;
 while (cur && cur !== homeContainer && !isRootOrUnsafe(cur)) {
-if (cur.parentElement) {
-cur.parentElement.classList.add('nd-home-flex-col');
-}
+if (cur.parentElement) cur.parentElement.classList.add('nd-home-flex-col');
 cur.classList.add('nd-search-top-order');
 cur = cur.parentElement;
 }
 }
 }
-var walk = searchBox.parentElement;
-while (walk && walk.tagName !== 'BODY' && walk.tagName !== 'HTML') {
-walk.style.setProperty('padding-top', '0px', 'important');
-walk.style.setProperty('margin-top', '0px', 'important');
-walk.style.setProperty('padding-bottom', '0px', 'important');
-walk.style.setProperty('margin-bottom', '0px', 'important');
-walk.style.setProperty('min-height', '0px', 'important');
-var prev = walk.previousElementSibling;
-while (prev) {
-if (
-prev.tagName !== 'HEADER' &&
-prev.tagName !== 'NAV' &&
-!prev.classList.contains('nd-header-root') &&
-!prev.querySelector('header, nav, .nd-header-root, input, a, button') &&
-(prev.innerText || '').trim() === ''
-) {
-prev.classList.add('nd-hidden-block');
 }
-prev = prev.previousElementSibling;
+// 7. Модальное окно "Личный кабинет / Вход через ГИС ЕЛК" (#loginForm)
+var loginModal = document.getElementById('loginForm');
+if (loginModal) {
+if (loginModal.parentElement && loginModal.parentElement !== document.body) {
+document.body.appendChild(loginModal);
 }
-var next = walk.nextElementSibling;
-while (next) {
-if (
-next.tagName !== 'FOOTER' &&
-!next.classList.contains('nd-footer-root') &&
-!next.querySelector('footer, .nd-footer-root, input, a, button') &&
-(next.innerText || '').trim() === ''
-) {
-next.classList.add('nd-hidden-block');
+var closeBtns = loginModal.querySelectorAll('.close, [data-dismiss="modal"]');
+for (var i = 0; i < closeBtns.length; i++) {
+if (closeBtns[i].dataset.ndBound !== '1') {
+closeBtns[i].dataset.ndBound = '1';
+closeBtns[i].addEventListener('click', function(e) {
+e.preventDefault();
+loginModal.classList.remove('in', 'show', 'nd-modal-open');
+loginModal.classList.add('hide');
+loginModal.style.display = 'none';
+document.querySelectorAll('.modal-backdrop').forEach(function(b) { b.remove(); });
+}, true);
 }
-next = next.nextElementSibling;
 }
-walk = walk.parentElement;
-}
-var headerEl = document.querySelector('.nd-header-root') || document.querySelector('header') || document.querySelector('nav');
-if (headerEl) {
-var hRect = headerEl.getBoundingClientRect();
-var sRect = searchBox.getBoundingClientRect();
-if (sRect.top - hRect.bottom > 22) {
-document.querySelectorAll('div, section, main').forEach(function(el) {
-if (el === headerEl || headerEl.contains(el) || el.contains(headerEl)) return;
-if (el === searchBox || searchBox.contains(el)) return;
-var r = el.getBoundingClientRect();
-if (r.top >= hRect.bottom - 5 && r.bottom <= sRect.top + 5 && r.height > 20 && (el.innerText || '').trim() === '' && !el.querySelector('input, a, button')) {
-el.classList.add('nd-hidden-block');
-}
-if (el.contains(searchBox)) {
-el.style.setProperty('padding-top', '0px', 'important');
-el.style.setProperty('margin-top', '0px', 'important');
-el.style.setProperty('min-height', '0px', 'important');
-if (r.height > sRect.height + 24) {
-el.style.setProperty('height', 'auto', 'important');
-}
+if (loginModal.dataset.ndBgBound !== '1') {
+loginModal.dataset.ndBgBound = '1';
+loginModal.addEventListener('click', function(e) {
+if (e.target === loginModal) {
+loginModal.classList.remove('in', 'show', 'nd-modal-open');
+loginModal.classList.add('hide');
+loginModal.style.display = 'none';
+document.querySelectorAll('.modal-backdrop').forEach(function(b) { b.remove(); });
 }
 });
 }
 }
-}
-// 7. Внутренние страницы (/blog/item/... и /doc/certificate)
-var elNews1 = null;
-var elNews2 = null;
-document.querySelectorAll('a, div, span, li, p').forEach(function(el) {
+document.querySelectorAll('a, button').forEach(function(el) {
 var t = (el.textContent || '').replace(/\s+/g, ' ').trim();
-if (t === 'Актуальные новости') {
-if (!elNews1 || el.innerHTML.length < elNews1.innerHTML.length) elNews1 = el;
+var href = el.getAttribute('href') || '';
+var target = el.getAttribute('data-target') || '';
+if ((t === 'Войти' || href === '#loginForm' || target === '#loginForm') && !el.closest('#loginForm') && !el.closest('.nd-oo-login-card') && el.dataset.ndLoginV79 !== '1') {
+el.dataset.ndLoginV79 = '1';
+el.addEventListener('click', function(e) {
+var lf = document.getElementById('loginForm');
+if (lf) {
+e.preventDefault();
+e.stopPropagation();
+if (lf.parentElement !== document.body) {
+document.body.appendChild(lf);
 }
-if (t === 'Архив новостей') {
-if (!elNews2 || el.innerHTML.length < elNews2.innerHTML.length) elNews2 = el;
+lf.classList.remove('hide');
+lf.classList.add('in', 'show', 'nd-modal-open');
+lf.style.setProperty('display', 'block', 'important');
+lf.style.setProperty('visibility', 'visible', 'important');
+lf.style.setProperty('opacity', '1', 'important');
 }
-});
-if (elNews1 && elNews2) {
-var newsSidebar = findCommonAncestor(elNews1, elNews2);
-if (newsSidebar && !isRootOrUnsafe(newsSidebar) && newsSidebar.textContent.indexOf('Дата создания:') === -1) {
-while (newsSidebar.parentElement && !isRootOrUnsafe(newsSidebar.parentElement) && newsSidebar.parentElement.children.length === 1) {
-newsSidebar = newsSidebar.parentElement;
-}
-newsSidebar.classList.add('nd-hidden-block');
-compactAncestors(newsSidebar, 5);
-}
-}
-var elHome = null;
-var elSecondCrumb = null;
-document.querySelectorAll('a, span, li, div').forEach(function(el) {
-var t = (el.textContent || '').replace(/\s+/g, ' ').trim();
-if (t === 'Главная' && !el.closest('header') && !el.closest('nav')) {
-if (!elHome || el.innerHTML.length < elHome.innerHTML.length) elHome = el;
-}
-if ((t === 'Родителям' || t === 'О сертификате') && !el.closest('header') && !el.closest('nav')) {
-if (!elSecondCrumb || el.innerHTML.length < elSecondCrumb.innerHTML.length) elSecondCrumb = el;
+}, true);
 }
 });
-if (elHome && elSecondCrumb) {
-var crumbs = findCommonAncestor(elHome, elSecondCrumb);
-if (crumbs && !isRootOrUnsafe(crumbs)) {
-crumbs.classList.add('nd-breadcrumb-row');
-compactAncestors(crumbs, 5);
-}
-}
-document.querySelectorAll('h1, h2').forEach(function(h) {
-if (h.closest('header') || h.closest('nav') || h.closest('footer')) return;
-var txt = (h.textContent || '').trim();
-if (txt.length > 3 && txt.length < 180) {
-h.classList.add('nd-page-title-fit');
-var p = h.parentElement;
-for (var i = 0; i < 4 && p && !isRootOrUnsafe(p); i++) {
-if (!p.querySelector('header, nav, footer, .nd-footer-root')) {
-p.classList.add('nd-page-fullwidth-wrap');
-}
-p = p.parentElement;
-}
-}
-});
-document.querySelectorAll('div, span, p').forEach(function(el) {
-var t = (el.textContent || '').trim();
-if (t.indexOf('Дата создания:') !== -1 && t.length < 70) {
-if (el.parentElement && !isRootOrUnsafe(el.parentElement)) {
-el.parentElement.classList.add('nd-article-meta-row');
-}
-var card = el.parentElement;
-while (card && !isRootOrUnsafe(card) && card.offsetHeight < 220) {
-card = card.parentElement;
-}
-if (card && !isRootOrUnsafe(card)) {
-card.classList.add('nd-article-card');
-var wrap = card.parentElement;
-for (var j = 0; j < 4 && wrap && !isRootOrUnsafe(wrap); j++) {
-if (!wrap.querySelector('header, nav, footer, .nd-footer-root')) {
-wrap.classList.add('nd-page-fullwidth-wrap');
-}
-wrap = wrap.parentElement;
-}
-compactAncestors(card, 4);
-}
-}
-});
-var certPhrases = [
-'Что такое сертификат?',
-'Как получить сертификат?',
-'На что использовать сертификат?',
-'Сертификат — это Ваша возможность'
-];
-certPhrases.forEach(function(phrase) {
-document.querySelectorAll('h1, h2, h3, p, div').forEach(function(el) {
-if (el.closest('header') || el.closest('nav') || el.closest('.nd-grid-3-certs')) return;
-var t = (el.textContent || '').replace(/\s+/g, ' ').trim();
-if (t.indexOf(phrase) !== -1 && t.length < 350) {
-var card = el.parentElement;
-while (
-card &&
-card.parentElement &&
-!isRootOrUnsafe(card.parentElement) &&
-card.parentElement.textContent.indexOf('Главная') === -1 &&
-card.parentElement.textContent.indexOf('Навигатор дополнительного образования') === -1 &&
-!card.parentElement.querySelector('header, nav, footer, .nd-footer-root')
-) {
-card = card.parentElement;
-}
-if (card && !isRootOrUnsafe(card)) {
-card.classList.add('nd-cert-doc-card');
-card.querySelectorAll('img, svg, i').forEach(function(media) {
-media.style.setProperty('display', 'none', 'important');
-});
-card.querySelectorAll('*').forEach(function(child) {
-child.style.setProperty('background-image', 'none', 'important');
-});
-card.style.setProperty('background-image', 'none', 'important');
-}
-}
-});
-});
-// 8. Модальное окно "Личный кабинет / Вход через ГИС ЕЛК"
-document.querySelectorAll('a, button, div, span').forEach(function(el) {
-var t = (el.textContent || '').replace(/\s+/g, ' ').trim();
-if (t === 'Вход через ГИС ЕЛК') {
-var btnEl = el.closest('a, button, [role="button"]') || el;
-btnEl.classList.add('nd-lk-modal-btn-center');
-btnEl.style.setProperty('position', 'static', 'important');
-btnEl.style.setProperty('top', 'auto', 'important');
-btnEl.style.setProperty('bottom', 'auto', 'important');
-btnEl.style.setProperty('left', 'auto', 'important');
-btnEl.style.setProperty('right', 'auto', 'important');
-btnEl.style.setProperty('transform', 'none', 'important');
-btnEl.style.setProperty('display', 'inline-flex', 'important');
-btnEl.style.setProperty('align-items', 'center', 'important');
-btnEl.style.setProperty('justify-content', 'center', 'important');
-btnEl.style.setProperty('white-space', 'nowrap', 'important');
-btnEl.style.setProperty('width', 'auto', 'important');
-btnEl.style.setProperty('min-width', '210px', 'important');
-btnEl.style.setProperty('height', '42px', 'important');
-btnEl.style.setProperty('min-height', '42px', 'important');
-btnEl.style.setProperty('max-height', '42px', 'important');
-btnEl.style.setProperty('padding', '0 24px', 'important');
-btnEl.style.setProperty('margin', '16px auto 4px auto', 'important');
-var card = btnEl.parentElement;
-while (
-card &&
-card.parentElement &&
-!isRootOrUnsafe(card.parentElement) &&
-!card.parentElement.querySelector('header, nav, footer, .nd-footer-root') &&
-card.parentElement.offsetWidth > 0 &&
-card.parentElement.offsetWidth < window.innerWidth
-) {
-card = card.parentElement;
-}
-if (card && !isRootOrUnsafe(card)) {
-card.classList.add('nd-lk-modal-card');
-card.style.setProperty('transform', 'translateY(48px)', 'important');
-card.style.setProperty('margin-top', '48px', 'important');
-card.style.setProperty('height', 'auto', 'important');
-card.style.setProperty('min-height', '0px', 'important');
-card.style.setProperty('z-index', '1005', 'important');
-card.querySelectorAll('*').forEach(function(inner) {
-if (inner === btnEl || btnEl.contains(inner)) return;
-inner.style.setProperty('position', 'static', 'important');
-inner.style.setProperty('top', 'auto', 'important');
-inner.style.setProperty('bottom', 'auto', 'important');
-inner.style.setProperty('left', 'auto', 'important');
-inner.style.setProperty('right', 'auto', 'important');
-inner.style.setProperty('transform', 'none', 'important');
-inner.style.setProperty('height', 'auto', 'important');
-inner.style.setProperty('min-height', '0px', 'important');
-inner.style.setProperty('max-height', 'none', 'important');
-inner.style.setProperty('margin-top', '0px', 'important');
-inner.style.setProperty('margin-bottom', '0px', 'important');
-if (inner.tagName !== 'HR') {
-inner.style.setProperty('padding-top', '2px', 'important');
-inner.style.setProperty('padding-bottom', '2px', 'important');
-}
-});
-}
-}
-});
-// 9. Страница "Вход в систему" (Логин / Пароль)
+// 8. Страница "Вход в систему" (/Account/Login)
 document.querySelectorAll('h1, h2, h3, h4, div, p, span').forEach(function(el) {
 if (el.closest('header') || el.closest('nav') || el.closest('footer')) return;
 var t = (el.textContent || '').replace(/\s+/g, ' ').trim();
@@ -965,807 +585,63 @@ while (box && !isRootOrUnsafe(box) && box.querySelectorAll('input').length < 2) 
 box = box.parentElement;
 }
 if (box && !isRootOrUnsafe(box) && !box.querySelector('header, nav, footer, .nd-footer-root')) {
-while (
-box.parentElement &&
-!isRootOrUnsafe(box.parentElement) &&
-!box.parentElement.querySelector('header, nav, footer, .nd-footer-root') &&
-box.parentElement.querySelectorAll('input').length === 2 &&
-box.parentElement.offsetHeight < 520
-) {
+box.classList.add('nd-oo-login-card');
+document.querySelectorAll('.nd-search-hero-box').forEach(function(sb) {
+sb.style.setProperty('display', 'none', 'important');
+});
+}
+}
+});
+// 9. Страница "Профиль" (/org/profile) — короткие поля в 1 строку, длинные на 100% ширины
+var dts = document.querySelectorAll('dl.dl-horizontal.org2 > dt');
+for (var k = 0; k < dts.length; k++) {
+var dt = dts[k];
+var dd = dt.nextElementSibling;
+if (!dd || dd.tagName !== 'DD') continue;
+var dtTxt = (dt.textContent || '').replace(/\s+/g, ' ').trim();
+var ddTxt = (dd.textContent || '').replace(/\s+/g, ' ').trim();
+var hasMedia = dd.querySelector('img, table, ul, ol');
+if (!hasMedia && dtTxt.length <= 22 && ddTxt.length > 0 && ddTxt.length <= 24 && ddTxt.indexOf('\n') === -1) {
+dt.classList.add('nd-dt-inline');
+dd.classList.add('nd-dd-inline');
+} else {
+dt.classList.remove('nd-dt-inline');
+dd.classList.remove('nd-dd-inline');
+}
+}
+// 10. Скрытие лишних блоков .docx и скрытие поиска на внутренних страницах
+document.querySelectorAll('a').forEach(function(a) {
+var t = (a.textContent || '').trim();
+if (t.indexOf('.docx') !== -1 || t.indexOf('Инструкция по') !== -1) {
+var box = a.parentElement;
+while (box && box.parentElement && !isRootOrUnsafe(box.parentElement) && !box.parentElement.querySelector('table, .nd-breadcrumb-row, .nd-grid-3') && box.parentElement.offsetHeight < 500) {
 box = box.parentElement;
 }
-box.classList.add('nd-oo-login-card');
-box.style.setProperty('display', 'block', 'important');
-box.style.setProperty('width', '86%', 'important');
-box.style.setProperty('max-width', '86%', 'important');
-box.style.setProperty('margin', '6px auto 10px auto', 'important');
-box.querySelectorAll('*').forEach(function(child) {
-if (child.tagName === 'INPUT') return;
-var bt = (child.value || child.textContent || '').replace(/\s+/g, ' ').trim();
-if (bt === 'Войти') return;
-child.style.setProperty('display', 'block', 'important');
-child.style.setProperty('padding-left', '0px', 'important');
-child.style.setProperty('padding-right', '0px', 'important');
-child.style.setProperty('margin-left', '0px', 'important');
-child.style.setProperty('margin-right', '0px', 'important');
-child.style.setProperty('width', '100%', 'important');
-child.style.setProperty('max-width', '100%', 'important');
-child.style.setProperty('flex', 'none', 'important');
-child.style.setProperty('text-align', 'left', 'important');
-});
-box.querySelectorAll('input').forEach(function(inp) {
-if (inp.type === 'submit' || inp.type === 'button') return;
-inp.style.setProperty('display', 'block', 'important');
-inp.style.setProperty('width', '100%', 'important');
-inp.style.setProperty('min-width', '100%', 'important');
-inp.style.setProperty('max-width', '100%', 'important');
-});
-box.querySelectorAll('button, [type="submit"], [type="button"], .v-btn, .btn, a, [role="button"]').forEach(function(btn) {
-var bt = (btn.value || btn.textContent || '').replace(/\s+/g, ' ').trim();
-if (bt === 'Войти') {
-btn.classList.add('nd-oo-login-submit-btn');
-btn.style.setProperty('display', 'flex', 'important');
-btn.style.setProperty('align-items', 'center', 'important');
-btn.style.setProperty('justify-content', 'center', 'important');
-btn.style.setProperty('width', '78%', 'important');
-btn.style.setProperty('max-width', '78%', 'important');
-btn.style.setProperty('min-width', '78%', 'important');
-btn.style.setProperty('height', '42px', 'important');
-btn.style.setProperty('min-height', '42px', 'important');
-btn.style.setProperty('max-height', '42px', 'important');
-btn.style.setProperty('padding', '0 20px', 'important');
-btn.style.setProperty('margin', '22px auto 0 auto', 'important');
-btn.style.setProperty('font-size', '18px', 'important');
-btn.style.setProperty('font-weight', '600', 'important');
-btn.style.setProperty('text-align', 'center', 'important');
-btn.querySelectorAll('*').forEach(function(innerBtnSpan) {
-innerBtnSpan.style.setProperty('display', 'inline', 'important');
-innerBtnSpan.style.setProperty('width', 'auto', 'important');
-innerBtnSpan.style.setProperty('text-align', 'center', 'important');
-innerBtnSpan.style.setProperty('font-size', '18px', 'important');
-innerBtnSpan.style.setProperty('font-weight', '600', 'important');
-});
+if (box && !isRootOrUnsafe(box)) box.classList.add('nd-hidden-docs');
 }
 });
-var p = box;
-for (var m = 0; m < 6 && p && !isRootOrUnsafe(p); m++) {
-if (!p.querySelector('header, nav, footer, .nd-footer-root')) {
-p.classList.add('nd-oo-login-parent-reset');
-p.style.setProperty('padding-top', '0px', 'important');
-p.style.setProperty('padding-bottom', '0px', 'important');
-p.style.setProperty('margin-top', '0px', 'important');
-p.style.setProperty('margin-bottom', '0px', 'important');
-p.style.setProperty('min-height', '0px', 'important');
-var prevSib = p.previousElementSibling;
-while (prevSib) {
-if (!prevSib.querySelector('input, header, nav, footer') && (prevSib.innerText || '').trim() === '') {
-prevSib.classList.add('nd-hidden-block');
+var path = window.location.pathname.toLowerCase();
+var isHome = (path === '/' || path === '/home' || path === '/home/index');
+if (!isHome && (document.querySelector('.breadcrumb, .nd-breadcrumb-row') || document.querySelector('.dataTables_wrapper') || path.indexOf('/acc') !== -1 || path.indexOf('/org') !== -1 || path.indexOf('/login') !== -1)) {
+document.querySelectorAll('.nd-search-hero-box').forEach(function(sb) {
+sb.style.setProperty('display', 'none', 'important');
+});
 }
-prevSib = prevSib.previousElementSibling;
-}
-var nextSib = p.nextElementSibling;
-while (nextSib) {
-if (!nextSib.querySelector('input, header, nav, footer, .nd-footer-root') && (nextSib.innerText || '').trim() === '') {
-nextSib.classList.add('nd-hidden-block');
-}
-nextSib = nextSib.nextElementSibling;
-}
-}
-p = p.parentElement;
-}
-}
+// 11. Плитки в Личном кабинете
+if (path.indexOf('/acc') !== -1) {
+var cabinetTiles = ['Профиль', 'Дети', 'Сертификаты', 'Заявки', 'Избранное', 'Инвентаризация', 'Мои программы', 'Журналы ДО'];
+cabinetTiles.forEach(function(title) {
+document.querySelectorAll('a, div, span').forEach(function(el) {
+if (el.textContent && el.textContent.trim() === title) {
+if (el.closest('header') || el.closest('nav')) return;
+var grid = findGridContainer(el, 2, 20);
+if (grid) grid.classList.add('nd-grid-3');
 }
 });
-    // v43: Фикс окна "Личный кабинет" (заголовок в 1 строку, крестик в угол, кнопка ГИС ЕЛК внутри карточки)
-    document.querySelectorAll('a, button, div, span').forEach(function(el) {
-      var t = (el.textContent || '').replace(/\s+/g, ' ').trim();
-      if (t === 'Вход через ГИС ЕЛК') {
-        var btnEl = el.closest('a, button, [role="button"]') || el;
-        var dlgCard = btnEl.closest('.v-card, .v-dialog, [role="dialog"]') || btnEl.parentElement.parentElement;
-        if (dlgCard && !isRootOrUnsafe(dlgCard)) {
-          dlgCard.classList.add('nd-lk-modal-card');
-          dlgCard.style.setProperty('position', 'relative', 'important');
-          dlgCard.style.setProperty('height', 'auto', 'important');
-          dlgCard.style.setProperty('min-height', '0px', 'important');
-          dlgCard.style.setProperty('padding', '14px 16px 20px 16px', 'important');
-          if (btnEl.parentElement && btnEl.parentElement !== dlgCard) {
-            btnEl.parentElement.classList.add('nd-lk-modal-btn-wrap');
-            btnEl.parentElement.style.setProperty('position', 'static', 'important');
-            btnEl.parentElement.style.setProperty('bottom', 'auto', 'important');
-            btnEl.parentElement.style.setProperty('transform', 'none', 'important');
-            btnEl.parentElement.style.setProperty('margin', '14px 0 0 0', 'important');
-          }
-          dlgCard.querySelectorAll('h1, h2, h3, h4, div, span, p').forEach(function(h) {
-            if ((h.textContent || '').replace(/\s+/g, ' ').trim() === 'Личный кабинет' && h.children.length === 0) {
-              h.style.setProperty('white-space', 'nowrap', 'important');
-              h.style.setProperty('font-size', '20px', 'important');
-              if (h.parentElement && h.parentElement !== dlgCard) h.parentElement.classList.add('nd-lk-modal-title-row');
-            }
-          });
-          dlgCard.querySelectorAll('button, a, span, i, div').forEach(function(x) {
-            var xt = (x.textContent || '').trim();
-            if ((xt === '×' || xt === '✕' || xt === 'x' || xt === 'X' || (x.className && String(x.className).indexOf('close') !== -1)) && x !== dlgCard && !x.contains(btnEl) && x.offsetWidth <= 50) {
-              x.classList.add('nd-lk-modal-close-btn');
-              x.style.setProperty('position', 'absolute', 'important');
-              x.style.setProperty('top', '8px', 'important');
-              x.style.setProperty('right', '10px', 'important');
-              x.style.setProperty('width', '34px', 'important');
-              x.style.setProperty('height', '34px', 'important');
-              x.style.setProperty('font-size', '26px', 'important');
-              x.style.setProperty('display', 'flex', 'important');
-              x.style.setProperty('align-items', 'center', 'important');
-              x.style.setProperty('justify-content', 'center', 'important');
-            }
-          });
-        }
-      }
-    });
-
-    // v43: Фикс карточки "Вход в систему" (убираем левый отступ формы и сжимаем высоту кнопки Войти)
-    document.querySelectorAll('.nd-oo-login-card').forEach(function(card) {
-      card.style.setProperty('padding', '18px 16px', 'important');
-      card.style.setProperty('margin', '18px auto 14px auto', 'important');
-      card.querySelectorAll('div, form, section, [class*="col-"], .row').forEach(function(w) {
-        w.style.setProperty('padding-left', '0px', 'important');
-        w.style.setProperty('padding-right', '0px', 'important');
-        w.style.setProperty('margin-left', '0px', 'important');
-        w.style.setProperty('margin-right', '0px', 'important');
-      });
-      card.querySelectorAll('button, input[type="submit"], input[type="button"], .v-btn, [role="button"]').forEach(function(b) {
-        var bt = (b.value || b.textContent || '').replace(/\s+/g, ' ').trim();
-        if (bt === 'Войти') {
-          b.classList.add('nd-oo-login-submit-btn');
-          b.style.setProperty('display', 'flex', 'important');
-          b.style.setProperty('align-items', 'center', 'important');
-          b.style.setProperty('justify-content', 'center', 'important');
-          b.style.setProperty('width', '78%', 'important');
-          b.style.setProperty('min-width', '78%', 'important');
-          b.style.setProperty('max-width', '78%', 'important');
-          b.style.setProperty('height', '44px', 'important');
-          b.style.setProperty('min-height', '44px', 'important');
-          b.style.setProperty('max-height', '44px', 'important');
-          b.style.setProperty('margin', '22px auto 4px auto', 'important');
-          b.style.setProperty('font-size', '19px', 'important');
-          b.style.setProperty('font-weight', '600', 'important');
-          b.style.setProperty('text-align', 'center', 'important');
-        }
-      });
-    });
-
-        // v44: Фикс шапки (высота 44px), центрирование кнопки ГИС ЕЛК и кнопки Войти
-    
-    document.querySelectorAll('.nd-lk-modal-card').forEach(function(dlgCard) {
-      var btnEl = dlgCard.querySelector('.nd-lk-modal-btn-center');
-      if (btnEl) {
-        btnEl.style.setProperty('margin', '16px auto 0 auto', 'important');
-        btnEl.style.setProperty('float', 'none', 'important');
-      }
-      var closeX = dlgCard.parentElement ? dlgCard.parentElement.querySelector('.nd-lk-modal-close-btn') : null;
-      if (closeX && closeX.parentElement !== dlgCard) {
-        dlgCard.appendChild(closeX);
-      }
-    });
-    document.querySelectorAll('.nd-oo-login-card button, .nd-oo-login-card input[type="submit"], .nd-oo-login-card .v-btn').forEach(function(b) {
-      b.style.setProperty('display', 'flex', 'important');
-      b.style.setProperty('align-items', 'center', 'important');
-      b.style.setProperty('justify-content', 'center', 'important');
-      b.style.setProperty('width', '78%', 'important');
-      b.style.setProperty('min-width', '78%', 'important');
-      b.style.setProperty('max-width', '78%', 'important');
-      b.style.setProperty('height', '44px', 'important');
-      b.style.setProperty('min-height', '44px', 'important');
-      b.style.setProperty('max-height', '44px', 'important');
-      b.style.setProperty('margin', '20px auto 0 auto', 'important');
-      b.style.setProperty('font-size', '19px', 'important');
-      b.style.setProperty('text-align', 'center', 'important');
-      b.querySelectorAll('*').forEach(function(sp) {
-        sp.style.setProperty('display', 'inline-block', 'important');
-        sp.style.setProperty('width', 'auto', 'important');
-        sp.style.setProperty('text-align', 'center', 'important');
-        sp.style.setProperty('margin', '0 auto', 'important');
-      });
-    });
-
-        // v46: Убираем лишнюю высоту шапки и выравниваем открытое бургер-меню
-    var hdrFixed = document.querySelector('.nd-header-fixed');
-    if (hdrFixed) {
-      var curH = hdrFixed;
-      while (curH && curH.tagName !== 'BODY' && curH.tagName !== 'HTML') {
-        if (!curH.querySelector('input') && curH.textContent.indexOf('Наши контакты') === -1) {
-          curH.style.setProperty('height', 'auto', 'important');
-          curH.style.setProperty('min-height', '0px', 'important');
-          curH.style.setProperty('max-height', 'none', 'important');
-          if (curH !== hdrFixed) {
-            curH.style.setProperty('padding-top', '2px', 'important');
-            curH.style.setProperty('padding-bottom', '2px', 'important');
-          }
-        }
-        curH = curH.parentElement;
-      }
-    }
-    var navMain = null, navCert = null;
-    document.querySelectorAll('a, div, span, li').forEach(function(el) {
-      var t = (el.textContent || '').replace(/\s+/g, ' ').trim();
-      if (t === 'Главная' && !el.closest('.nd-breadcrumb-row') && (!navMain || el.innerHTML.length < navMain.innerHTML.length)) navMain = el;
-      if (t === 'Обратная связь' && (!navCert || el.innerHTML.length < navCert.innerHTML.length)) navCert = el;
-    });
-    if (navMain && navCert) {
-      var menuBox = findCommonAncestor(navMain, navCert);
-      if (menuBox && !isRootOrUnsafe(menuBox) && menuBox.textContent.indexOf('Наши контакты') === -1) {
-        menuBox.classList.add('nd-mobile-nav-list');
-      }
-    }
-    document.querySelectorAll('a, button, div').forEach(function(el) {
-      var t = (el.textContent || '').replace(/\s+/g, ' ').trim();
-      if (t === 'Вход для ОО' && el.parentElement && !isRootOrUnsafe(el.parentElement)) {
-        el.parentElement.classList.add('nd-mobile-login-menu');
-      }
-    });
-
-        // v50: Скрытие поиска и пустого отступа на странице /Account/Login
-    if (document.querySelector('.nd-oo-login-card') || window.location.href.toLowerCase().indexOf('login') !== -1) {
-      document.querySelectorAll('.nd-search-hero-box').forEach(function(sb) {
-        sb.style.setProperty('display', 'none', 'important');
-      });
-      var hdr50 = document.querySelector('.nd-header-root') || document.querySelector('header');
-      var card50 = document.querySelector('.nd-oo-login-card');
-      if (hdr50 && card50) {
-        var hb50 = hdr50.getBoundingClientRect().bottom;
-        var ct50 = card50.getBoundingClientRect().top;
-        document.querySelectorAll('div, section').forEach(function(el) {
-          if (el === hdr50 || hdr50.contains(el) || el.contains(hdr50)) return;
-          if (el === card50 || card50.contains(el) || el.contains(card50)) return;
-          var r = el.getBoundingClientRect();
-          if (r.height > 15 && r.top >= hb50 - 5 && r.bottom <= ct50 + 5 && (el.innerText || '').trim() === '') {
-            el.style.setProperty('display', 'none', 'important');
-          }
-        });
-      }
-    }
-
-        // v54: Фикс шапки на всех страницах, скрытие поиска в ЛК, оформление блоков .docx и скрытие закрытых модалок
-    var hdr54 = document.querySelector('.nd-header-root') || document.querySelector('header');
-    if (hdr54) {
-      var p54 = hdr54.parentElement;
-      while (p54 && p54.tagName !== 'BODY' && p54.tagName !== 'HTML') {
-        p54.style.setProperty('height', 'auto', 'important');
-        p54.style.setProperty('min-height', '0px', 'important');
-        p54.style.setProperty('max-height', 'none', 'important');
-        p54 = p54.parentElement;
-      }
-      var fixed54 = hdr54.querySelector('.nd-header-fixed');
-      if (fixed54) {
-        hdr54.querySelectorAll('div, ul').forEach(function(d) {
-          if (false) {
-            d.style.setProperty('display', 'none', 'important');
-          }
-        });
-      }
-    }
-
-    document.querySelectorAll('a').forEach(function(a) {
-      if ((a.textContent || '').indexOf('.docx') !== -1 || (a.textContent || '').indexOf('Инструкция по') !== -1) {
-        var box = a.parentElement;
-        while (box && box.parentElement && !box.parentElement.querySelector('.nd-grid-3') && box.parentElement.tagName !== 'MAIN' && box.parentElement.tagName !== 'BODY' && box.parentElement.offsetHeight < 360) {
-          box = box.parentElement;
-        }
-        if (box && !isRootOrUnsafe(box)) box.classList.add('nd-lk-docs-box');
-      }
-    });
-
-    var path54 = window.location.pathname.toLowerCase();
-    var isHome54 = (path54 === '/' || path54 === '/home' || path54 === '/home/index');
-    if (!isHome54 && (document.querySelector('.nd-breadcrumb-row') || document.querySelector('.nd-lk-docs-box') || document.querySelector('.dataTables_wrapper') || path54.indexOf('/acc') !== -1 || path54.indexOf('/login') !== -1)) {
-      document.querySelectorAll('.nd-search-hero-box').forEach(function(sb) {
-        sb.style.setProperty('display', 'none', 'important');
-      });
-    }
-
-        // v57: Компактный сворачиваемый блок инструкций .docx и выравнивание кнопок "Выгрузить в Excel / Добавить..."
-    document.querySelectorAll('.nd-lk-docs-box').forEach(function(box) {
-      if (box.dataset.ndDocsToggle === '1') return;
-      box.dataset.ndDocsToggle = '1';
-      if (box.offsetHeight > 110) {
-        box.classList.add('nd-docs-collapsed');
-        var bar = document.createElement('div');
-        bar.className = 'nd-docs-toggle-bar';
-        bar.innerHTML = '<span>Инструкции по работе с разделом (.docx)</span><span>▼</span>';
-        bar.onclick = function() {
-          var collapsed = box.classList.toggle('nd-docs-collapsed');
-          bar.lastChild.textContent = collapsed ? '▼' : '▲';
-        };
-        box.insertBefore(bar, box.firstChild);
-      }
-    });
-    var btnExcel = null, btnAddProg = null;
-    document.querySelectorAll('a, button').forEach(function(b) {
-      var t = (b.textContent || '').replace(/\s+/g, ' ').trim();
-      if (t.indexOf('Выгрузить в Excel') !== -1) btnExcel = b;
-      if (t.indexOf('Добавить краткосрочную программу') !== -1) btnAddProg = b;
-    });
-    if (btnExcel && btnAddProg) {
-      var pRow = findCommonAncestor(btnExcel, btnAddProg);
-      if (pRow && !isRootOrUnsafe(pRow)) pRow.classList.add('nd-prog-btns-row');
-    }
-
-        // v60: Скрытие всех блоков с инструкциями .docx, пустоты под шапкой, фикс 3 кнопок фильтра и пагинации
-    document.querySelectorAll('a').forEach(function(a) {
-      var t = (a.textContent || '').trim();
-      if (t.indexOf('.docx') !== -1 || t.indexOf('Инструкция по') !== -1 || t.indexOf('Подача заявления на дополнительное') !== -1 || t.indexOf('Описание раздела') !== -1) {
-        var box = a.parentElement;
-        while (box && box.parentElement && !isRootOrUnsafe(box.parentElement) && !box.parentElement.querySelector('table, .nd-breadcrumb-row, .nd-grid-3') && box.parentElement.offsetHeight < 500) {
-          box = box.parentElement;
-        }
-        if (box && !isRootOrUnsafe(box)) box.classList.add('nd-hidden-docs');
-      }
-    });
-    var hdr60 = document.querySelector('.nd-header-root') || document.querySelector('header');
-    var crumb60 = document.querySelector('.nd-breadcrumb-row') || document.querySelector('main h1, main h2, main h3');
-    if (hdr60 && crumb60) {
-      var hb60 = hdr60.getBoundingClientRect().bottom;
-      var ct60 = crumb60.getBoundingClientRect().top;
-      if (ct60 - hb60 > 20) {
-        document.querySelectorAll('div, section').forEach(function(el) {
-          if (el === hdr60 || hdr60.contains(el) || el.contains(hdr60)) return;
-          if (el === crumb60 || crumb60.contains(el) || el.contains(crumb60)) return;
-          var r = el.getBoundingClientRect();
-          if (r.height > 15 && r.top >= hb60 - 5 && r.bottom <= ct60 + 5 && (el.innerText || '').trim() === '') {
-            el.style.setProperty('display', 'none', 'important');
-          }
-        });
-      }
-    }
-    var bFilt = null, bReset = null;
-    document.querySelectorAll('a, button, input[type="submit"], input[type="button"]').forEach(function(b) {
-      var t = (b.value || b.textContent || '').replace(/\s+/g, ' ').trim();
-      if (t === 'Фильтровать') bFilt = b;
-      if (t.indexOf('Сброс') !== -1) bReset = b;
-    });
-    if (bFilt && bReset) {
-      var fRow = findCommonAncestor(bFilt, bReset);
-      if (fRow && !isRootOrUnsafe(fRow) && fRow.children.length >= 2 && fRow.children.length <= 4) {
-        fRow.classList.add('nd-filter-btns-3');
-      }
-    }
-    document.querySelectorAll('.dataTables_paginate a, .dataTables_paginate button, .page-link').forEach(function(pBtn) {
-      var pt = (pBtn.textContent || '').trim();
-      if (pt.indexOf('Предыдущ') !== -1) pBtn.textContent = '‹';
-      if (pt.indexOf('Следующ') !== -1) pBtn.textContent = '›';
-    });
-
-        // v62: Убираем белый фон у родительских обёрток плиток в Личном кабинете
-    document.querySelectorAll('.nd-grid-3').forEach(function(g) {
-      g.classList.add('nd-lk-tiles-parent');
-      if (g.parentElement && !isRootOrUnsafe(g.parentElement)) g.parentElement.classList.add('nd-lk-tiles-parent');
-    });
-
-        // v63: Точные правила на основе исходного HTML (шапка, меню аккаунта, плитки, страница группы)
-    document.querySelectorAll('.header__content').forEach(function(el) {
-      el.style.setProperty('display', 'none', 'important');
-    });
-    var bEditG = null, bSchedG = null;
-    document.querySelectorAll('a, button').forEach(function(b) {
-      var t = (b.textContent || '').replace(/\s+/g, ' ').trim();
-      if (t === 'Изменить') bEditG = b;
-      if (t === 'Расписание') bSchedG = b;
-    });
-    if (bEditG && bSchedG) {
-      var gRow = findCommonAncestor(bEditG, bSchedG);
-      if (gRow && !isRootOrUnsafe(gRow) && gRow.children.length >= 2 && gRow.children.length <= 4) {
-        gRow.classList.add('nd-group-btns-3');
-      }
-    }
-    document.querySelectorAll('table:not(.dataTable) tr').forEach(function(tr) {
-      if (tr.closest('header') || tr.closest('nav') || tr.closest('.dataTables_wrapper')) return;
-      if (tr.children.length === 2) {
-        var c1 = tr.children[0], c2 = tr.children[1];
-        var t1 = (c1.textContent || '').trim(), t2 = (c2.textContent || '').trim();
-        if (t1.length > 2 && t1.length < 120 && (t2.length > 0 || c2.querySelector('img, a'))) {
-          tr.classList.add('nd-profile-field-row');
-          c1.classList.add('nd-profile-field-label');
-          c2.classList.add('nd-profile-field-val');
-        }
-      }
-    });
-
-        // v67: Удаляем пустые элементы-разделители внутри сетки плиток Личного кабинета
-    document.querySelectorAll('.nd-grid-3, .account-menu').forEach(function(grid) {
-      Array.prototype.slice.call(grid.children).forEach(function(ch) {
-        if ((ch.textContent || '').trim() === '' && !ch.querySelector('img, svg, a')) {
-          ch.style.setProperty('display', 'none', 'important');
-        }
-      });
-    });
-
-        // v69: Фикс отступа над хлебными крошками, полей Профиля и высоты свёрнутых аккордеонов
-    var hdr69 = document.querySelector('.nd-header-root') || document.querySelector('header');
-    var bc69 = document.querySelector('.breadcrumb, .nd-breadcrumb-row');
-    if (hdr69 && bc69) {
-      var cur69 = bc69;
-      while (cur69 && cur69 !== document.body && !cur69.contains(hdr69)) {
-        cur69.style.setProperty('margin-top', '0px', 'important');
-        cur69.style.setProperty('padding-top', '2px', 'important');
-        var prev69 = cur69.previousElementSibling;
-        while (prev69 && prev69 !== hdr69 && !prev69.contains(hdr69)) {
-          if ((prev69.innerText || '').trim() === '' && !prev69.querySelector('input, select, table, a, button')) {
-            prev69.style.setProperty('display', 'none', 'important');
-          }
-          prev69 = prev69.previousElementSibling;
-        }
-        cur69 = cur69.parentElement;
-      }
-    }
-
-    document.querySelectorAll('div, tr, dl, p').forEach(function(row) {
-      if (row.closest('header') || row.closest('nav') || row.closest('.dataTables_wrapper') || row.closest('.nd-grid-3')) return;
-      if (row.children.length === 2) {
-        var c1 = row.children[0], c2 = row.children[1];
-        var t1 = (c1.textContent || '').replace(/\s+/g, ' ').trim();
-        var t2 = (c2.textContent || '').replace(/\s+/g, ' ').trim();
-        if (t1.length > 2 && t1.length < 90 && t1.slice(-1) === ':' && (t2.length > 0 || c2.querySelector('img, a'))) {
-          row.classList.remove('nd-profile-field-row', 'nd-kv-inline-row', 'nd-kv-stack-row');
-          c1.classList.remove('nd-profile-field-label', 'nd-kv-inline-lbl', 'nd-kv-stack-lbl');
-          c2.classList.remove('nd-profile-field-val', 'nd-kv-inline-val', 'nd-kv-stack-val');
-          if (t2.length > 0 && t2.length <= 24 && !c2.querySelector('img')) {
-            row.classList.add('nd-kv-inline-row');
-            c1.classList.add('nd-kv-inline-lbl');
-            c2.classList.add('nd-kv-inline-val');
-          } else {
-            row.classList.add('nd-kv-stack-row');
-            c1.classList.add('nd-kv-stack-lbl');
-            c2.classList.add('nd-kv-stack-val');
-          }
-        }
-      }
-    });
-
-    var accTitles = ['Основное', 'Адреса', 'Сертификаты', 'Ответственные', 'Финансы', 'Подтверждения деятельности', 'Прочее'];
-    document.querySelectorAll('div, span, h2, h3, h4, a, button').forEach(function(el) {
-      if (el.closest('header') || el.closest('nav') || el.closest('.nd-grid-3') || el.closest('.account-menu')) return;
-      var t = (el.textContent || '').replace(/\s+/g, ' ').trim();
-      if (accTitles.indexOf(t) !== -1 && el.children.length === 0) {
-        var headRow = el.parentElement;
-        while (headRow && !isRootOrUnsafe(headRow) && headRow.offsetHeight < 95 && headRow.children.length === 1) {
-          headRow = headRow.parentElement;
-        }
-        if (headRow && !isRootOrUnsafe(headRow) && headRow.offsetHeight <= 110) {
-          headRow.classList.add('nd-acc-head-compact');
-          if (headRow.parentElement && !isRootOrUnsafe(headRow.parentElement)) {
-            headRow.parentElement.classList.add('nd-acc-card-compact');
-          }
-        }
-      }
-    });
-
-        // v70: Прямое переопределение инлайн-стилей страницы Профиля
-    var isProf70 = window.location.href.toLowerCase().indexOf('profile') !== -1 || document.body.textContent.indexOf('Публичное наименование:') !== -1;
-    if (isProf70) {
-      document.querySelectorAll('h1, h2, h3, h4, div').forEach(function(el) {
-        if (el.closest('header') || el.closest('nav')) return;
-        var t = (el.textContent || '').replace(/\s+/g, ' ').trim();
-        if (t.indexOf('Муниципальное бюджетное') === 0 && t.length < 220 && el.children.length <= 1) {
-          el.style.setProperty('font-size', '12.5px', 'important');
-          el.style.setProperty('line-height', '1.25', 'important');
-          el.style.setProperty('margin', '4px 0 6px 0', 'important');
-          el.style.setProperty('padding', '0', 'important');
-        }
-      });
-
-      var bEd = null, bSp = null;
-      document.querySelectorAll('a, button').forEach(function(b) {
-        var t = (b.textContent || '').replace(/\s+/g, ' ').trim();
-        if (t === 'Изменить' && !bEd) bEd = b;
-        if (t === 'Специалисты' && !bSp) bSp = b;
-      });
-      if (bEd && bSp) {
-        var rBtn = findCommonAncestor(bEd, bSp);
-        if (rBtn && !isRootOrUnsafe(rBtn)) {
-          rBtn.classList.add('nd-prof-btn-row');
-          rBtn.style.setProperty('margin-left', '0px', 'important');
-          rBtn.style.setProperty('margin-right', '0px', 'important');
-          rBtn.style.setProperty('padding-left', '0px', 'important');
-          rBtn.style.setProperty('padding-right', '0px', 'important');
-          rBtn.style.setProperty('width', '100%', 'important');
-          [bEd, bSp].forEach(function(btn) {
-            btn.style.setProperty('height', '32px', 'important');
-            btn.style.setProperty('min-height', '32px', 'important');
-            btn.style.setProperty('max-height', '32px', 'important');
-            btn.style.setProperty('font-size', '12px', 'important');
-            btn.style.setProperty('margin', '0px', 'important');
-            btn.style.setProperty('padding', '0 6px', 'important');
-          });
-        }
-      }
-
-      document.querySelectorAll('div, tr, dl, p, li').forEach(function(row) {
-        if (row.closest('header') || row.closest('nav') || row.closest('.dataTables_wrapper')) return;
-        if (row.children.length === 2) {
-          var c1 = row.children[0], c2 = row.children[1];
-          var t1 = (c1.textContent || '').replace(/\s+/g, ' ').trim();
-          var t2 = (c2.textContent || '').replace(/\s+/g, ' ').trim();
-          if (t1.length > 2 && t1.length < 90 && t1.indexOf(':') !== -1 && (t2.length > 0 || c2.querySelector('img, a'))) {
-            row.style.setProperty('margin', '0px', 'important');
-            row.style.setProperty('padding', '4px 0', 'important');
-            row.style.setProperty('width', '100%', 'important');
-            row.style.setProperty('max-width', '100%', 'important');
-            row.style.setProperty('border-bottom', '1px solid #f1f5f9', 'important');
-
-            c1.style.setProperty('margin', '0px', 'important');
-            c1.style.setProperty('padding', '0px', 'important');
-            c1.style.setProperty('font-size', '12px', 'important');
-            c1.style.setProperty('line-height', '1.2', 'important');
-            c1.style.setProperty('color', '#64748b', 'important');
-
-            c2.style.setProperty('margin', '0px', 'important');
-            c2.style.setProperty('padding', '0px', 'important');
-            c2.style.setProperty('font-size', '12.5px', 'important');
-            c2.style.setProperty('line-height', '1.28', 'important');
-            c2.style.setProperty('color', '#1e293b', 'important');
-            c2.style.setProperty('text-align', 'left', 'important');
-
-            if (t2.length > 0 && t2.length <= 24 && !c2.querySelector('img')) {
-              row.style.setProperty('display', 'flex', 'important');
-              row.style.setProperty('flex-direction', 'row', 'important');
-              row.style.setProperty('align-items', 'baseline', 'important');
-              row.style.setProperty('gap', '6px', 'important');
-              c1.style.setProperty('width', 'auto', 'important');
-              c1.style.setProperty('flex', '0 0 auto', 'important');
-              c1.style.setProperty('white-space', 'nowrap', 'important');
-              c2.style.setProperty('width', 'auto', 'important');
-              c2.style.setProperty('flex', '1 1 auto', 'important');
-            } else {
-              row.style.setProperty('display', 'flex', 'important');
-              row.style.setProperty('flex-direction', 'column', 'important');
-              row.style.setProperty('align-items', 'stretch', 'important');
-              c1.style.setProperty('display', 'block', 'important');
-              c1.style.setProperty('width', '100%', 'important');
-              c1.style.setProperty('white-space', 'nowrap', 'important');
-              c1.style.setProperty('margin-bottom', '2px', 'important');
-              c2.style.setProperty('display', 'block', 'important');
-              c2.style.setProperty('width', '100%', 'important');
-              c2.style.setProperty('max-width', '100%', 'important');
-              c2.style.setProperty('white-space', 'normal', 'important');
-            }
-          }
-        }
-      });
-
-      var accList70 = ['Основное', 'Адреса', 'Сертификаты', 'Ответственные', 'Финансы', 'Подтверждения деятельности', 'Прочее'];
-      document.querySelectorAll('div, span, h2, h3, h4, a, button').forEach(function(el) {
-        if (el.closest('header') || el.closest('nav')) return;
-        var t = (el.textContent || '').replace(/\s+/g, ' ').trim();
-        if (accList70.indexOf(t) !== -1 && el.children.length === 0) {
-          el.style.setProperty('font-size', '12.5px', 'important');
-          el.style.setProperty('line-height', '1.2', 'important');
-          el.style.setProperty('margin', '0px', 'important');
-          el.style.setProperty('padding', '0px', 'important');
-          var bar = el.parentElement;
-          for (var k = 0; k < 3 && bar && !isRootOrUnsafe(bar); k++) {
-            if (bar.offsetHeight > 0 && bar.offsetHeight <= 115 && !bar.querySelector('table') && bar.textContent.indexOf('Код ОО:') === -1) {
-              bar.style.setProperty('min-height', '34px', 'important');
-              bar.style.setProperty('height', '34px', 'important');
-              bar.style.setProperty('max-height', '34px', 'important');
-              bar.style.setProperty('padding-top', '0px', 'important');
-              bar.style.setProperty('padding-bottom', '0px', 'important');
-              bar.style.setProperty('margin-top', '0px', 'important');
-              bar.style.setProperty('margin-bottom', '0px', 'important');
-              bar.style.setProperty('display', 'flex', 'important');
-              bar.style.setProperty('align-items', 'center', 'important');
-            }
-            bar = bar.parentElement;
-          }
-        }
-      });
-    }
-
-        // v71: Жёсткий перехват ячеек Профиля (Код ОО в строку, длинные поля на 100% ширины) и возврат модалки #loginForm
-    document.querySelectorAll('td, th, div, span, dt').forEach(function(cell) {
-      if (cell.closest('header') || cell.closest('nav') || cell.closest('.dataTables_wrapper')) return;
-      var t = (cell.textContent || '').replace(/\s+/g, ' ').trim();
-      if (t.length > 2 && t.length < 85 && t.slice(-1) === ':' && cell.children.length === 0) {
-        var row = cell.parentElement;
-        if (row && row.children.length === 2) {
-          var valCell = row.children[1];
-          var vt = (valCell.textContent || '').replace(/\s+/g, ' ').trim();
-          var tbl = row.closest('table');
-          if (tbl) tbl.classList.add('nd-prof-tbl-block');
-          if (vt.length > 0 && vt.length <= 24 && !valCell.querySelector('img')) {
-            row.classList.add('nd-prof-tr-inline');
-          } else {
-            row.classList.add('nd-prof-tr-stack');
-          }
-        }
-      }
-    });
-
-        // v73: Жесткий поиск строк "Ключ: Значение" в Профиле через TreeWalker
-    var walker73 = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
-    var tNode;
-    while ((tNode = walker73.nextNode())) {
-      var txt = (tNode.nodeValue || '').replace(/\s+/g, ' ').trim();
-      if (txt.length > 2 && txt.length < 85 && txt.slice(-1) === ':') {
-        var el = tNode.parentElement;
-        if (!el || el.closest('header') || el.closest('nav') || el.closest('.dataTables_wrapper')) continue;
-        var row = el.parentElement;
-        while (row && !isRootOrUnsafe(row) && row.children.length < 2) {
-          row = row.parentElement;
-        }
-        if (row && !isRootOrUnsafe(row) && row.children.length === 2) {
-          var col1 = row.children[0];
-          var col2 = row.children[1];
-          var valTxt = (col2.textContent || '').replace(/\s+/g, ' ').trim();
-          row.style.setProperty('width', '100%', 'important');
-          row.style.setProperty('max-width', '100%', 'important');
-          row.style.setProperty('margin', '0px', 'important');
-          row.style.setProperty('padding', '5px 0', 'important');
-          row.style.setProperty('border-bottom', '1px solid #f1f5f9', 'important');
-
-          col1.style.setProperty('margin', '0px', 'important');
-          col1.style.setProperty('padding', '0px', 'important');
-          col1.style.setProperty('font-size', '12px', 'important');
-          col1.style.setProperty('color', '#64748b', 'important');
-
-          col2.style.setProperty('margin', '0px', 'important');
-          col2.style.setProperty('padding', '0px', 'important');
-          col2.style.setProperty('font-size', '12.5px', 'important');
-          col2.style.setProperty('color', '#1e293b', 'important');
-          col2.style.setProperty('text-align', 'left', 'important');
-
-          if (valTxt.length > 0 && valTxt.length <= 24 && !col2.querySelector('img')) {
-            row.style.setProperty('display', 'flex', 'important');
-            row.style.setProperty('flex-direction', 'row', 'important');
-            row.style.setProperty('align-items', 'baseline', 'important');
-            row.style.setProperty('gap', '6px', 'important');
-            col1.style.setProperty('width', 'auto', 'important');
-            col1.style.setProperty('flex', '0 0 auto', 'important');
-            col1.style.setProperty('white-space', 'nowrap', 'important');
-            col2.style.setProperty('width', 'auto', 'important');
-            col2.style.setProperty('flex', '1 1 auto', 'important');
-          } else {
-            row.style.setProperty('display', 'flex', 'important');
-            row.style.setProperty('flex-direction', 'column', 'important');
-            row.style.setProperty('align-items', 'stretch', 'important');
-            col1.style.setProperty('display', 'block', 'important');
-            col1.style.setProperty('width', '100%', 'important');
-            col1.style.setProperty('max-width', '100%', 'important');
-            col1.style.setProperty('white-space', 'nowrap', 'important');
-            col1.style.setProperty('margin-bottom', '3px', 'important');
-            col2.style.setProperty('display', 'block', 'important');
-            col2.style.setProperty('width', '100%', 'important');
-            col2.style.setProperty('max-width', '100%', 'important');
-            col2.style.setProperty('white-space', 'normal', 'important');
-            col2.querySelectorAll('*').forEach(function(ch) {
-              ch.style.setProperty('margin-left', '0px', 'important');
-              ch.style.setProperty('padding-left', '0px', 'important');
-              ch.style.setProperty('width', '100%', 'important');
-              ch.style.setProperty('max-width', '100%', 'important');
-              ch.style.setProperty('text-align', 'left', 'important');
-            });
-          }
-        }
-      }
-    }
-
-        // v74: Короткие поля внутри main .row-fluid, .content .row-fluid, .block-white .row-fluid, .accordion-inner .row-fluid (например, Код ОО: 340059) ставим в 1 строку
-    document.querySelectorAll('main .row-fluid, .content .row-fluid, .block-white .row-fluid, .accordion-inner .row-fluid').forEach(function(rf) {
-      var spans = rf.querySelectorAll(':scope > [class*="span"]');
-      if (spans.length === 2) {
-        var vTxt = (spans[1].textContent || '').replace(/\s+/g, ' ').trim();
-        if (vTxt.length > 0 && vTxt.length <= 24 && !spans[1].querySelector('img')) {
-          rf.classList.add('nd-inline-span-row');
-        }
-      }
-    });
-    // Переносим #loginForm в document.body, чтобы правила шапки никогда не перекрывали модальное окно входа
-    var lf74 = document.getElementById('loginForm');
-    if (lf74) { lf74.style.setProperty('position', 'fixed', 'important'); lf74.style.setProperty('top', '64px', 'important'); lf74.style.setProperty('bottom', 'auto', 'important'); lf74.style.setProperty('left', '0px', 'important'); lf74.style.setProperty('right', '0px', 'important'); lf74.style.setProperty('z-index', '99999', 'important'); }
-
-        // v75: Поиск всех .row-fluid с 2 колонками span* по всей странице Профиля
-    document.querySelectorAll('.row-fluid').forEach(function(rf) {
-      if (rf.closest('header') || rf.closest('nav') || rf.closest('#loginForm')) return;
-      var spans = Array.prototype.filter.call(rf.children, function(c) {
-        return c.className && String(c.className).indexOf('span') !== -1;
-      });
-      if (spans.length === 2) {
-        var vTxt = (spans[1].textContent || '').replace(/\s+/g, ' ').trim();
-        if (vTxt.length > 0 && vTxt.length <= 24 && !spans[1].querySelector('img')) {
-          rf.classList.add('nd-inline-span-row');
-        }
-      }
-    });
-
-        // v76: Переносим #loginForm в document.body (чтобы вытащить из скрытого .header__content) и фиксируем на top:64px
-    var lf76 = document.getElementById('loginForm');
-    if (lf76) {
-      
-      lf76.style.setProperty('position', 'fixed', 'important');
-      lf76.style.setProperty('top', '64px', 'important');
-      lf76.style.setProperty('bottom', 'auto', 'important');
-      lf76.style.setProperty('left', '0px', 'important');
-      lf76.style.setProperty('right', '0px', 'important');
-      lf76.style.setProperty('z-index', '99999', 'important');
-    }
-
-        // v77: Страховочный обработчик клика на "Войти" для гарантированного открытия #loginForm
-    document.querySelectorAll('a, button').forEach(function(el) {
-      var t = (el.textContent || '').replace(/\s+/g, ' ').trim();
-      if (t === 'Войти' && !el.closest('#loginForm') && !el.closest('.nd-oo-login-card') && el.dataset.ndLoginBound !== '1') {
-        el.dataset.ndLoginBound = '1';
-        el.addEventListener('click', function(e) {
-          var lf = document.getElementById('loginForm');
-          if (lf) {
-            e.preventDefault();
-            e.stopPropagation();
-            lf.classList.remove('hide');
-            lf.classList.add('in');
-            lf.style.setProperty('display', 'block', 'important');
-            lf.style.setProperty('position', 'fixed', 'important');
-            lf.style.setProperty('top', '64px', 'important');
-            lf.style.setProperty('left', '0px', 'important');
-            lf.style.setProperty('right', '0px', 'important');
-            lf.style.setProperty('z-index', '99999', 'important');
-          }
-        }, true);
-      }
-    });
-    var lfClose77 = document.querySelector('#loginForm .close, #loginForm button.close');
-    if (lfClose77 && lfClose77.dataset.ndCloseBound !== '1') {
-      lfClose77.dataset.ndCloseBound = '1';
-      lfClose77.addEventListener('click', function(e) {
-        var lf = document.getElementById('loginForm');
-        if (lf) {
-          e.preventDefault();
-          lf.classList.remove('in');
-          lf.classList.add('hide');
-          lf.style.setProperty('display', 'none', 'important');
-        }
-      }, true);
-    }
-
-        // v78: Выносим #loginForm в document.body прямо в момент клика по "Войти", чтобы выйти из скрытого .header__content
-    document.querySelectorAll('a, button').forEach(function(el) {
-      var t = (el.textContent || '').replace(/\s+/g, ' ').trim();
-      if (t === 'Войти' && !el.closest('#loginForm') && !el.closest('.nd-oo-login-card') && el.dataset.ndLoginV78 !== '1') {
-        el.dataset.ndLoginV78 = '1';
-        el.addEventListener('click', function(e) {
-          var lf = document.getElementById('loginForm');
-          if (lf) {
-            e.preventDefault();
-            e.stopPropagation();
-            if (lf.parentElement !== document.body) {
-              document.body.appendChild(lf);
-            }
-            lf.classList.remove('hide');
-            lf.classList.add('in');
-            lf.style.setProperty('display', 'block', 'important');
-            lf.style.setProperty('visibility', 'visible', 'important');
-            lf.style.setProperty('opacity', '1', 'important');
-            lf.style.setProperty('position', 'fixed', 'important');
-            lf.style.setProperty('top', '64px', 'important');
-            lf.style.setProperty('left', '0px', 'important');
-            lf.style.setProperty('right', '0px', 'important');
-            lf.style.setProperty('z-index', '99999', 'important');
-          }
-        }, true);
-      }
-    });
-    var lfClose78 = document.querySelector('#loginForm .close, #loginForm button.close');
-    if (lfClose78 && lfClose78.dataset.ndCloseV78 !== '1') {
-      lfClose78.dataset.ndCloseV78 = '1';
-      lfClose78.addEventListener('click', function(e) {
-        var lf = document.getElementById('loginForm');
-        if (lf) {
-          e.preventDefault();
-          lf.classList.remove('in');
-          lf.classList.add('hide');
-          lf.style.setProperty('display', 'none', 'important');
-        }
-      }, true);
-    }
-
-    // 10. Подвал
-var elCopy = null;
-var elMail1 = null;
+});
+}
+// 12. Подвал
+var elCopy = null, elMail1 = null;
 document.querySelectorAll('div, p, span, a').forEach(function(el) {
 var t = (el.textContent || '').trim();
 if (t.indexOf('Министерство образования Оренбургской области') !== -1 && t.length < 90) {
@@ -1796,45 +672,10 @@ titleBox.parentElement.classList.add('nd-footer-root');
 compactAncestors(titleBox, 4);
 }
 });
-// 11. Кнопка "Наверх"
-document.querySelectorAll('button, a, div').forEach(function(el) {
-var st = window.getComputedStyle(el);
-if (st.position === 'fixed') {
-var rect = el.getBoundingClientRect();
-if (rect.width > 0 && rect.width <= 70 && rect.right > window.innerWidth - 70 && rect.bottom > window.innerHeight - 120 && (el.textContent || '').trim() === '') {
-el.classList.add('nd-scroll-top-btn');
-}
-}
-});
-// 12. Плитки в Личном кабинете
-if (window.location.pathname.indexOf('/acc') !== -1) {
-var cabinetTiles = ['Профиль', 'Дети', 'Сертификаты', 'Заявки', 'Избранное', 'Инвентаризация', 'Мои программы', 'Журналы ДО'];
-cabinetTiles.forEach(function(title) {
-document.querySelectorAll('a, div, span').forEach(function(el) {
-if (el.textContent && el.textContent.trim() === title) {
-if (el.closest('header') || el.closest('nav')) return;
-var grid = findGridContainer(el, 2, 20);
-if (grid) {
-grid.classList.add('nd-grid-3');
-}
-}
-});
-});
-}
-// 13. Кнопки над таблицами
-document.querySelectorAll('a, button').forEach(function(btn) {
-if (btn.textContent && (btn.textContent.indexOf('Добавить учащегося') !== -1 || btn.textContent.indexOf('Предоставить доступ') !== -1)) {
-if (btn.parentElement && !isRootOrUnsafe(btn.parentElement)) {
-btn.parentElement.style.display = 'flex';
-btn.parentElement.style.flexWrap = 'wrap';
-btn.parentElement.style.gap = '8px';
-}
-btn.style.flex = '1 1 auto';
-btn.style.maxWidth = '100%';
-}
-});
 }
 adaptNavigatorLayout();
+setTimeout(adaptNavigatorLayout, 400);
+setTimeout(adaptNavigatorLayout, 1200);
 if (!window._ndObserverAttached) {
 window._ndObserverAttached = true;
 var timer = null;
