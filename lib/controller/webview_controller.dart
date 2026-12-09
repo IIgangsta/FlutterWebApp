@@ -457,7 +457,11 @@ class WebViewerController extends GetxController {
 'main .row-fluid.nd-inline-span-row > [class*="span"], .content .row-fluid.nd-inline-span-row > [class*="span"], .block-white .row-fluid.nd-inline-span-row > [class*="span"] { width: auto !important; flex: 0 0 auto !important; margin: 0 !important; }',
 '.header__top, .nd-header-fixed { display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; align-items: center !important; justify-content: space-between !important; width: 100% !important; padding-right: 0 !important; position: relative !important; }',
 '.header__burger, .menu-btn, .header__top button, .nd-header-fixed button { position: static !important; top: auto !important; right: auto !important; transform: none !important; margin-left: auto !important; order: 10 !important; flex-shrink: 0 !important; }',
-'body > #loginForm, #loginForm { position: fixed !important; top: 64px !important; bottom: auto !important; left: 0 !important; right: 0 !important; width: 100vw !important; max-width: 100vw !important; z-index: 99999 !important; margin: 0 !important; padding: 0 12px !important; }'
+'body > #loginForm, #loginForm { position: fixed !important; top: 64px !important; bottom: auto !important; left: 0 !important; right: 0 !important; width: 100vw !important; max-width: 100vw !important; z-index: 99999 !important; margin: 0 !important; padding: 0 12px !important; }',
+'header.header, header, .nd-header-root { position: relative !important; }',
+'.header__top, .nd-header-fixed { display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; align-items: center !important; justify-content: flex-start !important; width: 100% !important; padding-right: 44px !important; box-sizing: border-box !important; }',
+'.header__burger, .menu-btn, .header__top button, .nd-header-fixed button, .navbar-toggler { position: absolute !important; top: 8px !important; right: 10px !important; left: auto !important; bottom: auto !important; transform: none !important; margin: 0 !important; width: 34px !important; height: 34px !important; z-index: 1200 !important; }',
+'#loginForm, #loginForm.in { position: fixed !important; top: 64px !important; bottom: auto !important; left: 0 !important; right: 0 !important; width: 100vw !important; max-width: 100vw !important; z-index: 99999 !important; margin: 0 !important; padding: 0 12px !important; }'
     ].join('\n');
 document.head.appendChild(style);
 }
@@ -1669,15 +1673,49 @@ p = p.parentElement;
         // v76: Переносим #loginForm в document.body (чтобы вытащить из скрытого .header__content) и фиксируем на top:64px
     var lf76 = document.getElementById('loginForm');
     if (lf76) {
-      if (lf76.parentElement !== document.body) {
-        document.body.appendChild(lf76);
-      }
+      
       lf76.style.setProperty('position', 'fixed', 'important');
       lf76.style.setProperty('top', '64px', 'important');
       lf76.style.setProperty('bottom', 'auto', 'important');
       lf76.style.setProperty('left', '0px', 'important');
       lf76.style.setProperty('right', '0px', 'important');
       lf76.style.setProperty('z-index', '99999', 'important');
+    }
+
+        // v77: Страховочный обработчик клика на "Войти" для гарантированного открытия #loginForm
+    document.querySelectorAll('a, button').forEach(function(el) {
+      var t = (el.textContent || '').replace(/\s+/g, ' ').trim();
+      if (t === 'Войти' && !el.closest('#loginForm') && !el.closest('.nd-oo-login-card') && el.dataset.ndLoginBound !== '1') {
+        el.dataset.ndLoginBound = '1';
+        el.addEventListener('click', function(e) {
+          var lf = document.getElementById('loginForm');
+          if (lf) {
+            e.preventDefault();
+            e.stopPropagation();
+            lf.classList.remove('hide');
+            lf.classList.add('in');
+            lf.style.setProperty('display', 'block', 'important');
+            lf.style.setProperty('position', 'fixed', 'important');
+            lf.style.setProperty('top', '64px', 'important');
+            lf.style.setProperty('left', '0px', 'important');
+            lf.style.setProperty('right', '0px', 'important');
+            lf.style.setProperty('z-index', '99999', 'important');
+          }
+        }, true);
+      }
+    });
+    var lfClose77 = document.querySelector('#loginForm .close, #loginForm button.close');
+    if (lfClose77 && lfClose77.dataset.ndCloseBound !== '1') {
+      lfClose77.dataset.ndCloseBound = '1';
+      lfClose77.addEventListener('click', function(e) {
+        var lf = document.getElementById('loginForm');
+        if (lf) {
+          e.preventDefault();
+          lf.classList.remove('in');
+          lf.classList.add('hide');
+          lf.style.setProperty('display', 'none', 'important');
+        }
+      }, true);
     }
 
     // 10. Подвал
