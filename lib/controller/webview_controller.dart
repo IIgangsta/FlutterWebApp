@@ -333,9 +333,23 @@ class WebViewerController extends GetxController {
     canGoForwardHistory.value = await webViewController.canGoForward();
   }
 
+  Future<bool> canGoBack() async {
+    final result = await webViewController.canGoBack();
+    canGoBackHistory.value = result;
+    return result;
+  }
+
   Future<void> reloadPage() async {
     hasInternetConnection.value = true;
     await webViewController.reload();
+  }
+
+  Future<void> pullToRefresh() async {
+    await reloadPage();
+  }
+
+  Future<void> retryConnection() async {
+    await reloadPage();
   }
 
   Future<void> goBack() async {
@@ -352,6 +366,22 @@ class WebViewerController extends GetxController {
     }
   }
 
+  Future<void> copyCurrentUrl() async {
+    final target = currentUrl.value.isNotEmpty ? currentUrl.value : url;
+    await Clipboard.setData(ClipboardData(text: target));
+    Get.snackbar(
+      AppConfig.appName,
+      'Ссылка скопирована',
+      snackPosition: SnackPosition.BOTTOM,
+      duration: const Duration(seconds: 2),
+    );
+  }
+
+  Future<void> openInExternalBrowser() async {
+    final target = currentUrl.value.isNotEmpty ? currentUrl.value : url;
+    await launchExternalUrl(target);
+  }
+
   Future<void> shareCurrentUrl() async {
     final shareTarget =
         currentUrl.value.isNotEmpty ? currentUrl.value : url;
@@ -365,13 +395,7 @@ class WebViewerController extends GetxController {
     }
   }
 
-  Future<bool> handleWillPop() async {
-    if (await webViewController.canGoBack()) {
-      await webViewController.goBack();
-      await _updateHistoryState();
-      return false;
-    }
-
+  bool handleExitPress() {
     final now = DateTime.now();
     if (_lastBackPressTime == null ||
         now.difference(_lastBackPressTime!) > const Duration(seconds: 2)) {
@@ -385,5 +409,13 @@ class WebViewerController extends GetxController {
       return false;
     }
     return true;
+  }
+
+  Future<bool> handleWillPop() async {
+    if (await canGoBack()) {
+      await goBack();
+      return false;
+    }
+    return handleExitPress();
   }
 }
