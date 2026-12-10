@@ -1603,9 +1603,8 @@ function adaptOrgProfilePage() {
   var path = window.location.pathname.toLowerCase();
   var isHome = (path === '/' || path === '/home' || path === '/home/index');
 
-  // 1. Фикс бургера и ширины текста шапки (чтобы текст не заезжал под иконку меню)
-  var hdrStyleId = 'nd-burger-pin-v86';
-  var oldHs = document.getElementById('nd-burger-pin-v85');
+  var hdrStyleId = 'nd-burger-pin-v87';
+  var oldHs = document.getElementById('nd-burger-pin-v86');
   if (oldHs) oldHs.remove();
 
   if (!document.getElementById(hdrStyleId)) {
@@ -1634,8 +1633,8 @@ function adaptOrgProfilePage() {
 
   if (!isCabinet) return;
 
-  var cabStyleId = 'nd-cabinet-safe-v86';
-  ['nd-cabinet-safe-v79', 'nd-cabinet-safe-v80', 'nd-cabinet-safe-v81', 'nd-cabinet-safe-v82', 'nd-cabinet-safe-v83', 'nd-cabinet-safe-v84', 'nd-cabinet-safe-v85'].forEach(function(id) {
+  var cabStyleId = 'nd-cabinet-safe-v87';
+  ['nd-cabinet-safe-v79', 'nd-cabinet-safe-v80', 'nd-cabinet-safe-v81', 'nd-cabinet-safe-v82', 'nd-cabinet-safe-v83', 'nd-cabinet-safe-v84', 'nd-cabinet-safe-v85', 'nd-cabinet-safe-v86'].forEach(function(id) {
     var old = document.getElementById(id);
     if (old) old.remove();
   });
@@ -1674,30 +1673,32 @@ function adaptOrgProfilePage() {
       'body .program_entry .panel, body .org3 .panel { display: block !important; width: 100% !important; max-width: 100% !important; margin: 0 !important; padding: 0 !important; min-height: 0 !important; height: auto !important; max-height: none !important; border-radius: 10px !important; border: 1px solid #dce3ea !important; background: #ffffff !important; box-shadow: 0 1px 4px rgba(0,0,0,0.06) !important; overflow: hidden !important; }',
       'body .program_entry .panel-heading, body .org3 .panel-heading { display: block !important; position: relative !important; width: 100% !important; max-width: 100% !important; float: none !important; padding: 10px 38px 10px 12px !important; margin: 0 !important; min-height: 38px !important; height: auto !important; max-height: none !important; font-size: 13.5px !important; font-weight: 600 !important; line-height: 1.25 !important; text-align: left !important; cursor: pointer !important; box-sizing: border-box !important; background: #ffffff !important; }',
       'body .program_entry .panel-heading::after, body .org3 .panel-heading::after { position: absolute !important; right: 12px !important; left: auto !important; top: 50% !important; transform: translateY(-50%) !important; margin: 0 !important; }',
-'body .program_entry .panel-body.collapse:not(.in):not(.show), body .org3 .panel-body.collapse:not(.in):not(.show), body .program_entry .panel-body.collapsing, body .org3 .panel-body.collapsing { display: none !important; height: 0 !important; min-height: 0 !important; max-height: 0 !important; padding: 0 !important; margin: 0 !important; overflow: hidden !important; }',
+      'body .program_entry .panel-body.collapse:not(.in):not(.show), body .org3 .panel-body.collapse:not(.in):not(.show), body .program_entry .panel-body.collapsing, body .org3 .panel-body.collapsing { display: none !important; height: 0 !important; min-height: 0 !important; max-height: 0 !important; padding: 0 !important; margin: 0 !important; overflow: hidden !important; }',
 'body .program_entry .panel-body.in, body .org3 .panel-body.in, body .program_entry .panel-body.show, body .org3 .panel-body.show { display: block !important; width: 100% !important; padding: 6px 12px 12px 12px !important; min-height: 0 !important; height: auto !important; max-height: none !important; overflow: visible !important; }',
 'body dl.dl-horizontal.org2 { display: block !important; width: 100% !important; margin: 0 !important; }',
 'body dl.dl-horizontal.org2 dt { display: block !important; float: none !important; width: 100% !important; max-width: 100% !important; margin: 0 !important; padding: 7px 2px 2px 2px !important; text-align: center !important; color: #7d8590 !important; font-size: 11.5px !important; font-weight: 500 !important; line-height: 1.2 !important; white-space: normal !important; }',
 'body dl.dl-horizontal.org2 dt span { display: block !important; width: 100% !important; text-align: center !important; font-size: 11.5px !important; }',
 'body dl.dl-horizontal.org2 dd { display: block !important; float: none !important; width: 100% !important; max-width: 100% !important; margin: 0 !important; padding: 0 2px 8px 2px !important; text-align: left !important; color: #1f2328 !important; font-size: 13px !important; line-height: 1.3 !important; border-bottom: 1px solid #eef1f4 !important; white-space: normal !important; overflow-wrap: anywhere !important; }',
 'body dl.dl-horizontal.org2 dd img, body .image-preview-box img { max-width: 220px !important; width: 100% !important; height: auto !important; border-radius: 8px !important; display: block !important; margin: 4px auto !important; }',
-/* Таблицы, поиск и пагинация внутри вкладок программы */
+/* Поиск "Найти:" строго внутри белой карточки */
 'body .programs-container .tab-content, body .programs-container .tab-pane, body .programs-container .content-create-page { width: 100% !important; max-width: 100% !important; padding: 0 !important; margin: 0 !important; min-height: 0 !important; box-sizing: border-box !important; }',
 'body .programs-container .tab-pane > br, body .programs-container .content-create-page > br, body .programs-container .loading-list-box { display: none !important; height: 0 !important; margin: 0 !important; padding: 0 !important; }',
 'body .programs-container .dataTables_wrapper .row { display: block !important; margin: 0 !important; width: 100% !important; max-width: 100% !important; }',
 'body .programs-container .dataTables_wrapper .row > div { display: block !important; padding: 0 !important; margin: 0 !important; width: 100% !important; max-width: 100% !important; float: none !important; text-align: center !important; }',
-'body .programs-container .dataTables_filter { width: 100% !important; max-width: 100% !important; float: none !important; text-align: left !important; margin: 6px 0 8px 0 !important; padding: 0 !important; box-sizing: border-box !important; overflow: hidden !important; }',
+'body .programs-container .dataTables_filter { width: 100% !important; max-width: 100% !important; float: none !important; text-align: left !important; margin: 6px 0 8px 0 !important; padding: 0 2px 0 0 !important; box-sizing: border-box !important; overflow: hidden !important; }',
 'body .programs-container .dataTables_filter label { display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; align-items: center !important; gap: 6px !important; width: 100% !important; max-width: 100% !important; margin: 0 !important; font-size: 13px !important; font-weight: 500 !important; white-space: nowrap !important; box-sizing: border-box !important; }',
-'body .programs-container .dataTables_filter input { flex: 1 1 0% !important; width: 100% !important; max-width: calc(100% - 56px) !important; min-width: 0px !important; height: 34px !important; min-height: 34px !important; margin: 0 !important; padding: 4px 10px !important; font-size: 14px !important; border-radius: 8px !important; box-sizing: border-box !important; }',
+'body .programs-container .dataTables_filter input { flex: 1 1 0% !important; width: 100% !important; max-width: calc(100% - 68px) !important; min-width: 0px !important; height: 34px !important; min-height: 34px !important; margin: 0 4px 0 0 !important; padding: 4px 10px !important; font-size: 14px !important; border-radius: 8px !important; box-sizing: border-box !important; }',
 'body .programs-container .dataTables_wrapper, body .programs-container .dataTables_scroll, body .programs-container .dataTables_scrollHead, body .programs-container .dataTables_scrollBody, body .programs-container .table-responsive { width: 100% !important; max-width: 100% !important; margin-left: 0 !important; margin-right: 0 !important; padding-left: 0 !important; padding-right: 0 !important; box-sizing: border-box !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch !important; }',
 'body .programs-container .dataTables_scrollHeadInner { width: 100% !important; max-width: none !important; padding-right: 0 !important; }',
 'body .programs-container table.dataTable, body .programs-container table.table { width: 100% !important; min-width: 100% !important; margin: 0 !important; border-collapse: collapse !important; box-sizing: border-box !important; }',
 'body .programs-container table.dataTable th, body .programs-container table.dataTable td, body .programs-container table.table th, body .programs-container table.table td { padding: 8px 8px !important; font-size: 12.5px !important; line-height: 1.3 !important; vertical-align: middle !important; box-sizing: border-box !important; }',
-/* Крупные квадратные кнопки 38x38px в колонке Действия с отступом справа чтобы не обрезались */
-'body .programs-container table th:last-child, body .programs-container table td:last-child { text-align: right !important; white-space: nowrap !important; width: 1% !important; padding-right: 16px !important; }',
-'body .programs-container table td:last-child a, body .programs-container table td:last-child button { display: inline-flex !important; align-items: center !important; justify-content: center !important; width: 38px !important; min-width: 38px !important; max-width: 38px !important; height: 38px !important; min-height: 38px !important; max-height: 38px !important; padding: 0 !important; margin: 0 0 0 6px !important; font-size: 0px !important; line-height: 0 !important; border-radius: 8px !important; vertical-align: middle !important; overflow: hidden !important; }',
-'body .programs-container table td:last-child a i, body .programs-container table td:last-child button i, body .programs-container table td:last-child a span, body .programs-container table td:last-child button span { font-size: 16px !important; line-height: 1 !important; margin: 0 !important; padding: 0 !important; }',
-'body .programs-container table td:last-child a img, body .programs-container table td:last-child button img, body .programs-container table td:last-child a svg, body .programs-container table td:last-child button svg { width: 18px !important; height: 18px !important; max-width: 18px !important; max-height: 18px !important; margin: 0 !important; padding: 0 !important; }',
+/* Кнопки 38x38px в колонке Действия со строгим центрированием иконок */
+'body .programs-container table th:last-child, body .programs-container table td:last-child { text-align: right !important; white-space: nowrap !important; width: 1% !important; padding-right: 12px !important; }',
+'body .programs-container table td:last-child a, body .programs-container table td:last-child button { display: inline-flex !important; align-items: center !important; justify-content: center !important; width: 38px !important; min-width: 38px !important; max-width: 38px !important; height: 38px !important; min-height: 38px !important; max-height: 38px !important; padding: 0 !important; margin: 0 0 0 5px !important; font-size: 0px !important; line-height: 0 !important; letter-spacing: 0px !important; gap: 0px !important; border-radius: 8px !important; vertical-align: middle !important; overflow: hidden !important; }',
+'body .programs-container table td:last-child a i, body .programs-container table td:last-child button i, body .programs-container table td:last-child a span, body .programs-container table td:last-child button span { font-size: 16px !important; line-height: 1 !important; margin: 0 !important; padding: 0 !important; display: block !important; }',
+'body .programs-container table td:last-child a img, body .programs-container table td:last-child button img, body .programs-container table td:last-child a svg, body .programs-container table td:last-child button svg { width: 17px !important; height: 17px !important; max-width: 17px !important; max-height: 17px !important; margin: 0 !important; padding: 0 !important; display: block !important; }',
+'body .programs-container table td:last-child.nd-actions-grid-3x2 { display: inline-grid !important; grid-template-columns: repeat(3, 38px) !important; gap: 5px !important; justify-items: center !important; align-items: center !important; white-space: normal !important; width: auto !important; }',
+'body .programs-container table td:last-child.nd-actions-grid-3x2 a, body .programs-container table td:last-child.nd-actions-grid-3x2 button { margin: 0 !important; }',
 /* Пагинация строго по центру */
 'body .programs-container .dataTables_info { display: block !important; width: 100% !important; max-width: 100% !important; float: none !important; text-align: center !important; margin: 8px 0 4px 0 !important; padding: 0 !important; font-size: 11.5px !important; box-sizing: border-box !important; }',
 'body .programs-container .dataTables_paginate { display: flex !important; justify-content: center !important; align-items: center !important; width: 100% !important; max-width: 100% !important; float: none !important; text-align: center !important; margin: 2px 0 8px 0 !important; padding: 0 !important; box-sizing: border-box !important; }',
@@ -1715,7 +1716,6 @@ el.style.setProperty('height', 'auto', 'important');
 });
 var progCont = document.querySelector('.programs-container');
 if (progCont) {
-// 1. Убираем большой пустой прогал под кнопками (например, под кнопкой "Добавить" на Датах начала)
 progCont.querySelectorAll('a, button').forEach(function(btn) {
 var bt = (btn.textContent || '').replace(/\s+/g, ' ').trim();
 if (bt === 'Добавить' || bt === 'Добавить группу' || bt === 'Добавить шаблон') {
@@ -1732,13 +1732,12 @@ sib = nextS;
 }
 }
 });
-// 2. Поиск "Найти:" строго в границах карточки
 progCont.querySelectorAll('.dataTables_filter').forEach(function(flt) {
 flt.style.setProperty('width', '100%', 'important');
 flt.style.setProperty('max-width', '100%', 'important');
 flt.style.setProperty('float', 'none', 'important');
 flt.style.setProperty('margin', '6px 0 8px 0', 'important');
-flt.style.setProperty('padding', '0px', 'important');
+flt.style.setProperty('padding', '0 2px 0 0', 'important');
 flt.style.setProperty('overflow', 'hidden', 'important');
 var lbl = flt.querySelector('label');
 var inp = flt.querySelector('input');
@@ -1753,13 +1752,12 @@ lbl.style.setProperty('max-width', '100%', 'important');
 lbl.style.setProperty('white-space', 'nowrap', 'important');
 inp.style.setProperty('flex', '1 1 0%', 'important');
 inp.style.setProperty('width', '100%', 'important');
-inp.style.setProperty('max-width', 'calc(100% - 56px)', 'important');
+inp.style.setProperty('max-width', 'calc(100% - 68px)', 'important');
 inp.style.setProperty('min-width', '0px', 'important');
 inp.style.setProperty('height', '34px', 'important');
-inp.style.setProperty('margin', '0px', 'important');
+inp.style.setProperty('margin', '0 4px 0 0', 'important');
 }
 });
-// 3. Пагинация по центру
 progCont.querySelectorAll('.dataTables_info').forEach(function(info) {
 info.style.setProperty('display', 'block', 'important');
 info.style.setProperty('width', '100%', 'important');
@@ -1774,7 +1772,6 @@ pag.style.setProperty('width', '100%', 'important');
 pag.style.setProperty('float', 'none', 'important');
 pag.style.setProperty('margin', '2px 0 8px 0', 'important');
 });
-// 4. Таблицы: скрываем колонку "Архив" в Группах, выравниваем ячейки и укрупняем кнопки действий до 38x38px
 progCont.querySelectorAll('.dataTables_wrapper, .dataTables_scroll, .dataTables_scrollHead, .dataTables_scrollBody, .table-responsive').forEach(function(wrap) {
 wrap.style.setProperty('width', '100%', 'important');
 wrap.style.setProperty('max-width', '100%', 'important');
@@ -1784,13 +1781,19 @@ wrap.style.setProperty('box-sizing', 'border-box', 'important');
 wrap.style.setProperty('overflow-x', 'auto', 'important');
 });
 progCont.querySelectorAll('table.dataTable, table.table').forEach(function(tbl) {
+var headerRows = tbl.querySelectorAll('thead tr');
+var visibleCols = 0;
+if (headerRows.length > 0) {
+visibleCols = Array.from(headerRows[0].children).filter(function(th) {
+return th.style.display !== 'none';
+}).length;
+}
 tbl.style.setProperty('display', 'table', 'important');
 tbl.style.setProperty('width', '100%', 'important');
 tbl.style.setProperty('min-width', '100%', 'important');
-tbl.style.setProperty('table-layout', 'auto', 'important');
-// Находим индекс колонки "Архив" и скрываем её в шапке и во всех строках
+// Для узких таблиц из 2 колонок ("Даты начала") фиксируем сетку, чтобы кнопки действий сразу встали на экран
+tbl.style.setProperty('table-layout', (visibleCols > 0 && visibleCols <= 2) ? 'fixed' : 'auto', 'important');
 var archiveColIdx = -1;
-var headerRows = tbl.querySelectorAll('thead tr');
 if (headerRows.length > 0) {
 Array.from(headerRows[0].children).forEach(function(th, idx) {
 if ((th.textContent || '').replace(/\s+/g, ' ').trim() === 'Архив') {
@@ -1822,15 +1825,25 @@ cell.style.setProperty('white-space', 'normal', 'important');
 cell.style.setProperty('word-break', 'normal', 'important');
 cell.style.setProperty('overflow-wrap', 'break-word', 'important');
 });
-// Крупные квадратные кнопки 38x38px в колонке Действия
 tbl.querySelectorAll('tr').forEach(function(row) {
 var lastCell = row.lastElementChild;
 if (!lastCell) return;
+var btns = lastCell.querySelectorAll('a, button');
 lastCell.style.setProperty('text-align', 'right', 'important');
+lastCell.style.setProperty('padding-right', '12px', 'important');
+if (btns.length >= 4) {
+// В "Группах" (6 кнопок) выстраиваем в 2 ряда по 3 кнопки
+lastCell.classList.add('nd-actions-grid-3x2');
+lastCell.style.setProperty('display', 'inline-grid', 'important');
+lastCell.style.setProperty('grid-template-columns', 'repeat(3, 38px)', 'important');
+lastCell.style.setProperty('gap', '5px', 'important');
+lastCell.style.setProperty('white-space', 'normal', 'important');
+lastCell.style.setProperty('width', 'auto', 'important');
+} else {
 lastCell.style.setProperty('white-space', 'nowrap', 'important');
-lastCell.style.setProperty('width', '1%', 'important');
-lastCell.style.setProperty('padding-right', '16px', 'important');
-lastCell.querySelectorAll('a, button').forEach(function(b) {
+lastCell.style.setProperty('width', (visibleCols > 0 && visibleCols <= 2) ? '104px' : '1%', 'important');
+}
+btns.forEach(function(b) {
 b.style.setProperty('display', 'inline-flex', 'important');
 b.style.setProperty('align-items', 'center', 'important');
 b.style.setProperty('justify-content', 'center', 'important');
@@ -1841,9 +1854,16 @@ b.style.setProperty('height', '38px', 'important');
 b.style.setProperty('min-height', '38px', 'important');
 b.style.setProperty('max-height', '38px', 'important');
 b.style.setProperty('padding', '0px', 'important');
-b.style.setProperty('margin', '0 0 0 6px', 'important');
+b.style.setProperty('margin', (btns.length >= 4) ? '0px' : '0 0 0 5px', 'important');
 b.style.setProperty('font-size', '0px', 'important');
+b.style.setProperty('letter-spacing', '0px', 'important');
+b.style.setProperty('gap', '0px', 'important');
 b.style.setProperty('border-radius', '8px', 'important');
+b.querySelectorAll('i, img, svg, span').forEach(function(ic) {
+ic.style.setProperty('margin', '0px', 'important');
+ic.style.setProperty('padding', '0px', 'important');
+ic.style.setProperty('display', 'block', 'important');
+});
 });
 });
 });
