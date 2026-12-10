@@ -1607,8 +1607,8 @@ function adaptOrgProfilePage() {
 
   if (!isCabinet) return;
 
-  var cabStyleId = 'nd-cabinet-safe-v81';
-  var oldGs = document.getElementById('nd-cabinet-safe-v80');
+  var cabStyleId = 'nd-cabinet-safe-v82';
+  var oldGs = document.getElementById('nd-cabinet-safe-v81');
   if (oldGs) oldGs.remove();
 
   if (!document.getElementById(cabStyleId)) {
@@ -1621,31 +1621,37 @@ function adaptOrgProfilePage() {
       'body section.programs, body section.profile, body section.account, body section { padding-top: 6px !important; margin-top: 0px !important; }',
       'body section.programs > .container-max-width, body section.profile > .container-max-width, body section.account > .container-max-width { padding-top: 0px !important; margin-top: 0px !important; }',
 
-      /* 2. Возвращаем и выравниваем хлебные крошки */
+      /* 2. Хлебные крошки */
       'body p.breadcrumbs, body .breadcrumbs { display: flex !important; flex-wrap: wrap !important; align-items: center !important; gap: 5px !important; margin: 2px 0 8px 0 !important; padding: 0 !important; font-size: 12px !important; line-height: 1.3 !important; width: 100% !important; }',
       'body p.breadcrumbs a, body .breadcrumbs a { display: inline !important; font-size: 12px !important; line-height: 1.3 !important; margin: 0 !important; padding: 0 !important; }',
       'body p.breadcrumbs img.right_arrow, body .breadcrumbs img { display: inline-block !important; width: 8px !important; height: 8px !important; max-width: 8px !important; max-height: 8px !important; margin: 0 2px !important; vertical-align: middle !important; flex-shrink: 0 !important; }',
 
       /* 3. Контейнеры профиля и просмотра программы */
       'body .profile-container, body .programs-container { padding: 4px 10px 16px 10px !important; margin: 0 !important; width: 100% !important; max-width: 100% !important; }',
-      'body .profile-container h1, body .programs-container h1 { font-size: 15px !important; line-height: 1.25 !important; margin: 2px 0 8px 0 !important; padding-left: 0 !important; font-weight: 700 !important; }',
-      'body .programs-container h5 { font-size: 12.5px !important; line-height: 1.3 !important; margin: 4px 0 8px 0 !important; }',
-      'body .programs-container h3 { font-size: 14.5px !important; line-height: 1.25 !important; margin: 8px 0 8px 0 !important; font-weight: 700 !important; }',
-      'body .programs-container #archive_modal_show, body .programs-container .btn-flex, body .programs-container a.yellow-button, body .programs-container a.red-button, body .programs-container button.red-button { display: inline-flex !important; align-items: center !important; justify-content: center !important; width: auto !important; max-width: 100% !important; height: 34px !important; min-height: 34px !important; padding: 0 14px !important; font-size: 12.5px !important; border-radius: 8px !important; margin: 4px 0 !important; }',
+      'body .profile-container h1 { font-size: 15px !important; line-height: 1.25 !important; margin: 2px 0 8px 0 !important; padding-left: 0 !important; font-weight: 700 !important; }',
+      /* На странице просмотра программы скрываем дублирующий заголовок программы и название учреждения */
+      'body .programs-container > h1, body .programs-container > h5 { display: none !important; height: 0 !important; margin: 0 !important; padding: 0 !important; }',
+      'body .programs-container h3 { font-size: 14px !important; line-height: 1.25 !important; margin: 6px 0 6px 0 !important; font-weight: 700 !important; }',
+      /* Компактный блок "Отправлено в архив по причине..." */
+      'body .programs-container .alert { font-size: 11.5px !important; line-height: 1.25 !important; padding: 6px 10px !important; margin: 6px 0 8px 0 !important; border-radius: 8px !important; }',
+      'body .programs-container .alert * { font-size: 11.5px !important; line-height: 1.25 !important; margin: 0 !important; }',
 
-      /* 4. Вкладки: белая карточка с автовысотой под 2 строки, без наезда */
-      'body .programs-container ul.nav.nav-pills { display: flex !important; flex-wrap: wrap !important; align-items: center !important; gap: 6px !important; margin: 8px 0 10px 0 !important; padding: 8px !important; width: 100% !important; height: auto !important; min-height: 0 !important; max-height: none !important; background: #ffffff !important; border-radius: 10px !important; border: 1px solid #dce3ea !important; box-sizing: border-box !important; overflow: visible !important; }',
+      'body .programs-container #archive_modal_show, body .programs-container .btn-flex, body .programs-container a.yellow-button, body .programs-container a.red-button, body .programs-container button.red-button { display: inline-flex !important; align-items: center !important; justify-content: center !important; width: auto !important; max-width: 100% !important; height: 32px !important; min-height: 32px !important; padding: 0 14px !important; font-size: 12px !important; border-radius: 8px !important; margin: 4px 0 !important; }',
+
+      /* 4. Вкладки */
+      'body .programs-container ul.nav.nav-pills { display: flex !important; flex-wrap: wrap !important; align-items: center !important; gap: 6px !important; margin: 6px 0 10px 0 !important; padding: 8px !important; width: 100% !important; height: auto !important; min-height: 0 !important; max-height: none !important; background: #ffffff !important; border-radius: 10px !important; border: 1px solid #dce3ea !important; box-sizing: border-box !important; overflow: visible !important; }',
       'body .programs-container ul.nav.nav-pills > li { float: none !important; margin: 0 !important; padding: 0 !important; flex: 0 0 auto !important; height: auto !important; min-height: 0 !important; }',
       'body .programs-container ul.nav.nav-pills > li > a { display: inline-block !important; padding: 6px 9px !important; font-size: 11.5px !important; line-height: 1.2 !important; border-radius: 8px !important; white-space: nowrap !important; height: auto !important; min-height: 0 !important; }',
 
       'body .profile-container .btn-top-links { display: flex !important; gap: 8px !important; margin: 0 0 10px 0 !important; }',
       'body .profile-container .btn-top-links a { flex: 1 1 0 !important; height: 34px !important; min-height: 34px !important; padding: 0 10px !important; font-size: 13px !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; border-radius: 8px !important; }',
 
-      /* 5. Сворачивающиеся списки: одинаковая компактная высота и гарантированный клик */
+      /* 5. Сворачивающиеся списки: одинаковая компактная высота и стрелка строго справа */
       'body .program_entry.grid, body .org3 { display: block !important; width: 100% !important; margin: 0 !important; padding: 0 !important; background: transparent !important; }',
       'body .program_entry .grid-item, body .org3 .grid-item { display: block !important; width: 100% !important; max-width: 100% !important; float: none !important; padding: 0 !important; margin: 0 0 8px 0 !important; min-height: 0 !important; height: auto !important; max-height: none !important; background: transparent !important; }',
-      'body .program_entry .panel, body .org3 .panel { margin: 0 !important; min-height: 0 !important; height: auto !important; max-height: none !important; border-radius: 10px !important; border: 1px solid #dce3ea !important; background: #ffffff !important; box-shadow: 0 1px 4px rgba(0,0,0,0.06) !important; overflow: hidden !important; }',
-      'body .program_entry .panel-heading, body .org3 .panel-heading { padding: 11px 12px !important; min-height: 40px !important; height: auto !important; max-height: none !important; font-size: 13.5px !important; font-weight: 600 !important; line-height: 1.25 !important; display: flex !important; align-items: center !important; justify-content: space-between !important; cursor: pointer !important; position: relative !important; z-index: 2 !important; }',
+      'body .program_entry .panel, body .org3 .panel { margin: 0 !important; padding: 0 !important; min-height: 0 !important; height: auto !important; max-height: none !important; border-radius: 10px !important; border: 1px solid #dce3ea !important; background: #ffffff !important; box-shadow: 0 1px 4px rgba(0,0,0,0.06) !important; overflow: hidden !important; }',
+      'body .program_entry .panel-heading, body .org3 .panel-heading { display: block !important; position: relative !important; width: 100% !important; padding: 10px 36px 10px 12px !important; margin: 0 !important; min-height: 0 !important; height: auto !important; max-height: none !important; font-size: 13.5px !important; font-weight: 600 !important; line-height: 1.25 !important; text-align: left !important; cursor: pointer !important; box-sizing: border-box !important; }',
+      'body .program_entry .panel-heading::after, body .org3 .panel-heading::after { position: absolute !important; right: 12px !important; top: 50% !important; transform: translateY(-50%) !important; margin: 0 !important; }',
       'body .program_entry .panel-body.collapse:not(.in), body .org3 .panel-body.collapse:not(.in) { display: none !important; height: 0 !important; min-height: 0 !important; padding: 0 !important; margin: 0 !important; }',
       'body .program_entry .panel-body.in, body .org3 .panel-body.in { display: block !important; padding: 6px 12px 12px 12px !important; min-height: 0 !important; height: auto !important; }',
 
@@ -1659,28 +1665,32 @@ function adaptOrgProfilePage() {
     document.head.appendChild(gs);
   }
 
-  // Надёжный обработчик клика по заголовкам сворачивающихся списков (на случай если Bootstrap collapse не сработал)
-  document.querySelectorAll('.program_entry .panel-heading, .org3 .panel-heading').forEach(function(hd) {
-    if (hd.dataset.ndAccBound === '1') return;
-    hd.dataset.ndAccBound = '1';
-    hd.addEventListener('click', function(e) {
-      var body = hd.nextElementSibling;
-      if (body && body.classList.contains('panel-body')) {
-        setTimeout(function() {
-          if (!body.classList.contains('in') && body.style.display !== 'block') {
-            body.classList.add('in');
-            body.style.setProperty('display', 'block', 'important');
-            body.style.setProperty('height', 'auto', 'important');
-          }
-        }, 50);
-      }
-    });
-  });
-
-  // Однократный лёгкий проход по коротким строкам
-  document.querySelectorAll('dl.dl-horizontal.org2 dt').forEach(function(dt) {
-    if (dt.dataset.ndDone === '1') return;
-    dt.dataset.ndDone = '1';
+  // Сбрасываем лишний min-height у панелей, который мог проставить базовый скрипт
+  document.querySelectorAll('.program_entry .grid-item, .program_entry .panel, .program_entry .panel-heading').forEach(function(el) {
+    el.style.setProperty('min-height', '0px', 'important');
+el.style.setProperty('height', 'auto', 'important');
+});
+// Надёжный обработчик клика по заголовкам сворачивающихся списков
+document.querySelectorAll('.program_entry .panel-heading, .org3 .panel-heading').forEach(function(hd) {
+if (hd.dataset.ndAccBound === '1') return;
+hd.dataset.ndAccBound = '1';
+hd.addEventListener('click', function() {
+var body = hd.nextElementSibling;
+if (body && body.classList.contains('panel-body')) {
+setTimeout(function() {
+if (!body.classList.contains('in') && body.style.display !== 'block') {
+body.classList.add('in');
+body.style.setProperty('display', 'block', 'important');
+body.style.setProperty('height', 'auto', 'important');
+}
+}, 50);
+}
+});
+});
+// Однократный лёгкий проход по коротким строкам
+document.querySelectorAll('dl.dl-horizontal.org2 dt').forEach(function(dt) {
+if (dt.dataset.ndDone === '1') return;
+dt.dataset.ndDone = '1';
 var dd = dt.nextElementSibling;
 if (!dd || dd.tagName !== 'DD') return;
 var dtText = (dt.textContent || '').replace(/\s+/g, ' ').trim();
