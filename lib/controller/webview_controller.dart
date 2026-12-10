@@ -25,6 +25,7 @@ class WebViewerController extends GetxController {
 
   StreamSubscription<List<ConnectivityResult>>? _connectivitySubscription;
   DateTime? _lastBackPressTime;
+  DateTime? _lastInjectTime;
 
   WebViewerController(this.url);
 
@@ -103,10 +104,16 @@ class WebViewerController extends GetxController {
         },
         onProgress: (progress) {
           loadingPercentage.value = progress;
-          if (progress > 60) {
-            _injectMobileAdaptation(controller);
+          if (progress >= 20) {
+            final now = DateTime.now();
+            if (_lastInjectTime == null ||
+                now.difference(_lastInjectTime!).inMilliseconds > 400) {
+              _lastInjectTime = now;
+              _injectMobileAdaptation(controller);
+            }
           }
         },
+
         onPageFinished: (finishedUrl) async {
           isLoading.value = false;
           hasInternetConnection.value = true;
