@@ -1594,42 +1594,49 @@ btn.style.maxWidth = '100%';
 }
 function adaptOrgProfilePage() {
   var path = window.location.pathname.toLowerCase();
-  var isCabinet = path.indexOf('/org/') !== -1 ||
+  var isHome = (path === '/' || path === '/home' || path === '/home/index');
+  var isCabinet = !isHome && (
+      path.indexOf('/org/') !== -1 ||
       path.indexOf('/programs') !== -1 ||
       path.indexOf('/acc/') !== -1 ||
       path.indexOf('/phis/') !== -1 ||
       document.querySelector('.profile-container') ||
       document.querySelector('.programs-container') ||
-      document.getElementById('page_filter_form');
+      document.getElementById('page_filter_form')
+  );
 
   if (!isCabinet) return;
 
-  var cabStyleId = 'nd-cabinet-safe-v79';
+  var cabStyleId = 'nd-cabinet-safe-v80';
+  var oldGs = document.getElementById('nd-cabinet-safe-v79');
+  if (oldGs) oldGs.remove();
+
   if (!document.getElementById(cabStyleId)) {
     var gs = document.createElement('style');
     gs.id = cabStyleId;
     gs.textContent = [
       'body { padding-top: 0px !important; margin-top: 0px !important; }',
-      'body .white-header-block, body .nd-search-hero-box { display: none !important; height: 0 !important; margin: 0 !important; padding: 0 !important; }',
+      'body .white-header-block, body .nd-search-hero-box, body .breadcrumbs, body p.breadcrumbs { display: none !important; height: 0 !important; margin: 0 !important; padding: 0 !important; }',
       'body .menu-logged-container { margin: 0 !important; padding: 0 !important; min-height: 0 !important; }',
-      'body section.programs, body section.profile, body section.account, body section { padding-top: 6px !important; margin-top: 0px !important; }',
-      'body .breadcrumbs { display: flex !important; flex-wrap: wrap !important; align-items: center !important; gap: 4px !important; margin: 2px 0 8px 0 !important; padding: 0 !important; font-size: 12px !important; line-height: 1.25 !important; }',
-      'body .breadcrumbs a, body .breadcrumbs img { vertical-align: middle !important; margin: 0 !important; }',
+      'body section.programs, body section.profile, body section.account, body section { padding-top: 4px !important; margin-top: 0px !important; }',
       'body .profile-container, body .programs-container { padding: 4px 10px 16px 10px !important; margin: 0 !important; width: 100% !important; max-width: 100% !important; }',
-      'body .profile-container h1, body .programs-container h1 { font-size: 15px !important; line-height: 1.25 !important; margin: 4px 0 8px 0 !important; font-weight: 700 !important; }',
+      'body .profile-container h1, body .programs-container h1 { font-size: 15px !important; line-height: 1.25 !important; margin: 2px 0 8px 0 !important; font-weight: 700 !important; }',
       'body .programs-container h5 { font-size: 12.5px !important; line-height: 1.3 !important; margin: 4px 0 8px 0 !important; }',
       'body .programs-container h3 { font-size: 14.5px !important; line-height: 1.25 !important; margin: 8px 0 8px 0 !important; font-weight: 700 !important; }',
       'body .programs-container #archive_modal_show, body .programs-container .btn-flex, body .programs-container a.yellow-button, body .programs-container a.red-button, body .programs-container button.red-button { display: inline-flex !important; align-items: center !important; justify-content: center !important; width: auto !important; max-width: 100% !important; height: 34px !important; min-height: 34px !important; padding: 0 14px !important; font-size: 12.5px !important; border-radius: 8px !important; margin: 4px 0 !important; }',
-      'body .programs-container ul.nav.nav-pills { display: flex !important; flex-wrap: wrap !important; align-items: center !important; gap: 6px !important; margin: 8px 0 10px 0 !important; padding: 0 !important; width: 100% !important; }',
-      'body .programs-container ul.nav.nav-pills > li { float: none !important; margin: 0 !important; flex: 0 0 auto !important; }',
-      'body .programs-container ul.nav.nav-pills > li > a { padding: 6px 9px !important; font-size: 11.5px !important; line-height: 1.2 !important; border-radius: 8px !important; white-space: nowrap !important; }',
+      /* Вкладки: разрешаем автовысоту контейнера, чтобы 2-я строка вкладок не наезжала на белый блок */
+      'body .programs-container ul.nav.nav-pills { display: flex !important; flex-wrap: wrap !important; align-items: center !important; gap: 6px !important; margin: 8px 0 10px 0 !important; padding: 8px !important; width: 100% !important; height: auto !important; min-height: 0 !important; max-height: none !important; overflow: visible !important; }',
+      'body .programs-container ul.nav.nav-pills > li { float: none !important; margin: 0 !important; flex: 0 0 auto !important; height: auto !important; }',
+      'body .programs-container ul.nav.nav-pills > li > a { display: inline-block !important; padding: 6px 9px !important; font-size: 11.5px !important; line-height: 1.2 !important; border-radius: 8px !important; white-space: nowrap !important; height: auto !important; }',
       'body .profile-container .btn-top-links { display: flex !important; gap: 8px !important; margin: 0 0 10px 0 !important; }',
       'body .profile-container .btn-top-links a { flex: 1 1 0 !important; height: 34px !important; min-height: 34px !important; padding: 0 10px !important; font-size: 13px !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; border-radius: 8px !important; }',
+      /* Единая компактная высота для всех закрытых и открытых плашек аккордеона */
       'body .program_entry.grid, body .org3 { display: block !important; width: 100% !important; margin: 0 !important; padding: 0 !important; background: transparent !important; }',
-      'body .program_entry .grid-item, body .org3 .grid-item { display: block !important; width: 100% !important; max-width: 100% !important; float: none !important; padding: 0 !important; margin: 0 0 10px 0 !important; background: transparent !important; }',
-      'body .program_entry .panel, body .org3 .panel { margin: 0 !important; border-radius: 10px !important; border: 1px solid #dce3ea !important; background: #ffffff !important; box-shadow: 0 1px 4px rgba(0,0,0,0.06) !important; overflow: hidden !important; }',
-      'body .program_entry .panel-heading, body .org3 .panel-heading { padding: 10px 12px !important; font-size: 13.5px !important; font-weight: 600 !important; }',
-      'body .program_entry .panel-body, body .org3 .panel-body { padding: 6px 12px 12px 12px !important; }',
+      'body .program_entry .grid-item, body .org3 .grid-item { display: block !important; width: 100% !important; max-width: 100% !important; float: none !important; padding: 0 !important; margin: 0 0 8px 0 !important; min-height: 0 !important; height: auto !important; background: transparent !important; }',
+      'body .program_entry .panel, body .org3 .panel { margin: 0 !important; min-height: 0 !important; height: auto !important; border-radius: 10px !important; border: 1px solid #dce3ea !important; background: #ffffff !important; box-shadow: 0 1px 4px rgba(0,0,0,0.06) !important; overflow: hidden !important; }',
+      'body .program_entry .panel-heading, body .org3 .panel-heading { padding: 10px 12px !important; min-height: 0 !important; height: auto !important; font-size: 13.5px !important; font-weight: 600 !important; line-height: 1.25 !important; display: flex !important; align-items: center !important; justify-content: space-between !important; }',
+      'body .program_entry .panel-body.collapse:not(.in), body .org3 .panel-body.collapse:not(.in) { display: none !important; height: 0 !important; min-height: 0 !important; padding: 0 !important; margin: 0 !important; }',
+      'body .program_entry .panel-body.in, body .org3 .panel-body.in { padding: 6px 12px 12px 12px !important; min-height: 0 !important; height: auto !important; }',
       'body dl.dl-horizontal.org2 { display: block !important; width: 100% !important; margin: 0 !important; }',
       'body dl.dl-horizontal.org2 dt { display: block !important; float: none !important; width: 100% !important; max-width: 100% !important; margin: 0 !important; padding: 7px 2px 2px 2px !important; text-align: center !important; color: #7d8590 !important; font-size: 11.5px !important; font-weight: 500 !important; line-height: 1.2 !important; white-space: normal !important; }',
       'body dl.dl-horizontal.org2 dt span { display: block !important; width: 100% !important; text-align: center !important; font-size: 11.5px !important; }',
@@ -1639,6 +1646,45 @@ function adaptOrgProfilePage() {
     document.head.appendChild(gs);
   }
 
+  // Скрываем поисковый блок главной страницы, если он появился на странице программы
+  document.querySelectorAll('input[placeholder*="Начните вводить программу"]').forEach(function(inp) {
+    var box = inp.closest('section, form, div');
+    while (box && box.parentElement && !isRootOrUnsafe(box.parentElement) && !box.parentElement.querySelector('header, nav, .programs-container, .profile-container')) {
+      box = box.parentElement;
+    }
+    if (box && !isRootOrUnsafe(box)) {
+      box.style.setProperty('display', 'none', 'important');
+    }
+  });
+
+  // Убираем пустой белый блок между шапкой и заголовком страницы кабинета
+  var hdr = document.querySelector('.nd-header-root') || document.querySelector('header');
+  var firstH1 = document.querySelector('.programs-container h1, .profile-container h1, section h1');
+  if (hdr && firstH1) {
+    var hb = hdr.getBoundingClientRect().bottom;
+    var ht = firstH1.getBoundingClientRect().top;
+    if (ht - hb > 20) {
+      document.querySelectorAll('div, section').forEach(function(el) {
+        if (el === hdr || hdr.contains(el) || el.contains(hdr)) return;
+        if (el === firstH1 || firstH1.contains(el) || el.contains(firstH1)) return;
+        var r = el.getBoundingClientRect();
+        if (r.height > 12 && r.top >= hb - 5 && r.bottom <= ht + 5 && (el.innerText || '').trim() === '') {
+          el.style.setProperty('display', 'none', 'important');
+        }
+      });
+    }
+  }
+
+  // Разрешаем обёртке вкладок расти по высоте под 2 строки
+  var navPills = document.querySelector('.programs-container ul.nav.nav-pills');
+  if (navPills && navPills.parentElement && !isRootOrUnsafe(navPills.parentElement)) {
+    navPills.parentElement.style.setProperty('height', 'auto', 'important');
+    navPills.parentElement.style.setProperty('min-height', '0px', 'important');
+    navPills.parentElement.style.setProperty('max-height', 'none', 'important');
+    navPills.parentElement.style.setProperty('overflow', 'visible', 'important');
+  }
+
+  // Однократный лёгкий проход по коротким строкам
   document.querySelectorAll('dl.dl-horizontal.org2 dt').forEach(function(dt) {
     if (dt.dataset.ndDone === '1') return;
     dt.dataset.ndDone = '1';
@@ -1648,17 +1694,17 @@ function adaptOrgProfilePage() {
     var ddText = (dd.textContent || '').replace(/\s+/g, ' ').trim();
     if (!dd.querySelector('img') && dtText.length <= 22 && ddText.length <= 24 && ddText.indexOf('http') === -1) {
       dt.style.setProperty('display', 'inline-block', 'important');
-      dt.style.setProperty('width', 'auto', 'important');
-      dt.style.setProperty('margin-right', '6px', 'important');
-      dt.style.setProperty('text-align', 'left', 'important');
-      dd.style.setProperty('display', 'inline-block', 'important');
-      dd.style.setProperty('width', 'calc(100% - 140px)', 'important');
-      dd.style.setProperty('min-width', '120px', 'important');
-      dd.style.setProperty('font-weight', '600', 'important');
-    }
-  });
-}
 
+dt.style.setProperty('width', 'auto', 'important');
+dt.style.setProperty('margin-right', '6px', 'important');
+dt.style.setProperty('text-align', 'left', 'important');
+dd.style.setProperty('display', 'inline-block', 'important');
+dd.style.setProperty('width', 'calc(100% - 140px)', 'important');
+dd.style.setProperty('min-width', '120px', 'important');
+dd.style.setProperty('font-weight', '600', 'important');
+}
+});
+}
 function adaptProgramsListPage() {
   var filterForm = document.getElementById('page_filter_form');
   var ajaxDt = document.getElementById('ajax_dt');
