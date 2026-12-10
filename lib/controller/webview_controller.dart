@@ -1673,7 +1673,111 @@ el.style.setProperty('float', 'none', 'important');
 el.style.setProperty('min-height', '0px', 'important');
 el.style.setProperty('height', 'auto', 'important');
 });
-document.querySelectorAll('dl.dl-horizontal.org2 dt').forEach(function(dt) {
+var progCont = document.querySelector('.programs-container');
+  if (progCont) {
+    progCont.querySelectorAll('.dataTables_filter').forEach(function(flt) {
+      flt.style.setProperty('width', '100%', 'important');
+      flt.style.setProperty('max-width', '100%', 'important');
+      flt.style.setProperty('float', 'none', 'important');
+      flt.style.setProperty('text-align', 'left', 'important');
+      flt.style.setProperty('margin', '6px 0 8px 0', 'important');
+      var lbl = flt.querySelector('label');
+      var inp = flt.querySelector('input');
+      if (lbl && inp) {
+        lbl.style.setProperty('display', 'flex', 'important');
+        lbl.style.setProperty('flex-direction', 'row', 'important');
+        lbl.style.setProperty('flex-wrap', 'nowrap', 'important');
+        lbl.style.setProperty('align-items', 'center', 'important');
+        lbl.style.setProperty('gap', '8px', 'important');
+        lbl.style.setProperty('width', '100%', 'important');
+        lbl.style.setProperty('white-space', 'nowrap', 'important');
+        inp.style.setProperty('flex', '1 1 auto', 'important');
+        inp.style.setProperty('width', 'auto', 'important');
+        inp.style.setProperty('min-width', '0px', 'important');
+        inp.style.setProperty('height', '34px', 'important');
+        inp.style.setProperty('margin', '0px', 'important');
+      }
+    });
+
+    progCont.querySelectorAll('.dataTables_info').forEach(function(info) {
+      info.style.setProperty('display', 'block', 'important');
+      info.style.setProperty('width', '100%', 'important');
+      info.style.setProperty('float', 'none', 'important');
+      info.style.setProperty('text-align', 'center', 'important');
+      info.style.setProperty('font-size', '12px', 'important');
+      info.style.setProperty('margin', '8px 0 4px 0', 'important');
+    });
+    progCont.querySelectorAll('.dataTables_paginate').forEach(function(pag) {
+      pag.style.setProperty('display', 'flex', 'important');
+      pag.style.setProperty('justify-content', 'center', 'important');
+      pag.style.setProperty('flex-wrap', 'wrap', 'important');
+      pag.style.setProperty('width', '100%', 'important');
+      pag.style.setProperty('float', 'none', 'important');
+      pag.style.setProperty('margin', '2px 0 8px 0', 'important');
+    });
+
+    progCont.querySelectorAll('.dataTables_wrapper, .table-responsive').forEach(function(wrap) {
+      wrap.style.setProperty('display', 'block', 'important');
+      wrap.style.setProperty('width', '100%', 'important');
+      wrap.style.setProperty('max-width', '100%', 'important');
+      wrap.style.setProperty('overflow-x', 'auto', 'important');
+      wrap.style.setProperty('-webkit-overflow-scrolling', 'touch', 'important');
+    });
+
+    progCont.querySelectorAll('table.dataTable, table.table').forEach(function(tbl) {
+      tbl.style.setProperty('display', 'table', 'important');
+      tbl.style.setProperty('width', 'max-content', 'important');
+      tbl.style.setProperty('min-width', '100%', 'important');
+      tbl.style.setProperty('table-layout', 'auto', 'important');
+      tbl.style.setProperty('border-collapse', 'collapse', 'important');
+
+      tbl.querySelectorAll('thead tr').forEach(function(tr) {
+        if (tr.querySelector('input, select')) {
+          tr.style.setProperty('display', 'none', 'important');
+        }
+      });
+
+      tbl.querySelectorAll('th, td').forEach(function(cell) {
+        cell.style.setProperty('width', 'auto', 'important');
+        cell.style.setProperty('max-width', '260px', 'important');
+        cell.style.setProperty('min-width', '70px', 'important');
+        cell.style.setProperty('padding', '8px 10px', 'important');
+        cell.style.setProperty('font-size', '12.5px', 'important');
+        cell.style.setProperty('line-height', '1.3', 'important');
+        cell.style.setProperty('white-space', 'normal', 'important');
+        cell.style.setProperty('word-break', 'normal', 'important');
+        cell.style.setProperty('overflow-wrap', 'break-word', 'important');
+        cell.style.setProperty('vertical-align', 'middle', 'important');
+      });
+
+      tbl.querySelectorAll('tr').forEach(function(row) {
+        var lastCell = row.lastElementChild;
+        if (!lastCell) return;
+        lastCell.style.setProperty('text-align', 'right', 'important');
+        lastCell.style.setProperty('white-space', 'nowrap', 'important');
+        lastCell.style.setProperty('width', '1%', 'important');
+        lastCell.style.setProperty('min-width', '96px', 'important');
+        lastCell.querySelectorAll('a, button').forEach(function(b) {
+          b.style.setProperty('display', 'inline-flex', 'important');
+          b.style.setProperty('align-items', 'center', 'important');
+          b.style.setProperty('justify-content', 'center', 'important');
+          b.style.setProperty('width', 'auto', 'important');
+          b.style.setProperty('min-width', '30px', 'important');
+          b.style.setProperty('height', '30px', 'important');
+          b.style.setProperty('min-height', '30px', 'important');
+          b.style.setProperty('max-height', '30px', 'important');
+          b.style.setProperty('padding', '0 8px', 'important');
+          b.style.setProperty('margin', '0 0 0 4px', 'important');
+          b.style.setProperty('font-size', '11.5px', 'important');
+          b.style.setProperty('border-radius', '6px', 'important');
+          b.style.setProperty('vertical-align', 'middle', 'important');
+        });
+      });
+    });
+  }
+
+  document.querySelectorAll('dl.dl-horizontal.org2 dt').forEach
+(function(dt) {
 if (dt.dataset.ndDone === '1') return;
 dt.dataset.ndDone = '1';
 var dd = dt.nextElementSibling;
