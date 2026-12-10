@@ -1818,6 +1818,7 @@ function adaptProgramsListPage() {
 }
 
 
+adaptNavigatorLayout();
 adaptOrgProfilePage();
 adaptProgramsListPage();
 
