@@ -1719,11 +1719,7 @@ cells[ageIdx].style.setProperty('white-space', 'nowrap', 'important');
 var lastCell = tr.lastElementChild;
 if (!lastCell) return;
 if (isTwoColDates) {
-if (cells) {
-cells.style.setProperty('width', '112px', 'important');
-cells.style.setProperty('min-width', '112px', 'important');
-cells.style.setProperty('max-width', '112px', 'important');
-}
+if (cells[0]) { cells[0].style.setProperty('width', '112px', 'important'); cells[0].style.setProperty('min-width', '112px', 'important'); cells[0].style.setProperty('max-width', '112px', 'important'); }
 lastCell.style.setProperty('width', 'auto', 'important');
 lastCell.style.setProperty('text-align', 'right', 'important');
 lastCell.style.setProperty('white-space', 'nowrap', 'important');
@@ -1738,7 +1734,7 @@ lastCell.style.setProperty('padding-right', '28px', 'important');
 }
 if (tr.parentElement && tr.parentElement.tagName === 'TBODY') {
 var allBtns = Array.from(lastCell.querySelectorAll('a, button'));
-var validBtns =;
+var validBtns = [];
 allBtns.forEach(function(b) {
 var hasIcon = !!b.querySelector('i, img, svg, span');
 var txt = (b.textContent || '').replace(/\s+/g, ' ').trim();
