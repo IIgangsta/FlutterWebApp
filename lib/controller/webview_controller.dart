@@ -1614,8 +1614,8 @@ function adaptOrgProfilePage() {
 
   if (!isCabinet) return;
 
-  var cabStyleId = 'nd-cabinet-safe-v93';
-  ['nd-cabinet-safe-v79', 'nd-cabinet-safe-v80', 'nd-cabinet-safe-v81', 'nd-cabinet-safe-v82', 'nd-cabinet-safe-v83', 'nd-cabinet-safe-v84', 'nd-cabinet-safe-v85', 'nd-cabinet-safe-v86', 'nd-cabinet-safe-v87', 'nd-cabinet-safe-v88', 'nd-cabinet-safe-v89', 'nd-cabinet-safe-v90', 'nd-cabinet-safe-v91', 'nd-cabinet-safe-v92'].forEach(function(id) {
+  var cabStyleId = 'nd-cabinet-safe-v94';
+  ['nd-cabinet-safe-v79', 'nd-cabinet-safe-v80', 'nd-cabinet-safe-v81', 'nd-cabinet-safe-v82', 'nd-cabinet-safe-v83', 'nd-cabinet-safe-v84', 'nd-cabinet-safe-v85', 'nd-cabinet-safe-v86', 'nd-cabinet-safe-v87', 'nd-cabinet-safe-v88', 'nd-cabinet-safe-v89', 'nd-cabinet-safe-v90', 'nd-cabinet-safe-v91', 'nd-cabinet-safe-v92', 'nd-cabinet-safe-v93'].forEach(function(id) {
     var old = document.getElementById(id);
     if (old) old.remove();
   });
@@ -1664,13 +1664,15 @@ function adaptOrgProfilePage() {
 'body dl.dl-horizontal.org2 dt span { display: block !important; width: 100% !important; text-align: center !important; font-size: 11.5px !important; }',
 'body dl.dl-horizontal.org2 dd { display: block !important; float: none !important; width: 100% !important; max-width: 100% !important; margin: 0 !important; padding: 0 2px 8px 2px !important; text-align: left !important; color: #1f2328 !important; font-size: 13px !important; line-height: 1.3 !important; border-bottom: 1px solid #eef1f4 !important; white-space: normal !important; overflow-wrap: anywhere !important; }',
 'body dl.dl-horizontal.org2 dd img, body .image-preview-box img { max-width: 220px !important; width: 100% !important; height: auto !important; border-radius: 8px !important; display: block !important; margin: 4px auto !important; }',
+/* Единый левый отступ от краёв карточки для "Показать по..." и "Найти:" на всех вкладках */
 'body .programs-container .tab-content, body .programs-container .tab-pane, body .programs-container .content-create-page { width: 100% !important; max-width: 100% !important; padding: 0 !important; margin: 0 !important; min-height: 0 !important; box-sizing: border-box !important; }',
 'body .programs-container .tab-pane > br, body .programs-container .content-create-page > br, body .programs-container .loading-list-box { display: none !important; height: 0 !important; margin: 0 !important; padding: 0 !important; }',
 'body .programs-container .dataTables_wrapper .row { display: block !important; margin: 0 !important; width: 100% !important; max-width: 100% !important; }',
-'body .programs-container .dataTables_wrapper .row > div { display: block !important; padding: 0 !important; margin: 0 !important; width: 100% !important; max-width: 100% !important; float: none !important; text-align: center !important; }',
-'body .programs-container .dataTables_filter { width: calc(100vw - 44px) !important; max-width: 100% !important; float: none !important; text-align: left !important; margin: 6px 0 8px 0 !important; padding: 0 !important; box-sizing: border-box !important; overflow: hidden !important; }',
+'body .programs-container .dataTables_wrapper .row > div { display: block !important; padding: 0 !important; margin: 0 !important; width: 100% !important; max-width: 100% !important; float: none !important; text-align: left !important; }',
+'body .programs-container .dataTables_length { padding-left: 8px !important; margin: 4px 0 6px 0 !important; text-align: left !important; box-sizing: border-box !important; }',
+'body .programs-container .dataTables_filter { width: calc(100vw - 44px) !important; max-width: 100% !important; float: none !important; text-align: left !important; margin: 6px 0 8px 0 !important; padding: 0 0 0 8px !important; box-sizing: border-box !important; overflow: hidden !important; }',
 'body .programs-container .dataTables_filter label { display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; align-items: center !important; gap: 6px !important; width: 100% !important; max-width: 100% !important; margin: 0 !important; font-size: 13px !important; font-weight: 500 !important; white-space: nowrap !important; box-sizing: border-box !important; }',
-'body .programs-container .dataTables_filter input[type="search"], body .programs-container .dataTables_filter input { flex: 1 1 auto !important; width: calc(100vw - 110px) !important; max-width: calc(100vw - 110px) !important; min-width: 0px !important; height: 34px !important; min-height: 34px !important; margin: 0 !important; padding: 4px 10px !important; font-size: 14px !important; border-radius: 8px !important; box-sizing: border-box !important; }',
+'body .programs-container .dataTables_filter input[type="search"], body .programs-container .dataTables_filter input { flex: 1 1 auto !important; width: calc(100vw - 118px) !important; max-width: calc(100vw - 118px) !important; min-width: 0px !important; height: 34px !important; min-height: 34px !important; margin: 0 !important; padding: 4px 10px !important; font-size: 14px !important; border-radius: 8px !important; box-sizing: border-box !important; }',
 'body .programs-container .dataTables_wrapper, body .programs-container .dataTables_scroll, body .programs-container .dataTables_scrollHead, body .programs-container .dataTables_scrollBody, body .programs-container .table-responsive { width: 100% !important; max-width: 100% !important; margin-left: 0 !important; margin-right: 0 !important; padding-left: 0 !important; padding-right: 0 !important; box-sizing: border-box !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch !important; }',
 'body .programs-container .dataTables_scrollHeadInner { width: 100% !important; max-width: none !important; padding-right: 0 !important; }',
 'body .programs-container table.dataTable, body .programs-container table.table { margin: 0 !important; border-collapse: collapse !important; box-sizing: border-box !important; }',
@@ -1777,8 +1779,11 @@ lastCell.style.setProperty('text-align', 'right', 'important');
 lastCell.style.setProperty('white-space', 'nowrap', 'important');
 lastCell.style.setProperty('padding-right', '14px', 'important');
 } else {
+// Принудительно показываем последний столбец (включая Шаблоны расписания)
 lastCell.style.setProperty('display', 'table-cell', 'important');
-lastCell.style.setProperty('min-width', '86px', 'important');
+lastCell.style.setProperty('visibility', 'visible', 'important');
+lastCell.style.setProperty('opacity', '1', 'important');
+lastCell.style.setProperty('min-width', '92px', 'important');
 lastCell.style.setProperty('width', 'auto', 'important');
 lastCell.style.setProperty('text-align', 'right', 'important');
 lastCell.style.setProperty('white-space', 'nowrap', 'important');
@@ -1786,23 +1791,26 @@ lastCell.style.setProperty('padding-right', '28px', 'important');
 }
 if (tr.parentElement && tr.parentElement.tagName === 'TBODY') {
 var allBtns = Array.from(lastCell.querySelectorAll('a, button'));
-var validBtns = [];
+var visibleBtns = [];
 allBtns.forEach(function(b) {
+var cs = window.getComputedStyle(b);
+var isOriginallyHidden = cs.display === 'none' || cs.visibility === 'hidden' || b.classList.contains('hide') || b.classList.contains('hidden') || b.hasAttribute('hidden');
 var hasIcon = !!b.querySelector('i, img, svg, span');
 var txt = (b.textContent || '').replace(/\s+/g, ' ').trim();
-if (!hasIcon && txt === '') {
+if (isOriginallyHidden || (!hasIcon && txt === '')) {
 b.style.setProperty('display', 'none', 'important');
 } else {
-validBtns.push(b);
+visibleBtns.push(b);
 }
 });
-if (validBtns.length >= 4 && !lastCell.querySelector('.nd-btn-grid-3x2')) {
+// В Группах ровно 6 видимых кнопок складываем в сетку 3x2 без лишних квадратиков
+if (visibleBtns.length >= 4 && !lastCell.querySelector('.nd-btn-grid-3x2')) {
 var gridBox = document.createElement('div');
 gridBox.className = 'nd-btn-grid-3x2';
-validBtns.forEach(function(b) { gridBox.appendChild(b); });
+visibleBtns.forEach(function(b) { gridBox.appendChild(b); });
 lastCell.appendChild(gridBox);
 }
-if (validBtns.length >= 4) {
+if (visibleBtns.length >= 4) {
 lastCell.style.setProperty('min-width', '132px', 'important');
 lastCell.style.setProperty('width', '132px', 'important');
 lastCell.style.setProperty('padding-right', '16px', 'important');
