@@ -3149,8 +3149,329 @@ function adaptAuthBurgerModalTask8() {
   }
 }
 
+// === ЗАДАЧА 9: Публичная главная страница (/) — крупные круги 3x2, компактные плитки, единый фон ===
+function adaptPublicHomePageTask9() {
+  if (window.location.pathname !== '/' && window.location.pathname !== '') return;
+
+  var styleId = 'nd-public-home-task9-fix';
+  if (!document.getElementById(styleId)) {
+    var st = document.createElement('style');
+    st.id = styleId;
+    st.textContent =
+      'html, body.nd-home-page {' +
+        'min-height: 100vh !important;' +
+        'background-color: #e6edf7 !important;' +
+        'margin: 0 !important;' +
+      '}' +
+      'body.nd-home-page .nd-search-hero-box { width: calc(100% - 20px) !important; max-width: calc(100% - 20px) !important; margin: 10px auto 8px auto !important; padding: 12px 12px !important; box-sizing: border-box !important; }' + 'body.nd-home-page {' +
+        'display: flex !important;' +
+        'flex-direction: column !important;' +
+      '}' +
+      'body.nd-home-page .nd-lk-tiles-parent .directions,' +
+      'body.nd-home-page div.directions {' +
+        'display: grid !important;' +
+        'visibility: visible !important;' +
+        'opacity: 1 !important;' +
+        'grid-template-columns: repeat(3, minmax(0, 1fr)) !important;' +
+        'gap: 10px 6px !important;' +
+        'width: 100% !important;' +
+        'height: auto !important;' +
+        'min-height: 0 !important;' +
+        'padding: 6px 2px 8px 2px !important;' +
+        'margin: 0 !important;' +
+        'background: transparent !important;' +
+        'box-sizing: border-box !important;' +
+      '}' +
+      'body.nd-home-page .directions > a.title {' +
+        'display: flex !important;' +
+        'flex-direction: column !important;' +
+        'align-items: center !important;' +
+        'justify-content: flex-start !important;' +
+        'width: 100% !important;' +
+        'min-width: 0 !important;' +
+        'max-width: 100% !important;' +
+        'height: auto !important;' +
+        'min-height: 0 !important;' +
+        'padding: 0 !important;' +
+        'margin: 0 !important;' +
+        'background: transparent !important;' +
+        'border: none !important;' +
+        'box-shadow: none !important;' +
+        'text-align: center !important;' +
+        'text-decoration: none !important;' +
+      '}' +
+      'body.nd-home-page .directions > a.title .direction {' +
+        'width: 76px !important;' +
+        'height: 76px !important;' +
+        'min-width: 76px !important;' +
+        'min-height: 76px !important;' +
+        'max-width: 76px !important;' +
+        'max-height: 76px !important;' +
+        'border-radius: 50% !important;' +
+        'background-size: cover !important;' +
+        'background-position: center center !important;' +
+        'background-repeat: no-repeat !important;' +
+        'border: 2.5px solid #ffffff !important;' +
+        'box-shadow: 0 5px 14px rgba(30, 58, 138, 0.16) !important;' +
+        'overflow: hidden !important;' +
+        'margin: 0 auto 5px auto !important;' +
+        'padding: 0 !important;' +
+        'position: relative !important;' +
+        'box-sizing: border-box !important;' +
+      '}' +
+      'body.nd-home-page .directions > a.title .direction::before,' +
+      'body.nd-home-page .directions > a.title .direction::after {' +
+        'display: none !important;' +
+        'content: none !important;' +
+      '}' +
+      'body.nd-home-page .directions > a.title .nd-dir-caption {' +
+        'display: block !important;' +
+        'width: 100% !important;' +
+        'max-width: 108px !important;' +
+        'font-size: 10px !important;' +
+        'font-weight: 600 !important;' +
+        'line-height: 1.15 !important;' +
+        'color: #1e293b !important;' +
+        'text-align: center !important;' +
+        'white-space: normal !important;' +
+        'word-break: normal !important;' +
+        'overflow-wrap: break-word !important;' +
+        'margin: 0 !important;' +
+        'padding: 0 1px !important;' +
+        'text-shadow: none !important;' +
+        'position: static !important;' +
+      '}' +
+      'body.nd-home-page .nd-grid-3 {' + 'margin-top: 26px !important;' +
+        'margin-bottom: 6px !important;' +
+        'gap: 6px !important;' +
+      '}' +
+      'body.nd-home-page .nd-grid-3 > * {' +
+        'min-height: 72px !important;' +
+        'padding: 7px 4px !important;' +
+        'gap: 4px !important;' +
+        'border-radius: 10px !important;' +
+      '}' +
+      'body.nd-home-page .nd-grid-3 * {' +
+        'font-size: 9.5px !important;' +
+        'line-height: 1.14 !important;' +
+      '}' +
+      'body.nd-home-page .nd-grid-3 > * img,' +
+      'body.nd-home-page .nd-grid-3 > * svg {' +
+        'max-width: 14px !important;' +
+        'max-height: 14px !important;' +
+      '}' +
+      'body.nd-home-page .nd-grid-3-certs {' + 'margin-top: 0 !important;' +
+        'margin-bottom: 6px !important;' +
+        'gap: 6px !important;' +
+      '}' +
+      'body.nd-home-page .nd-grid-3-certs > * {' +
+        'min-height: 82px !important;' +
+        'padding: 7px 5px 5px 6px !important;' +
+        'border-radius: 10px !important;' +
+      '}' +
+      'body.nd-home-page .nd-grid-3-certs * {' +
+        'font-size: 9.5px !important;' +
+        'line-height: 1.14 !important;' +
+      '}' +
+      'body.nd-home-page > footer,' +
+      'body.nd-home-page > .footer,' +
+      'body.nd-home-page .nd-footer-root {' +
+        'margin-top: auto !important;' +
+        'width: 100% !important;' +
+      '}' +
+      'body.nd-home-page #toTop,' +
+      'body.nd-home-page .to-top,' +
+      'body.nd-home-page .scroll-top,' +
+      'body.nd-home-page .scrollup,' +
+      'body.nd-home-page .btn-up,' +
+      'body.nd-home-page [class*="scroll-to-top"],' +
+      'body.nd-home-page [id*="toTop"] {' +
+        'display: none !important;' +
+        'visibility: hidden !important;' +
+        'opacity: 0 !important;' +
+        'pointer-events: none !important;' +
+      '}';
+    document.head.appendChild(st);
+  }
+
+  document.body.classList.add('nd-home-page');
+
+  var hiddenDirs = document.querySelectorAll('.nd-hidden-dirs');
+  for (var h = 0; h < hiddenDirs.length; h++) {
+    hiddenDirs[h].classList.remove('nd-hidden-dirs');
+  }
+
+  var pageBgEls = [document.querySelector('.nd-search-hero-box')?.parentElement, document.querySelector('.nd-grid-3')?.parentElement, document.querySelector('.nd-grid-3-certs')?.parentElement, document.querySelector('.directions')?.parentElement]; for (var p = 0; p < pageBgEls.length; p++) { var bgEl = pageBgEls[p]; while (bgEl && bgEl !== document.body && !bgEl.matches('header, nav, .nd-header-root, footer, .footer, .nd-footer-root')) { bgEl.style.setProperty('background', '#e6edf7', 'important'); bgEl.style.setProperty('background-color', '#e6edf7', 'important'); if (bgEl.parentElement && bgEl.parentElement.children.length === 1) { bgEl = bgEl.parentElement; } else { break; } } } var dirBox = document.querySelector('.directions');
+  if (dirBox) {
+    dirBox.style.setProperty('display', 'grid', 'important');
+    dirBox.style.setProperty('grid-template-columns', 'repeat(3, minmax(0, 1fr))', 'important');
+    dirBox.style.setProperty('gap', '10px 6px', 'important');
+  }
+
+  var dirLinks = document.querySelectorAll('.directions > a.title');
+  for (var i = 0; i < dirLinks.length; i++) {
+    var link = dirLinks[i];
+    var h4 = link.querySelector('.direction h4');
+    if (h4 && !link.querySelector('.nd-dir-caption')) {
+      var cap = document.createElement('span');
+      cap.className = 'nd-dir-caption';
+      var rawTxt = (h4.textContent || '').trim();
+      if (/^Естественнонаучная$/i.test(rawTxt)) {
+        rawTxt = 'Естественно-научная';
+      }
+      cap.textContent = rawTxt;
+      h4.style.setProperty('display', 'none', 'important');
+      link.appendChild(cap);
+    }
+  }
+
+  var footerEl = document.querySelector('footer, .footer, .nd-footer-root');
+  if (footerEl) {
+    var topWrap = footerEl;
+    while (topWrap.parentElement && topWrap.parentElement !== document.body) {
+      topWrap = topWrap.parentElement;
+    }
+    if (topWrap && topWrap !== document.body) {
+      topWrap.style.setProperty('margin-top', 'auto', 'important');
+    }
+  }
+
+  var fixedBtns = document.querySelectorAll('a, button, div, span');
+  for (var j = 0; j < fixedBtns.length; j++) {
+    var el = fixedBtns[j];
+    if (el.id === 'nd-lk-modal-backdrop' || el.closest('#nd-lk-modal-backdrop')) continue;
+    var cs = window.getComputedStyle(el);
+    if (cs.position === 'fixed') {
+      var rect = el.getBoundingClientRect();
+      if (rect.width > 24 && rect.width < 72 && rect.height > 24 && rect.height < 72 && rect.bottom > window.innerHeight - 120 && rect.right > window.innerWidth - 100) {
+        el.style.setProperty('display', 'none', 'important');
+      }
+    }
+  }
+}
+
+// === ЗАДАЧА 10: Страница Вход в систему (/login) — футер к низу, однородный фон, тактильная кнопка ===
+function adaptLoginPageTask10() {
+  if (!/^\/login\/?$/i.test(window.location.pathname)) return;
+
+  var styleId = 'nd-login-page-task10-fix';
+  if (!document.getElementById(styleId)) {
+    var st = document.createElement('style');
+    st.id = styleId;
+    st.textContent =
+      'html, body.nd-login-page {' +
+        'min-height: 100vh !important;' +
+        'background: #e6edf7 !important;' +
+        'background-color: #e6edf7 !important;' +
+        'margin: 0 !important;' +
+      '}' +
+      'body.nd-login-page {' +
+        'display: flex !important;' +
+        'flex-direction: column !important;' +
+      '}' +
+      'body.nd-login-page .nd-login-visible-card {' +
+        'margin-top: 64px !important;' +
+        'margin-bottom: 16px !important;' +
+      '}' +
+      'body.nd-login-page .nd-login-visible-card .black-blue-button,' +
+      'body.nd-login-page .nd-login-visible-card button[type="submit"],' +
+      'body.nd-login-page .nd-login-visible-card input[type="submit"] {' +
+        'transition: transform 0.09s ease, box-shadow 0.09s ease, filter 0.12s ease !important;' +
+        'box-shadow: 0 5px 12px rgba(29, 78, 216, 0.28) !important;' +
+        'transform: translateY(0) scale(1) !important;' +
+        'user-select: none !important;' +
+        '-webkit-tap-highlight-color: transparent !important;' +
+      '}' +
+      'body.nd-login-page .nd-login-visible-card .black-blue-button:active,' +
+      'body.nd-login-page .nd-login-visible-card .black-blue-button.nd-btn-pressed,' +
+      'body.nd-login-page .nd-login-visible-card button[type="submit"]:active,' +
+      'body.nd-login-page .nd-login-visible-card button[type="submit"].nd-btn-pressed {' +
+        'transform: translateY(3px) scale(0.975) !important;' +
+        'box-shadow: 0 1px 3px rgba(29, 78, 216, 0.22) !important;' +
+        'filter: brightness(0.93) !important;' +
+      '}' +
+      'body.nd-login-page > footer,' +
+      'body.nd-login-page > .footer,' +
+      'body.nd-login-page .nd-footer-root {' +
+        'margin-top: auto !important;' +
+        'width: 100% !important;' +
+      '}' +
+      'body.nd-login-page #toTop,' +
+      'body.nd-login-page .to-top,' +
+      'body.nd-login-page .scroll-top,' +
+      'body.nd-login-page .scrollup,' +
+      'body.nd-login-page .btn-up,' +
+      'body.nd-login-page [class*="scroll-to-top"],' +
+      'body.nd-login-page [id*="toTop"] {' +
+        'display: none !important;' +
+        'visibility: hidden !important;' +
+        'opacity: 0 !important;' +
+        'pointer-events: none !important;' +
+      '}';
+    document.head.appendChild(st);
+  }
+
+  document.body.classList.add('nd-login-page');
+
+  var visibleForms = Array.prototype.slice.call(document.querySelectorAll('form')).filter(function(f) {
+    return !f.closest('header') && f.offsetHeight > 0;
+  });
+  var formEl = visibleForms[0];
+  if (formEl) {
+    var cardBox = formEl.closest('.nd-lk-modal-card') || formEl;
+    cardBox.classList.add('nd-login-visible-card');
+    cardBox.style.setProperty('margin-top', '64px', 'important');
+
+    var wrap = cardBox.parentElement;
+    while (wrap && wrap !== document.body && !wrap.matches('header, nav, .nd-header-root, footer, .footer, .nd-footer-root')) {
+      wrap.style.setProperty('background', '#e6edf7', 'important');
+      wrap.style.setProperty('background-color', '#e6edf7', 'important');
+      wrap = wrap.parentElement;
+    }
+
+    var submitBtn = formEl.querySelector('.black-blue-button, button[type="submit"], input[type="submit"]');
+    if (submitBtn && !submitBtn.dataset.ndPressBound) {
+      submitBtn.dataset.ndPressBound = '1';
+      var pressOn = function() { submitBtn.classList.add('nd-btn-pressed'); };
+      var pressOff = function() { submitBtn.classList.remove('nd-btn-pressed'); };
+      submitBtn.addEventListener('pointerdown', pressOn);
+      submitBtn.addEventListener('touchstart', pressOn, { passive: true });
+      submitBtn.addEventListener('pointerup', pressOff);
+      submitBtn.addEventListener('pointercancel', pressOff);
+      submitBtn.addEventListener('pointerleave', pressOff);
+      submitBtn.addEventListener('touchend', pressOff);
+      submitBtn.addEventListener('touchcancel', pressOff);
+    }
+  }
+
+  var footerEl = document.querySelector('footer, .footer, .nd-footer-root');
+  if (footerEl) {
+    var topWrap = footerEl;
+    while (topWrap.parentElement && topWrap.parentElement !== document.body) {
+      topWrap = topWrap.parentElement;
+    }
+    if (topWrap && topWrap !== document.body) {
+      topWrap.style.setProperty('margin-top', 'auto', 'important');
+    }
+  }
+
+  var fixedBtns = document.querySelectorAll('a, button, div, span');
+  for (var i = 0; i < fixedBtns.length; i++) {
+    var el = fixedBtns[i];
+    var cs = window.getComputedStyle(el);
+    if (cs.position === 'fixed') {
+      var rect = el.getBoundingClientRect();
+      if (rect.width > 24 && rect.width < 72 && rect.height > 24 && rect.height < 72 && rect.bottom > window.innerHeight - 120 && rect.right > window.innerWidth - 100) {
+        el.style.setProperty('display', 'none', 'important');
+      }
+    }
+  }
+}
+
 (function ndCleanMasterFix() {
   function runAll() {
+    try { adaptLoginPageTask10(); } catch (e) {}
+    try { adaptPublicHomePageTask9(); } catch (e) {}
     try { adaptAuthBurgerModalTask8(); } catch (e) {}
     try { adaptJournalStudentsPageTask7(); } catch (e) {}
     try { adaptAccIndexTilesTask6(); } catch (e) {}
