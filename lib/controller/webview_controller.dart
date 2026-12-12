@@ -3225,8 +3225,107 @@ function adaptJournalStudentsPageTask7() {
   }
 }
 
+// === ЗАДАЧА 8: Модальное меню личного кабинета ===
+function adaptAuthBurgerModalTask8() {
+  var lkMenu = document.querySelector('li.dropdown.lk-link ul.dropdown-menu');
+  if (!lkMenu) return;
+  document.body.classList.add('nd-user-authorized');
+  if (!document.getElementById('nd-auth-burger-modal-fix')) {
+    var st = document.createElement('style');
+    st.id = 'nd-auth-burger-modal-fix';
+    st.textContent =
+      'body.nd-user-authorized #bs-navbar-collapse-1, body.nd-user-authorized .nd-mobile-nav-list { display: none !important; }' +
+      '#nd-lk-modal-backdrop { position: fixed !important; top: 0 !important; left: 0 !important; right: 0 !important; bottom: 0 !important; background: rgba(15,23,42,0.58) !important; z-index: 2147483647 !important; display: flex !important; align-items: center !important; justify-content: center !important; padding: 14px !important; box-sizing: border-box !important; }' +
+      '#nd-lk-modal-dialog { width: 100% !important; max-width: 332px !important; max-height: 85vh !important; background: #fff !important; border-radius: 16px !important; box-shadow: 0 18px 40px rgba(15,23,42,0.3) !important; display: flex !important; flex-direction: column !important; overflow: hidden !important; }' +
+      '#nd-lk-modal-header { display: flex !important; align-items: center !important; justify-content: space-between !important; padding: 12px 14px !important; background: #f8fafc !important; border-bottom: 1px solid #e2e8f0 !important; flex-shrink: 0 !important; }' +
+      '#nd-lk-modal-title { font-size: 14px !important; font-weight: 700 !important; color: #0f172a !important; display: flex !important; align-items: center !important; gap: 8px !important; }' +
+      '#nd-lk-modal-close { width: 32px !important; min-width: 32px !important; max-width: 32px !important; height: 32px !important; min-height: 32px !important; max-height: 32px !important; padding: 0 !important; margin: 0 !important; border: none !important; border-radius: 8px !important; background: #e2e8f0 !important; color: #334155 !important; font-size: 16px !important; font-weight: 700 !important; line-height: 1 !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; flex-shrink: 0 !important; cursor: pointer !important; box-sizing: border-box !important; }' +
+      '#nd-lk-modal-body { width: 100% !important; padding: 12px 16px 14px 16px !important; overflow-y: auto !important; overflow-x: hidden !important; display: flex !important; flex-direction: column !important; gap: 7px !important; box-sizing: border-box !important; }' +
+      'body #nd-lk-modal-body .nd-lk-modal-group { display: block !important; width: 100% !important; height: auto !important; min-height: 22px !important; max-height: none !important; font-size: 11px !important; font-weight: 700 !important; line-height: 1.5 !important; text-transform: uppercase !important; letter-spacing: 0.04em !important; color: #64748b !important; padding: 8px 2px 6px 2px !important; margin: 0 0 2px 0 !important; overflow: visible !important; border: none !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; text-align: left !important; }' +
+      'body #nd-lk-modal-backdrop .nd-lk-modal-item { display: flex !important; flex-direction: row !important; align-items: center !important; justify-content: flex-start !important; gap: 10px !important; width: 100% !important; min-height: 40px !important; padding: 9px 12px !important; margin: 0 !important; background: #f8fafc !important; border: 1px solid #e2e8f0 !important; border-radius: 10px !important; color: #1e293b !important; font-size: 13.5px !important; font-weight: 500 !important; line-height: 1.25 !important; text-align: left !important; text-decoration: none !important; box-sizing: border-box !important; }' +
+      'body #nd-lk-modal-backdrop .nd-lk-modal-item.is-active { background: #fef3c7 !important; border-color: #f59e0b !important; font-weight: 700 !important; }' +
+      'body #nd-lk-modal-backdrop .nd-lk-modal-item.is-logout { margin-top: 4px !important; background: #fef2f2 !important; border-color: #fecaca !important; color: #b91c1c !important; font-weight: 600 !important; }' + 'body #nd-lk-modal-backdrop .nd-lk-modal-item.is-logout .nd-lk-modal-icon,' + 'body #nd-lk-modal-backdrop .nd-lk-modal-item.is-logout .nd-lk-modal-txt { color: #b91c1c !important; }' +
+      'body #nd-lk-modal-backdrop .nd-lk-modal-icon { width: 20px !important; min-width: 20px !important; max-width: 20px !important; height: 20px !important; min-height: 20px !important; max-height: 20px !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; flex-shrink: 0 !important; color: #2563eb !important; font-size: 16px !important; }' +
+      'body #nd-lk-modal-backdrop .nd-lk-modal-icon img { width: 18px !important; min-width: 18px !important; max-width: 18px !important; height: 18px !important; min-height: 18px !important; max-height: 18px !important; object-fit: contain !important; margin: 0 !important; padding: 0 !important; }' + 'body #nd-lk-modal-backdrop .nd-lk-modal-icon i { font-size: 16px !important; line-height: 1 !important; }' +
+      'body #nd-lk-modal-backdrop .nd-lk-modal-txt { flex: 1 !important; font-size: 13.5px !important; line-height: 1.25 !important; text-align: left !important; white-space: normal !important; word-break: break-word !important; }';
+    document.head.appendChild(st);
+  }
+  if (!window.__ndTask8Bound) {
+    window.__ndTask8Bound = true;
+    var lastTs = 0;
+    var toggleModal = function() {
+      var old = document.getElementById('nd-lk-modal-backdrop');
+      if (old) { old.remove(); return; }
+      var root = document.querySelector('li.dropdown.lk-link ul.dropdown-menu');
+      if (!root) return;
+      var bd = document.createElement('div'); bd.id = 'nd-lk-modal-backdrop';
+      var dlg = document.createElement('div'); dlg.id = 'nd-lk-modal-dialog';
+      var hdr = document.createElement('div'); hdr.id = 'nd-lk-modal-header';
+      var ttl = document.createElement('div'); ttl.id = 'nd-lk-modal-title';
+      var loginEl = Array.prototype.slice.call(root.querySelectorAll('li,div,span,p,b,strong')).find(function(el) {
+        if (el.querySelector('a')) return false;
+        var t = (el.textContent || '').trim();
+        return t.length >= 3 && t.length <= 40 && t !== 'Организация';
+      });
+      ttl.innerHTML = '<i class="fa fa-user" style="color:#2563eb"></i><span>' + (loginEl ? loginEl.textContent.trim() : 'Личный кабинет') + '</span>';
+      var cls = document.createElement('button'); cls.id = 'nd-lk-modal-close'; cls.type = 'button'; cls.textContent = '✕';
+      hdr.appendChild(ttl); hdr.appendChild(cls);
+      var body = document.createElement('div'); body.id = 'nd-lk-modal-body';
+      var cur = window.location.pathname.split('?')[0];
+      if (cur.length > 1 && cur.slice(-1) === '/') cur = cur.slice(0, -1);
+      var seen = {};
+      root.querySelectorAll('li, .dropdown-header').forEach(function(node) {
+        var a = node.tagName === 'A' ? node : node.querySelector('a');
+        if (!a) {
+          var gt = (node.textContent || '').trim();
+          if (gt && gt !== (loginEl ? loginEl.textContent.trim() : '') && gt.length < 35) {
+            var g = document.createElement('div'); g.className = 'nd-lk-modal-group'; g.textContent = gt; body.appendChild(g);
+          }
+          return;
+        }
+        var href = (a.getAttribute('href') || '').trim();
+        var txt = (a.textContent || '').trim();
+        if (!txt || !href || href === '#' || seen[href + txt]) return;
+        seen[href + txt] = 1;
+        var item = document.createElement('a'); item.className = 'nd-lk-modal-item'; item.href = href;
+        var p = href;
+        try { p = new URL(href, window.location.origin).pathname; } catch (e) {}
+        if (p.length > 1 && p.slice(-1) === '/') p = p.slice(0, -1);
+        if (p !== '/' && (cur === p || cur.indexOf(p + '/') === 0)) item.classList.add('is-active');
+        if (/Выход|Выйти|logout/i.test(txt + href)) item.classList.add('is-logout');
+        var ic = document.createElement('span'); ic.className = 'nd-lk-modal-icon';
+        var img = a.querySelector('img'), fa = a.querySelector('i');
+        if (img) ic.appendChild(img.cloneNode(true));
+        else if (fa) ic.appendChild(fa.cloneNode(true));
+        else ic.textContent = '•';
+        var sp = document.createElement('span'); sp.className = 'nd-lk-modal-txt'; sp.textContent = txt;
+        item.appendChild(ic); item.appendChild(sp); body.appendChild(item);
+      });
+      dlg.appendChild(hdr); dlg.appendChild(body); bd.appendChild(dlg); document.body.appendChild(bd);
+    };
+    var onEv = function(e) {
+      if (!document.querySelector('li.dropdown.lk-link ul.dropdown-menu')) return;
+      var bd = document.getElementById('nd-lk-modal-backdrop');
+      if ((e.target && e.target.closest && e.target.closest('#nd-lk-modal-close')) || (bd && e.target === bd)) {
+        e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+        if (bd) bd.remove();
+        return;
+      }
+      if (e.target && e.target.closest && e.target.closest('button.navbar-toggle, .menu-btn')) {
+        e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+        var now = Date.now();
+        if (now - lastTs < 500) return;
+        lastTs = now;
+        toggleModal();
+      }
+    };
+    document.addEventListener('click', onEv, true);
+  }
+}
+
 (function ndCleanMasterFix() {
   function runAll() {
+    try { adaptAuthBurgerModalTask8(); } catch (e) {}
     try { adaptJournalStudentsPageTask7(); } catch (e) {}
     try { adaptAccIndexTilesTask6(); } catch (e) {}
     try { adaptReportsPageTask5(); } catch (e) {}
