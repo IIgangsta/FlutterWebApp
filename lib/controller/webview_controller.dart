@@ -2080,7 +2080,7 @@ function adaptProgramsListPage() {
         btnBox.classList.add('nd-order-btns-row');
         btnBox.style.setProperty('grid-column', '1 / -1', 'important');
         btnBox.style.setProperty('display', 'grid', 'important');
-        btnBox.style.setProperty('grid-template-columns', '1fr 1.22fr 0.95fr', 'important');
+        btnBox.style.setProperty('grid-template-columns', 'repeat(2, minmax(0, 1fr))', 'important');
         btnBox.style.setProperty('gap', '6px', 'important');
         btnBox.style.setProperty('width', '100%', 'important');
         btnBox.style.setProperty('margin', '4px 0 0 0', 'important');
@@ -2184,7 +2184,7 @@ function adaptProgramsListPage() {
           'body .filters-order .bootstrap-select .dropdown-menu .inner { max-height: 180px !important; overflow-y: auto !important; }',
           'body .filters-order .bootstrap-select .dropdown-menu ul.dropdown-menu li a, body .filters-order .bootstrap-select .dropdown-menu ul.dropdown-menu li a span.text { white-space: normal !important; word-break: break-word !important; line-height: 1.25 !important; font-size: 12px !important; }',
           'body .filters-order .bootstrap-select .dropdown-menu ul.dropdown-menu li a { padding: 6px 10px !important; }',
-          'html body .filters-order form#page_filter_form > div.but, html body .filters-order form#page_filter_form > div.but[style], html body .filters-order #page_filter_form .nd-order-btns-row { grid-column: 1 / -1 !important; display: grid !important; grid-template-columns: 1fr 1.22fr 0.95fr !important; gap: 6px !important; width: 100% !important; max-width: 100% !important; margin: 4px 0 0 0 !important; padding: 0 !important; }',
+          'html body .filters-order form#page_filter_form > div.but, html body .filters-order form#page_filter_form > div.but[style], html body .filters-order #page_filter_form .nd-order-btns-row { grid-column: 1 / -1 !important; display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 6px !important; width: 100% !important; max-width: 100% !important; margin: 4px 0 0 0 !important; padding: 0 !important; }',
           'body .filters-order #page_filter_form .nd-prog-submit-wrap > button, body .filters-order #page_filter_form .nd-prog-submit-wrap > input, body .filters-order #page_filter_form .nd-prog-submit-wrap > a, body .filters-order #page_filter_form .nd-order-btns-row > button, body .filters-order #page_filter_form .nd-order-btns-row > input, body .filters-order #page_filter_form .nd-order-btns-row > a { display: inline-flex !important; align-items: center !important; justify-content: center !important; width: 100% !important; min-width: 0 !important; max-width: 100% !important; height: 36px !important; min-height: 36px !important; padding: 0 5px !important; margin: 0 !important; font-size: 11px !important; font-weight: 500 !important; line-height: 1.15 !important; white-space: nowrap !important; border-radius: 8px !important; box-sizing: border-box !important; }'
         ].join("\n");
         document.head.appendChild(ost);
@@ -2218,8 +2218,829 @@ timer = setTimeout(function() { adaptNavigatorLayout(); adaptOrgProfilePage(); a
 observer.observe(document.body, { childList: true, subtree: true });
 }
 })();
+// === ЗАДАЧА 1: Темы занятий (/journal/topics/list/...) ===
+function adaptJournalTopicsPage() {
+  if (!/\/journal\/topics\/list\//i.test(window.location.pathname)) return;
+
+  var styleId = 'nd-journal-topics-fix';
+  if (!document.getElementById(styleId)) {
+    var st = document.createElement('style');
+    st.id = styleId;
+    st.textContent =
+      '.nd-topics-group-title {' +
+        'display: block !important;' +
+        'width: 100% !important;' +
+        'max-width: 100% !important;' +
+        'white-space: nowrap !important;' +
+        'overflow: hidden !important;' +
+        'text-overflow: ellipsis !important;' +
+        'line-height: 1.25 !important;' +
+        'margin: 4px 0 8px 0 !important;' +
+        'padding: 4px 22px 4px 0 !important;' +
+        'position: relative !important;' +
+        'cursor: pointer !important;' +
+        'pointer-events: auto !important;' +
+        'user-select: none !important;' +
+        'box-sizing: border-box !important;' +
+      '}' +
+      '.nd-topics-group-title.is-truncated::after {' +
+        'content: "ⓘ" !important;' +
+        'position: absolute !important;' +
+        'right: 2px !important;' +
+        'top: 50% !important;' +
+        'transform: translateY(-50%) !important;' +
+        'font-size: 14px !important;' +
+        'color: #2563eb !important;' +
+        'font-weight: 700 !important;' +
+      '}' +
+      '.nd-topics-group-title * {' +
+        'font-size: inherit !important;' +
+        'white-space: nowrap !important;' +
+        'pointer-events: none !important;' +
+      '}' +
+      '#nd-group-modal-backdrop {' +
+        'position: fixed !important;' +
+        'top: 0 !important; left: 0 !important; right: 0 !important; bottom: 0 !important;' +
+        'background: rgba(15, 23, 42, 0.55) !important;' +
+        'z-index: 2147483647 !important;' +
+        'display: flex !important;' +
+        'align-items: center !important;' +
+        'justify-content: center !important;' +
+        'padding: 16px !important;' +
+        'box-sizing: border-box !important;' +
+      '}' +
+      '#nd-group-modal-card {' +
+        'width: 100% !important;' +
+        'max-width: 328px !important;' +
+        'max-height: 75vh !important;' +
+        'overflow-y: auto !important;' +
+        'overflow-x: hidden !important;' +
+        'background: #ffffff !important;' +
+        'border-radius: 12px !important;' +
+        'padding: 16px !important;' +
+        'box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25) !important;' +
+        'box-sizing: border-box !important;' +
+        'text-align: left !important;' +
+      '}' +
+      '#nd-group-modal-label {' +
+        'font-size: 12px !important;' +
+        'font-weight: 600 !important;' +
+        'color: #64748b !important;' +
+        'margin-bottom: 6px !important;' +
+      '}' +
+      '#nd-group-modal-text {' +
+        'font-size: 14px !important;' +
+        'line-height: 1.4 !important;' +
+        'color: #0f172a !important;' +
+        'white-space: normal !important;' +
+        'word-break: break-word !important;' +
+        'overflow-wrap: break-word !important;' +
+        'margin-bottom: 14px !important;' +
+      '}' +
+      '#nd-group-modal-close {' +
+        'width: 100% !important;' +
+        'height: 36px !important;' +
+        'border: none !important;' +
+        'border-radius: 8px !important;' +
+        'background: #2563eb !important;' +
+        'color: #ffffff !important;' +
+        'font-size: 13px !important;' +
+        'font-weight: 600 !important;' +
+        'cursor: pointer !important;' +
+      '}' +
+      '.nd-topics-btn-row {' +
+        'display: grid !important;' +
+        'grid-template-columns: 0.85fr 1.3fr !important;' +
+        'gap: 8px !important;' +
+        'margin: 8px 0 10px 0 !important;' +
+        'width: 100% !important;' +
+      '}' +
+      '.nd-topics-btn-row > a.green-button,' +
+      '.nd-topics-btn-row > a.blue-button {' +
+        'display: inline-flex !important;' +
+        'align-items: center !important;' +
+        'justify-content: center !important;' +
+        'width: 100% !important;' +
+        'min-width: 0 !important;' +
+        'height: 36px !important;' +
+        'min-height: 36px !important;' +
+        'padding: 4px 10px !important;' +
+        'margin: 0 !important;' +
+        'font-size: 11.5px !important;' +
+        'line-height: 1.15 !important;' +
+        'white-space: nowrap !important;' +
+        'border-radius: 8px !important;' +
+        'box-sizing: border-box !important;' +
+      '}' +
+      '.nd-topics-btn-row > a.blue-button svg,' +
+      '.nd-topics-btn-row > a.blue-button i,' +
+      '.nd-topics-btn-row > a.blue-button img {' +
+        'margin-right: 5px !important;' +
+        'flex-shrink: 0 !important;' +
+      '}' +
+      '.nd-topics-table-wrap {' +
+        'width: 100% !important;' +
+        'max-width: 100% !important;' +
+        'overflow-x: auto !important;' +
+        '-webkit-overflow-scrolling: touch !important;' +
+        'padding: 0 !important;' +
+      '}' +
+      '.nd-topics-table-wrap > table {' +
+        'width: max-content !important;' +
+        'min-width: 100% !important;' +
+        'margin-bottom: 8px !important;' +
+      '}' +
+      '.nd-topics-table-wrap > table th:nth-child(1),' +
+      '.nd-topics-table-wrap > table td:nth-child(1) {' +
+        'width: 38px !important;' +
+        'min-width: 38px !important;' +
+        'max-width: 38px !important;' +
+        'padding: 6px 3px !important;' +
+        'text-align: center !important;' +
+        'font-size: 11px !important;' +
+        'white-space: nowrap !important;' +
+      '}' +
+      '.nd-topics-table-wrap > table th:nth-child(2),' +
+      '.nd-topics-table-wrap > table td:nth-child(2) {' +
+        'width: calc(100vw - 68px) !important;' +
+        'min-width: calc(100vw - 68px) !important;' +
+        'max-width: calc(100vw - 68px) !important;' +
+        'padding: 8px 8px !important;' +
+        'white-space: normal !important;' +
+        'word-break: break-word !important;' +
+        'overflow-wrap: break-word !important;' +
+        'line-height: 1.28 !important;' +
+        'font-size: 12px !important;' +
+        'vertical-align: middle !important;' +
+      '}' +
+      '.nd-topics-table-wrap > table th:nth-child(n+3),' +
+      '.nd-topics-table-wrap > table td:nth-child(n+3) {' +
+        'white-space: nowrap !important;' +
+        'padding: 6px 8px !important;' +
+        'font-size: 12px !important;' +
+        'vertical-align: middle !important;' +
+      '}';
+    document.head.appendChild(st);
+  }
+
+  function showGroupFullModal(fullText) {
+    var old = document.getElementById('nd-group-modal-backdrop');
+    if (old) old.remove();
+    var backdrop = document.createElement('div');
+    backdrop.id = 'nd-group-modal-backdrop';
+    var card = document.createElement('div');
+    card.id = 'nd-group-modal-card';
+    var lbl = document.createElement('div');
+    lbl.id = 'nd-group-modal-label';
+    lbl.textContent = 'Полное наименование группы';
+    var txt = document.createElement('div');
+    txt.id = 'nd-group-modal-text';
+    txt.textContent = fullText.replace(/^\s*Группа\s*:\s*/i, '').trim();
+    var btn = document.createElement('button');
+    btn.id = 'nd-group-modal-close';
+    btn.type = 'button';
+    btn.textContent = 'Закрыть';
+    backdrop.appendChild(card);
+    card.appendChild(lbl);
+    card.appendChild(txt);
+    card.appendChild(btn);
+    document.body.appendChild(backdrop);
+  }
+
+  if (!window.__ndTopicsModalCaptureBound) {
+    window.__ndTopicsModalCaptureBound = true;
+    var lastOpenTs = 0;
+    var onDocCapture = function(e) {
+      var closeBtn = e.target && e.target.closest ? e.target.closest('#nd-group-modal-close') : null;
+      var backdrop = document.getElementById('nd-group-modal-backdrop');
+      if (closeBtn || (backdrop && e.target === backdrop)) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (backdrop) backdrop.remove();
+        return;
+      }
+      var titleEl = e.target && e.target.closest ? e.target.closest('.nd-topics-group-title') : null;
+      if (titleEl) {
+        e.preventDefault();
+        e.stopPropagation();
+        var now = Date.now();
+        if (now - lastOpenTs < 300) return;
+        lastOpenTs = now;
+        showGroupFullModal((titleEl.textContent || '').trim());
+      }
+    };
+    document.addEventListener('pointerdown', onDocCapture, true);
+    document.addEventListener('click', onDocCapture, true);
+  }
+
+  var grpEl = Array.prototype.slice.call(document.querySelectorAll('h1, h2, h3, h4, h5, p')).find(function(el) {
+    var t = (el.textContent || '').trim();
+    return el.offsetParent !== null && /^Группа\s*:/i.test(t) && t.length < 400;
+  });
+  if (grpEl) {
+    grpEl.classList.add('nd-topics-group-title');
+    var maxW = (grpEl.parentElement ? grpEl.parentElement.clientWidth : 0) || (window.innerWidth - 32);
+    var fs = 13.5;
+    grpEl.style.setProperty('font-size', fs + 'px', 'important');
+    while (grpEl.scrollWidth > maxW && fs > 11) {
+      fs -= 0.5;
+      grpEl.style.setProperty('font-size', fs + 'px', 'important');
+    }
+    if (grpEl.scrollWidth > grpEl.clientWidth) {
+      grpEl.classList.add('is-truncated');
+    } else {
+      grpEl.classList.remove('is-truncated');
+    }
+  }
+
+  var addBtn = document.querySelector('a.green-button');
+  var expBtn = document.querySelector('a.blue-button');
+  if (addBtn && expBtn && addBtn.parentElement === expBtn.parentElement) {
+addBtn.parentElement.classList.add('nd-topics-btn-row');
+}
+var tbl = document.querySelector('.programs-container table.table');
+if (tbl && tbl.parentElement) {
+tbl.parentElement.classList.add('nd-topics-table-wrap');
+}
+}
+// === ЗАДАЧА 2: Страница Занятие (/journal/schedule/item/...) ===
+function adaptJournalScheduleTablePage() {
+  if (!/\/journal\/schedule\/item\//i.test(window.location.pathname)) return;
+
+  var styleId = 'nd-journal-schedule-item-fix';
+  if (!document.getElementById(styleId)) {
+    var st = document.createElement('style');
+    st.id = styleId;
+    st.textContent =
+      'div.bootstrap-select.nd-edutopic-bs,' +
+      'div.bootstrap-select.nd-edutopic-bs > button.dropdown-toggle,' +
+      'button[data-id="EDUTOPICFK"] {' +
+        'height: auto !important;' +
+        'max-height: none !important;' +
+        'min-height: 38px !important;' +
+      '}' +
+      'div.bootstrap-select.nd-edutopic-bs > button.dropdown-toggle,' +
+      'button[data-id="EDUTOPICFK"] {' +
+        'display: flex !important;' +
+        'align-items: center !important;' +
+        'padding: 7px 28px 7px 12px !important;' +
+        'white-space: normal !important;' +
+      '}' +
+      'button[data-id="EDUTOPICFK"] .filter-option,' +
+      'button[data-id="EDUTOPICFK"] .filter-option-inner,' +
+      'button[data-id="EDUTOPICFK"] .filter-option-inner-inner,' +
+      '.nd-edutopic-bs .filter-option,' +
+      '.nd-edutopic-bs .filter-option-inner,' +
+      '.nd-edutopic-bs .filter-option-inner-inner {' +
+        'position: static !important;' +
+        'display: block !important;' +
+        'width: 100% !important;' +
+        'height: auto !important;' +
+        'max-height: none !important;' +
+        'white-space: normal !important;' +
+        'word-break: break-word !important;' +
+        'overflow-wrap: break-word !important;' +
+        'line-height: 1.32 !important;' +
+        'overflow: visible !important;' +
+        'text-overflow: clip !important;' +
+        'float: none !important;' +
+      '}' +
+      'body > .bs-container.bootstrap-select .dropdown-menu li a,' +
+      'body > .bs-container.bootstrap-select .dropdown-menu li a span.text,' +
+      '.nd-edutopic-bs .dropdown-menu li a,' +
+      '.nd-edutopic-bs .dropdown-menu li a span.text {' +
+        'white-space: normal !important;' +
+        'word-break: break-word !important;' +
+        'line-height: 1.28 !important;' +
+      '}' +
+      '.nd-sched-students-wrap {' +
+        'width: 100% !important;' +
+        'max-width: 100% !important;' +
+        'overflow-x: hidden !important;' +
+        'padding-left: 0 !important;' +
+        'padding-right: 0 !important;' +
+        'box-sizing: border-box !important;' +
+      '}' +
+      '.nd-sched-students-table {' +
+        'width: 100% !important;' +
+        'max-width: 100% !important;' +
+        'table-layout: fixed !important;' +
+        'margin-bottom: 10px !important;' +
+        'box-sizing: border-box !important;' +
+      '}' +
+      '.nd-sched-students-table th,' +
+      '.nd-sched-students-table td {' +
+        'padding: 6px 3px !important;' +
+        'font-size: 11.5px !important;' +
+        'line-height: 1.25 !important;' +
+        'vertical-align: middle !important;' +
+        'box-sizing: border-box !important;' +
+      '}' +
+      '.nd-sched-students-table th:nth-child(1),' +
+      '.nd-sched-students-table td:nth-child(1) {' +
+        'width: 24px !important;' +
+        'text-align: center !important;' +
+        'padding-left: 1px !important;' +
+        'padding-right: 1px !important;' +
+        'white-space: nowrap !important;' +
+      '}' +
+      '.nd-sched-students-table th:nth-child(2),' +
+      '.nd-sched-students-table td:nth-child(2) {' +
+        'width: auto !important;' +
+        'white-space: normal !important;' +
+        'word-break: break-word !important;' +
+        'overflow-wrap: break-word !important;' +
+        'text-align: left !important;' +
+      '}' +
+      '.nd-sched-students-table th:nth-child(3),' +
+      '.nd-sched-students-table td:nth-child(3) {' +
+        'width: 66px !important;' +
+        'text-align: center !important;' +
+      '}' +
+      '.nd-sched-students-table th:nth-child(4),' +
+      '.nd-sched-students-table td:nth-child(4) {' +
+        'width: 84px !important;' +
+        'text-align: left !important;' +
+      '}' +
+      '.nd-sched-students-table td:nth-child(3) select,' +
+      '.nd-sched-students-table td:nth-child(4) input,' +
+      '.nd-sched-students-table td:nth-child(4) textarea {' +
+        'width: 100% !important;' +
+        'min-width: 0 !important;' +
+        'max-width: 100% !important;' +
+        'height: 30px !important;' +
+        'min-height: 30px !important;' +
+        'padding: 2px 4px !important;' +
+        'font-size: 11px !important;' +
+        'box-sizing: border-box !important;' +
+      '}';
+    document.head.appendChild(st);
+  }
+
+  var eduSel = document.getElementById('EDUTOPICFK');
+  if (eduSel) {
+    var bsWrap = eduSel.closest('.bootstrap-select');
+    if (bsWrap) {
+      bsWrap.classList.add('nd-edutopic-bs');
+      bsWrap.style.setProperty('height', 'auto', 'important');
+      bsWrap.style.setProperty('max-height', 'none', 'important');
+      var btn = bsWrap.querySelector('button.dropdown-toggle');
+      if (btn) {
+        btn.style.setProperty('height', 'auto', 'important');
+        btn.style.setProperty('max-height', 'none', 'important');
+        btn.style.setProperty('white-space', 'normal', 'important');
+      }
+    }
+  }
+
+  var tables = document.querySelectorAll('table.table');
+  for (var i = 0; i < tables.length; i++) {
+    var ths = tables[i].querySelectorAll('th');
+    if (ths.length >= 4 && /Обучающийся/i.test(ths[1].textContent || '')) {
+      tables[i].classList.add('nd-sched-students-table');
+      if (tables[i].parentElement) {
+        tables[i].parentElement.classList.add('nd-sched-students-wrap');
+      }
+      if (/№\s*п\/п/i.test(ths[0].textContent || '')) {
+        ths[0].textContent = '№';
+      }
+    }
+  }
+}
+
+// === ЗАДАЧА 3: Страница Журналы (/journal/) ===
+function adaptJournalListPage() {
+  if (!/^\/journal\/?$/i.test(window.location.pathname)) return;
+
+  var styleId = 'nd-journal-list-fix';
+  if (!document.getElementById(styleId)) {
+    var st = document.createElement('style');
+    st.id = styleId;
+    st.textContent =
+      'a.nd-journal-report-btn {' +
+        'display: inline-flex !important;' +
+        'flex-direction: column !important;' +
+        'align-items: center !important;' +
+        'justify-content: center !important;' +
+        'width: 100% !important;' +
+        'height: auto !important;' +
+        'min-height: 44px !important;' +
+        'padding: 7px 12px !important;' +
+        'margin: 4px 0 8px 0 !important;' +
+        'line-height: 1.25 !important;' +
+        'font-size: 13px !important;' +
+        'text-align: center !important;' +
+        'border-radius: 10px !important;' +
+        'box-sizing: border-box !important;' +
+      '}' +
+      'a.nd-journal-report-btn .nd-jrep-line1 {' +
+        'display: inline-flex !important;' +
+        'align-items: center !important;' +
+        'justify-content: center !important;' +
+        'gap: 6px !important;' +
+        'font-weight: 600 !important;' +
+      '}' +
+      'a.nd-journal-report-btn .nd-jrep-line1 img {' +
+        'width: 14px !important;' +
+        'height: 14px !important;' +
+        'margin: 0 !important;' +
+      '}' +
+      'a.nd-journal-report-btn .nd-jrep-line2 {' +
+        'display: block !important;' +
+        'font-size: 12.5px !important;' +
+        'margin-top: 2px !important;' +
+      '}' +
+      'body #datatable.nd-journal-list-table {' +
+        'table-layout: fixed !important;' +
+        'width: 610px !important;' +
+        'min-width: 610px !important;' +
+      '}' +
+      'body #datatable.nd-journal-list-table col:nth-child(1),' +
+      'body #datatable.nd-journal-list-table thead th:nth-child(1),' +
+      'body #datatable.nd-journal-list-table tbody td:nth-child(1) {' +
+        'width: 34px !important;' +
+        'min-width: 34px !important;' +
+        'max-width: 34px !important;' +
+        'padding: 6px 2px !important;' +
+        'text-align: center !important;' +
+        'white-space: nowrap !important;' +
+        'overflow: hidden !important;' +
+        'box-sizing: border-box !important;' +
+      '}' +
+      'body #datatable.nd-journal-list-table thead th:nth-child(1) {' +
+        'font-size: 11px !important;' +
+        'padding-right: 10px !important;' +
+      '}' +
+      'body #datatable.nd-journal-list-table col:nth-child(2),' +
+      'body #datatable.nd-journal-list-table thead th:nth-child(2),' +
+      'body #datatable.nd-journal-list-table tbody td:nth-child(2) {' +
+        'width: 190px !important;' +
+        'min-width: 190px !important;' +
+        'max-width: 190px !important;' +
+        'white-space: normal !important;' +
+        'word-break: break-word !important;' +
+      '}' +
+      'body #datatable.nd-journal-list-table col:nth-child(3),' +
+      'body #datatable.nd-journal-list-table thead th:nth-child(3),' +
+      'body #datatable.nd-journal-list-table tbody td:nth-child(3) {' +
+        'width: 115px !important;' +
+        'min-width: 115px !important;' +
+        'max-width: 115px !important;' +
+        'white-space: normal !important;' +
+        'word-break: break-word !important;' +
+      '}' +
+      'body #datatable.nd-journal-list-table col:nth-child(4),' +
+      'body #datatable.nd-journal-list-table thead th:nth-child(4),' +
+      'body #datatable.nd-journal-list-table tbody td:nth-child(4) {' +
+        'width: 120px !important;' +
+        'min-width: 120px !important;' +
+        'max-width: 120px !important;' +
+        'white-space: normal !important;' +
+      '}' +
+      'body #datatable.nd-journal-list-table col:nth-child(5),' +
+      'body #datatable.nd-journal-list-table thead th:nth-child(5),' +
+      'body #datatable.nd-journal-list-table tbody td:nth-child(5) {' +
+        'width: 151px !important;' +
+        'min-width: 151px !important;' +
+        'max-width: 151px !important;' +
+      '}';
+    document.head.appendChild(st);
+  }
+
+  var repBtn = document.querySelector('a.green-button');
+  if (repBtn && /Качество ведения журналов/i.test(repBtn.textContent || '')) {
+    repBtn.classList.add('nd-journal-report-btn');
+    if (!repBtn.dataset.ndFormatted) {
+      var img = repBtn.querySelector('img');
+      var imgHtml = img ? img.outerHTML : '';
+      repBtn.innerHTML =
+        '<span class="nd-jrep-line1">Выгрузить отчёт ' + imgHtml + '</span>' +
+        '<span class="nd-jrep-line2">«Качество ведения журналов»</span>';
+      repBtn.dataset.ndFormatted = '1';
+    }
+  }
+
+  var tbl = document.getElementById('datatable');
+  if (tbl) {
+    tbl.classList.add('nd-journal-list-table');
+    tbl.style.setProperty('table-layout', 'fixed', 'important');
+    var firstTh = tbl.querySelector('thead th:nth-child(1)');
+    if (firstTh) {
+      if (/№\s*п\/п/i.test(firstTh.textContent || '')) {
+        firstTh.textContent = '№';
+      }
+      firstTh.style.setProperty('width', '34px', 'important');
+      firstTh.style.setProperty('min-width', '34px', 'important');
+      firstTh.style.setProperty('max-width', '34px', 'important');
+    }
+    var firstCells = tbl.querySelectorAll('tbody td:nth-child(1)');
+    for (var i = 0; i < firstCells.length; i++) {
+      firstCells[i].style.setProperty('width', '34px', 'important');
+      firstCells[i].style.setProperty('min-width', '34px', 'important');
+      firstCells[i].style.setProperty('max-width', '34px', 'important');
+    }
+  }
+}
+
+// === ЗАДАЧА 4: Страница Заявки на обучение (/order/index/) ===
+function adaptOrdersPageTask4() {
+  if (!/\/order\/index/i.test(window.location.pathname) && !document.querySelector('.filters-order')) return;
+
+  var styleId = 'nd-orders-task4-fix';
+  if (!document.getElementById(styleId)) {
+    var st = document.createElement('style');
+    st.id = styleId;
+    st.textContent =
+      '.content-create-page h4.page-header.nd-order-year-header {' +
+        'font-size: 22px !important;' +
+        'line-height: 1.25 !important;' +
+        'padding: 8px 12px !important;' +
+        'margin: 6px 0 10px 0 !important;' +
+        'border-radius: 10px !important;' +
+        'overflow: hidden !important;' +
+        'box-sizing: border-box !important;' +
+      '}' +
+      'a.nd-order-add-btn,' +
+      'button.nd-order-add-btn {' +
+        'display: inline-flex !important;' +
+        'align-items: center !important;' +
+        'justify-content: center !important;' +
+        'height: 36px !important;' +
+        'min-height: 36px !important;' +
+        'padding: 6px 14px !important;' +
+        'font-size: 13px !important;' +
+        'line-height: 1.2 !important;' +
+        'border-radius: 8px !important;' +
+        'margin: 2px 0 8px 0 !important;' +
+        'box-sizing: border-box !important;' +
+      '}' +
+      'body .filters-order .but,' +
+      '.content-create-page .filters-order .but {' +
+        'display: grid !important;' +
+        'grid-template-columns: repeat(2, minmax(0, 1fr)) !important;' +
+        'gap: 8px !important;' +
+        'width: 100% !important;' +
+        'max-width: 100% !important;' +
+        'margin-top: 6px !important;' +
+        'box-sizing: border-box !important;' +
+      '}' +
+      'body .filters-order .but > button,' +
+      'body .filters-order .but > a {' +
+        'width: 100% !important;' +
+        'min-width: 0 !important;' +
+        'max-width: 100% !important;' +
+        'height: 36px !important;' +
+        'min-height: 36px !important;' +
+        'padding: 4px 8px !important;' +
+        'margin: 0 !important;' +
+        'font-size: 12.5px !important;' +
+        'line-height: 1.15 !important;' +
+        'white-space: nowrap !important;' +
+        'display: inline-flex !important;' +
+        'align-items: center !important;' +
+        'justify-content: center !important;' +
+        'border-radius: 8px !important;' +
+        'box-sizing: border-box !important;' +
+      '}' +
+      'body .filters-order .but > .blue-button {' +
+        'grid-row: 1 !important;' +
+        'grid-column: 1 / 2 !important;' +
+      '}' +
+      'body .filters-order .but > .yellow-button {' +
+        'grid-row: 1 !important;' +
+        'grid-column: 2 / 3 !important;' +
+      '}' +
+      'body .filters-order .but > .green-button {' +
+        'grid-row: 2 !important;' +
+        'grid-column: 1 / -1 !important;' +
+      '}' +
+      '.content-create-page > p.alert.alert-info,' +
+      'p.alert.alert-info.nd-order-info-box {' +
+        'font-size: 12px !important;' +
+        'line-height: 1.3 !important;' +
+        'padding: 8px 12px !important;' +
+        'margin: 8px 0 !important;' +
+        'min-height: 0 !important;' +
+        'height: auto !important;' +
+        'border-radius: 8px !important;' +
+        'box-sizing: border-box !important;' +
+      '}' +
+      '.content-create-page table.dataTable td:last-child,' +
+      '.content-create-page #datatable td:last-child {' +
+        'white-space: nowrap !important;' +
+        'padding: 6px 6px !important;' +
+        'vertical-align: middle !important;' +
+      '}' +
+      '.content-create-page table.dataTable td:last-child a,' +
+      '.content-create-page table.dataTable td:last-child button,' +
+      '.content-create-page #datatable td:last-child a,' +
+      '.content-create-page #datatable td:last-child button {' +
+        'display: inline-flex !important;' +
+        'align-items: center !important;' +
+        'justify-content: center !important;' +
+        'width: 30px !important;' +
+        'height: 30px !important;' +
+        'min-width: 30px !important;' +
+        'min-height: 30px !important;' +
+        'max-width: 30px !important;' +
+        'max-height: 30px !important;' +
+        'padding: 0 !important;' +
+        'margin: 0 3px 0 0 !important;' +
+        'border-radius: 7px !important;' +
+        'box-sizing: border-box !important;' +
+      '}' +
+      '.content-create-page table.dataTable td:last-child a:last-child,' +
+      '.content-create-page table.dataTable td:last-child button:last-child,' +
+      '.content-create-page #datatable td:last-child a:last-child,' +
+      '.content-create-page #datatable td:last-child button:last-child {' +
+        'margin-right: 0 !important;' +
+      '}' +
+      '.content-create-page table.dataTable td:last-child img,' +
+      '.content-create-page table.dataTable td:last-child svg,' +
+      '.content-create-page table.dataTable td:last-child i,' +
+      '.content-create-page #datatable td:last-child img,' +
+      '.content-create-page #datatable td:last-child svg,' +
+      '.content-create-page #datatable td:last-child i {' +
+        'width: 14px !important;' +
+        'height: 14px !important;' +
+        'font-size: 13px !important;' +
+        'margin: 0 !important;' +
+      '}';
+    document.head.appendChild(st);
+  }
+
+  var yrH4 = document.querySelector('.content-create-page h4.page-header');
+  if (yrH4 && /учебный год/i.test(yrH4.textContent || '')) {
+    yrH4.classList.add('nd-order-year-header');
+    yrH4.style.setProperty('font-size', '22px', 'important');
+    yrH4.style.setProperty('border-radius', '10px', 'important');
+  }
+
+  var addOrderBtn = Array.prototype.slice.call(document.querySelectorAll('.content-create-page a, .content-create-page button')).find(function(el) {
+    return /Добавить заявку/i.test((el.textContent || '').trim());
+  });
+  if (addOrderBtn) {
+    addOrderBtn.classList.add('nd-order-add-btn');
+  }
+
+  var butBox = document.querySelector('.filters-order .but');
+  if (butBox) {
+    butBox.style.setProperty('grid-template-columns', 'repeat(2, minmax(0, 1fr))', 'important');
+  }
+
+  var infoP = document.querySelector('p.alert.alert-info');
+  if (infoP && /Воспользуйтесь фильтром/i.test(infoP.textContent || '')) {
+    infoP.classList.add('nd-order-info-box');
+  }
+}
+
+// === ЗАДАЧА 5: Страница Система отчётности (/reports/) ===
+function adaptReportsPageTask5() {
+  if (!/\/reports(\/|$)/i.test(window.location.pathname)) return;
+
+  var styleId = 'nd-reports-task5-fix';
+  if (!document.getElementById(styleId)) {
+    var st = document.createElement('style');
+    st.id = styleId;
+    st.textContent =
+      '.list-report-select .bs-searchbox,' +
+      'body.nd-reports-page > .bs-container.bootstrap-select .bs-searchbox {' +
+        'display: none !important;' +
+        'height: 0 !important;' +
+        'margin: 0 !important;' +
+        'padding: 0 !important;' +
+        'overflow: hidden !important;' +
+      '}' +
+      '.list-report-select.show .dropdown-menu,' +
+      '.list-report-select.open .dropdown-menu,' +
+      'body.nd-reports-page > .bs-container.bootstrap-select.show .dropdown-menu,' +
+      'body.nd-reports-page > .bs-container.bootstrap-select.open .dropdown-menu {' +
+        'position: fixed !important;' +
+        'top: 126px !important;' +
+        'left: 10px !important;' +
+        'right: 10px !important;' +
+        'bottom: 12px !important;' +
+        'transform: none !important;' +
+        '-webkit-transform: none !important;' +
+        'width: calc(100vw - 20px) !important;' +
+        'min-width: calc(100vw - 20px) !important;' +
+        'max-width: calc(100vw - 20px) !important;' +
+        'height: calc(100vh - 138px) !important;' +
+        'max-height: calc(100vh - 138px) !important;' +
+        'min-height: 260px !important;' +
+        'z-index: 2147483647 !important;' +
+        'background: #ffffff !important;' +
+        'border: 1px solid #cbd5e1 !important;' +
+        'border-radius: 10px !important;' +
+        'box-shadow: 0 10px 28px rgba(15, 23, 42, 0.22) !important;' +
+        'overflow: hidden !important;' +
+        'padding: 0 !important;' +
+        'margin: 0 !important;' +
+        'box-sizing: border-box !important;' +
+      '}' +
+      '.list-report-select .dropdown-menu .inner,' +
+      'body.nd-reports-page > .bs-container.bootstrap-select .dropdown-menu .inner {' +
+        'position: static !important;' +
+        'top: 0 !important;' +
+        'left: 0 !important;' +
+        'transform: none !important;' +
+        'width: 100% !important;' +
+        'height: 100% !important;' +
+        'max-height: 100% !important;' +
+        'min-height: 250px !important;' +
+        'margin: 0 !important;' +
+        'padding: 2px 0 !important;' +
+        'overflow-y: auto !important;' +
+        'overflow-x: hidden !important;' +
+        '-webkit-overflow-scrolling: touch !important;' +
+        'box-sizing: border-box !important;' +
+      '}' +
+      '.list-report-select .dropdown-menu ul.dropdown-menu.inner,' +
+      'body.nd-reports-page > .bs-container.bootstrap-select .dropdown-menu ul.dropdown-menu.inner {' +
+        'position: static !important;' +
+        'border: none !important;' +
+        'box-shadow: none !important;' +
+      '}' +
+      '.list-report-select .dropdown-menu li a,' +
+      'body.nd-reports-page > .bs-container.bootstrap-select .dropdown-menu li a {' +
+        'white-space: normal !important;' +
+        'word-break: break-word !important;' +
+        'overflow-wrap: break-word !important;' +
+        'font-size: 12px !important;' +
+        'line-height: 1.25 !important;' +
+        'padding: 7px 10px !important;' +
+        'border-bottom: 1px solid #f1f5f9 !important;' +
+        'box-sizing: border-box !important;' +
+      '}' +
+      '.list-report-select .dropdown-menu li a span.text,' +
+      'body.nd-reports-page > .bs-container.bootstrap-select .dropdown-menu li a span.text {' +
+        'white-space: normal !important;' +
+        'word-break: break-word !important;' +
+        'overflow-wrap: break-word !important;' +
+        'display: block !important;' +
+        'font-size: 12px !important;' +
+        'line-height: 1.25 !important;' +
+      '}' +
+      '.list-report-select .dropdown-menu li.dropdown-header,' +
+      'body.nd-reports-page > .bs-container.bootstrap-select .dropdown-menu li.dropdown-header {' +
+        'font-size: 11px !important;' +
+        'font-weight: 700 !important;' +
+        'padding: 6px 10px 4px 10px !important;' +
+        'white-space: normal !important;' +
+        'background: #f8fafc !important;' +
+      '}';
+    document.head.appendChild(st);
+  }
+
+  document.body.classList.add('nd-reports-page');
+
+  var searchInputs = document.querySelectorAll('.list-report-select .bs-searchbox input, body.nd-reports-page > .bs-container .bs-searchbox input');
+  for (var i = 0; i < searchInputs.length; i++) {
+    searchInputs[i].disabled = true;
+  }
+
+  var openMenus = document.querySelectorAll('.list-report-select.show > .dropdown-menu, .list-report-select.open > .dropdown-menu, body.nd-reports-page > .bs-container.show > .dropdown-menu');
+  for (var j = 0; j < openMenus.length; j++) {
+    openMenus[j].style.setProperty('top', '126px', 'important');
+    openMenus[j].style.setProperty('left', '10px', 'important');
+    openMenus[j].style.setProperty('width', 'calc(100vw - 20px)', 'important');
+    openMenus[j].style.setProperty('transform', 'none', 'important');
+  }
+}
+
+// === ЗАДАЧА 6: Личный кабинет (/acc/index) — скрытие плиток Инструкции и Главная ===
+function adaptAccIndexTilesTask6() {
+  if (!/\/acc\/index/i.test(window.location.pathname) && !document.querySelector('.personal_account_icons')) return;
+
+  var tiles = document.querySelectorAll('.personal_account_icons > li.personal_account_icon');
+  for (var i = 0; i < tiles.length; i++) {
+    var li = tiles[i];
+    var a = li.querySelector('a');
+    var img = li.querySelector('img');
+    var txt = (li.textContent || '').replace(/\s+/g, ' ').trim();
+    var href = a ? (a.getAttribute('href') || '').trim() : '';
+    var isBrokenImg = img && img.complete && img.naturalWidth === 0;
+    if (
+      /^(Инструкции|Главная)$/i.test(txt) ||
+      /\/instr\/ilist/i.test(href) ||
+      /\/acc\/index\/?$/i.test(href) ||
+      href === '/' ||
+      href === '/site/index' ||
+      isBrokenImg
+    ) {
+      li.style.setProperty('display', 'none', 'important');
+    }
+  }
+}
+
 (function ndCleanMasterFix() {
   function runAll() {
+    try { adaptAccIndexTilesTask6(); } catch (e) {}
+    try { adaptReportsPageTask5(); } catch (e) {}
+    try { adaptOrdersPageTask4(); } catch (e) {}
+    try { adaptJournalListPage(); } catch (e) {}
+    try { adaptJournalScheduleTablePage(); } catch (e) {}
+    try { adaptJournalTopicsPage(); } catch (e) {}
     try {
       var st = document.getElementById('nd-master-st') || document.createElement('style');
       st.id = 'nd-master-st';
@@ -2540,7 +3361,7 @@ if (oForm) {
   if (oBtns) {
     oBtns.style.setProperty('grid-column', '1 / -1', 'important');
     oBtns.style.setProperty('display', 'grid', 'important');
-    oBtns.style.setProperty('grid-template-columns', '1fr 1.22fr 0.95fr', 'important');
+    oBtns.style.setProperty('grid-template-columns', 'repeat(2, minmax(0, 1fr))', 'important');
     oBtns.style.setProperty('gap', '6px', 'important');
     oBtns.style.setProperty('width', '100%', 'important');
   }
