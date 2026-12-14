@@ -3301,6 +3301,18 @@ function adaptAuthBurgerModalTask8() {
         else ic.textContent = '•';
         var sp = document.createElement('span'); sp.className = 'nd-lk-modal-txt'; sp.textContent = txt;
         item.appendChild(ic); item.appendChild(sp); body.appendChild(item);
+        var isParentMenu = /РОДИТЕЛЬ/i.test(root.textContent || '') || !!root.querySelector('a[href*="/parent/profile"], a[href*="/parent/child"]');
+        if (isParentMenu && /Заявки на обучение/i.test(txt) && !seen['/searchКартотека']) {
+          seen['/searchКартотека'] = 1;
+          var kItem = document.createElement('a');
+          kItem.className = 'nd-lk-modal-item';
+          kItem.href = '/search';
+          if (cur === '/search' || cur.indexOf('/search/') === 0) kItem.classList.add('is-active');
+          var kIc = document.createElement('span'); kIc.className = 'nd-lk-modal-icon';
+          kIc.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="display:block;width:18px;height:18px;color:#94a3b8;"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.2" y2="16.2"></line></svg>';
+          var kSp = document.createElement('span'); kSp.className = 'nd-lk-modal-txt'; kSp.textContent = 'Картотека';
+          kItem.appendChild(kIc); kItem.appendChild(kSp); body.appendChild(kItem);
+        }
       });
       dlg.appendChild(hdr); dlg.appendChild(body); bd.appendChild(dlg); document.body.appendChild(bd);
     };
