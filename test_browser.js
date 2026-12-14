@@ -3569,7 +3569,28 @@ function adaptLoginPageTask10() {
         'body.nd-create-students-page > footer, body.nd-create-students-page > .footer, body.nd-create-students-page > .nd-footer-root { margin-top: 0 !important; margin-bottom: 0 !important; width: 100% !important; }',
         'body.nd-create-students-page h4.close.page-header { display: none !important; height: 0 !important; margin: 0 !important; padding: 0 !important; }',
         'body.nd-create-students-page form label, body.nd-create-students-page form .control-label { font-size: 12.5px !important; line-height: 1.25 !important; margin-bottom: 4px !important; }',
-        'body.nd-create-students-page form .checkbox label, body.nd-create-students-page form label:has(input[type="checkbox"]), body.nd-create-students-page form input[type="checkbox"] + label { font-size: 12px !important; line-height: 1.25 !important; font-weight: 400 !important; }'
+        'body.nd-create-students-page form .checkbox label, body.nd-create-students-page form label:has(input[type="checkbox"]), body.nd-create-students-page form input[type="checkbox"] + label { font-size: 12px !important; line-height: 1.25 !important; font-weight: 400 !important; }',
+        'html:has(body.nd-parent-cert-page), body.nd-parent-cert-page { background: #f3f5fb !important; }',
+        'body.nd-parent-cert-page > #searchForm, body.nd-parent-cert-page > .white-header-block { display: none !important; }',
+        'body.nd-parent-cert-page > section.programs { width: 100% !important; max-width: 100% !important; margin: 0 !important; padding-bottom: 14px !important; background: #f3f5fb !important; border: none !important; }',
+        'body.nd-parent-cert-page > footer, body.nd-parent-cert-page > .footer, body.nd-parent-cert-page > .nd-footer-root { margin-top: 0 !important; margin-bottom: 0 !important; width: 100% !important; }',
+        'body.nd-parent-cert-page ul.list-group { display: block !important; width: 100% !important; margin: 4px 0 0 0 !important; padding: 0 !important; background: transparent !important; }',
+        'body.nd-parent-cert-page ul.list-group > li.list-group-item { display: block !important; width: 100% !important; background: #ffffff !important; border: 1px solid #dbe4ee !important; border-radius: 16px !important; padding: 14px 12px !important; margin: 0 0 12px 0 !important; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05) !important; overflow: hidden !important; }',
+        'body.nd-parent-cert-page li.list-group-item .row { display: block !important; margin: 0 !important; }',
+        'body.nd-parent-cert-page li.list-group-item .col-md-6 { display: block !important; width: 100% !important; padding: 0 !important; float: none !important; text-align: center !important; }',
+        'body.nd-parent-cert-page li.list-group-item .col-md-6:first-child { font-size: 15px !important; font-weight: 700 !important; color: #1e293b !important; margin-bottom: 4px !important; }',
+        'body.nd-parent-cert-page li.list-group-item p { margin: 0 0 7px 0 !important; padding: 0 !important; }',
+        'body.nd-parent-cert-page li.list-group-item p.text-success { margin-bottom: 10px !important; font-size: 13.5px !important; font-weight: 600 !important; }',
+        'body.nd-parent-cert-page li.list-group-item a.btn.standart-button { display: flex !important; align-items: center !important; justify-content: center !important; width: 100% !important; min-height: 38px !important; height: auto !important; padding: 8px 12px !important; margin: 0 !important; background: #eef4fc !important; border: 1px solid #bfd3ee !important; border-radius: 10px !important; color: #1e3a8a !important; font-size: 13px !important; font-weight: 600 !important; line-height: 1.25 !important; white-space: normal !important; text-align: center !important; box-shadow: 0 1px 2px rgba(30, 58, 138, 0.06) !important; }',
+        'body.nd-parent-cert-page li.list-group-item table.table, body.nd-parent-cert-page li.list-group-item table.table tbody { display: block !important; width: 100% !important; max-width: 100% !important; margin: 8px 0 0 0 !important; overflow: visible !important; }',
+        'body.nd-parent-cert-page li.list-group-item table.table tr { display: flex !important; flex-wrap: wrap !important; align-items: center !important; justify-content: flex-start !important; gap: 4px 6px !important; width: 100% !important; padding: 8px 4px !important; border-top: 1px solid #e2e8f0 !important; box-sizing: border-box !important; }',
+        'body.nd-parent-cert-page li.list-group-item table.table td { display: block !important; border: none !important; padding: 0 !important; margin: 0 !important; white-space: normal !important; word-break: break-word !important; overflow-wrap: break-word !important; line-height: 1.28 !important; font-size: 12.5px !important; background: transparent !important; }',
+        'body.nd-parent-cert-page li.list-group-item table.table td:nth-child(1) { flex: 0 0 auto !important; font-weight: 600 !important; color: #475569 !important; }',
+        'body.nd-parent-cert-page li.list-group-item table.table td:nth-child(2) { flex: 0 0 auto !important; font-weight: 600 !important; color: #334155 !important; }',
+        'body.nd-parent-cert-page li.list-group-item table.table td:nth-child(3) { flex: 1 1 100% !important; color: #1e293b !important; font-size: 12.5px !important; }',
+        'body.nd-parent-cert-page li.list-group-item table.table td:nth-child(4) { flex: 1 1 calc(100% - 52px) !important; font-size: 12px !important; }',
+        'body.nd-parent-cert-page li.list-group-item table.table td:nth-child(4) span { white-space: normal !important; display: inline !important; line-height: 1.25 !important; }',
+        'body.nd-parent-cert-page li.list-group-item table.table td:nth-child(5) { flex: 0 0 42px !important; margin-left: auto !important; text-align: right !important; }'
       ].join(String.fromCharCode(10));
       if (!st.parentNode) document.head.appendChild(st);
 
@@ -3579,6 +3600,7 @@ function adaptLoginPageTask10() {
       if (document.body) {
         document.body.classList.toggle('nd-parent-child-page', window.location.pathname.indexOf('/parent/child') !== -1);
         document.body.classList.toggle('nd-create-students-page', window.location.pathname.indexOf('/create/students') !== -1);
+        document.body.classList.toggle('nd-parent-cert-page', window.location.pathname.indexOf('/personal/parent/index') !== -1);
         if (window.location.pathname.indexOf('/parent/child') !== -1) {
           var chTbl = document.getElementById('datatable');
           if (chTbl) {
