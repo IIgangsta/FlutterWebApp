@@ -3591,11 +3591,13 @@ function adaptLoginPageTask10() {
         'body.nd-parent-cert-page li.list-group-item table.table td:nth-child(4) { flex: 1 1 calc(100% - 52px) !important; font-size: 12px !important; }',
         'body.nd-parent-cert-page li.list-group-item table.table td:nth-child(4) span { white-space: normal !important; display: inline !important; line-height: 1.25 !important; }',
         'body.nd-parent-cert-page li.list-group-item table.table td:nth-child(5) { flex: 0 0 42px !important; margin-left: auto !important; text-align: right !important; }',
-        'html:has(body.nd-parent-statement-page), body.nd-parent-statement-page { background: #f3f5fb !important; }',
+        'html:has(body.nd-parent-statement-page) { min-height: 100vh !important; height: auto !important; background: #f3f5fb !important; }',
+        'body.nd-parent-statement-page { min-height: 100vh !important; min-height: 100dvh !important; display: flex !important; flex-direction: column !important; background: #f3f5fb !important; }',
         'body.nd-parent-statement-page > #searchForm, body.nd-parent-statement-page > .white-header-block { display: none !important; }',
-        'body.nd-parent-statement-page > section.programs { width: 100% !important; max-width: 100% !important; margin: 0 !important; padding-bottom: 14px !important; background: #f3f5fb !important; border: none !important; }',
-        'body.nd-parent-statement-page > footer, body.nd-parent-statement-page > .footer, body.nd-parent-statement-page > .nd-footer-root { margin-top: 0 !important; margin-bottom: 0 !important; width: 100% !important; }',
+        'body.nd-parent-statement-page > section.programs { flex: 1 0 auto !important; width: 100% !important; max-width: 100% !important; margin: 0 !important; padding-bottom: 14px !important; background: #f3f5fb !important; border: none !important; }',
+        'body.nd-parent-statement-page > footer, body.nd-parent-statement-page > .footer, body.nd-parent-statement-page > .nd-footer-root { margin-top: auto !important; flex-shrink: 0 !important; margin-bottom: 0 !important; width: 100% !important; }',
         'body.nd-parent-statement-page form legend { font-size: 13.5px !important; letter-spacing: -0.2px !important; font-weight: 700 !important; line-height: 1.25 !important; margin: 10px 0 6px 0 !important; padding-bottom: 4px !important; }',
+        'body.nd-parent-statement-page .alert { margin-bottom: 14px !important; }',
         'body.nd-parent-statement-page form label, body.nd-parent-statement-page form .control-label { font-size: 12.5px !important; line-height: 1.25 !important; margin-bottom: 4px !important; }'
       ].join(String.fromCharCode(10));
       if (!st.parentNode) document.head.appendChild(st);
