@@ -3725,12 +3725,14 @@ function adaptLoginPageTask10() {
         '#user_dtl colgroup { display: none !important; }',
         '#user_dtl tr > td:first-child:not([colspan]), #user_dtl td.nd-profile-field-label:not([colspan]) { width: 46% !important; max-width: 46% !important; min-width: 0 !important; white-space: normal !important; word-break: normal !important; overflow-wrap: break-word !important; line-height: 1.25 !important; padding: 7px 8px !important; vertical-align: middle !important; }',
         '#user_dtl tr > td:last-child:not([colspan]), #user_dtl td.nd-profile-field-val:not([colspan]) { width: 54% !important; max-width: 54% !important; min-width: 0 !important; white-space: normal !important; word-break: normal !important; overflow-wrap: break-word !important; line-height: 1.25 !important; padding: 7px 8px !important; vertical-align: middle !important; }',
-        '#user_dtl td[colspan] { width: 100% !important; white-space: normal !important; padding: 8px !important; }'
+        '#user_dtl td[colspan] { width: 100% !important; white-space: normal !important; padding: 8px !important; }',
+        'body.nd-parent-profile-update h4.close.page-header { display: none !important; height: 0 !important; margin: 0 !important; padding: 0 !important; }'
       ].join(String.fromCharCode(10));
       if (!st.parentNode) document.head.appendChild(st);
 
       var accServices = document.querySelector('section.personal_account #services.personal_account_icons');
       if (document.body) { document.body.classList.toggle('nd-acc-home-page', !!accServices); }
+      if (document.body) { document.body.classList.toggle('nd-parent-profile-update', window.location.pathname.indexOf('/parent/profile/update') !== -1); }
       var orgRoot = document.querySelector('.org3');
       if (orgRoot) {
         orgRoot.style.setProperty('display', 'block', 'important');
