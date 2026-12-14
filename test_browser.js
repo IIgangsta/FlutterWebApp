@@ -3562,7 +3562,14 @@ function adaptLoginPageTask10() {
         'body.nd-parent-child-page #datatable td.nd-btn-grid-2x2, body.nd-parent-child-page #datatable td.tbl-btn-margin-15 { display: grid !important; grid-template-columns: repeat(2, 34px) !important; gap: 6px !important; align-items: center !important; justify-content: start !important; width: auto !important; min-width: 82px !important; padding: 6px 6px !important; }',
         'body.nd-parent-child-page #datatable td.nd-btn-grid-2x2 > a, body.nd-parent-child-page #datatable td.nd-btn-grid-2x2 > button, body.nd-parent-child-page #datatable td.tbl-btn-margin-15 > a, body.nd-parent-child-page #datatable td.tbl-btn-margin-15 > button { display: inline-flex !important; align-items: center !important; justify-content: center !important; width: 34px !important; min-width: 34px !important; max-width: 34px !important; height: 34px !important; min-height: 34px !important; max-height: 34px !important; padding: 0 !important; margin: 0 !important; float: none !important; }',
         'body.nd-scroll-not-needed .nd-scroll-top-btn { display: none !important; opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }',
-        'body.nd-parent-child-page #datatable th:nth-child(6), body.nd-parent-child-page #datatable td:nth-child(6) { width: 48px !important; min-width: 48px !important; max-width: 48px !important; padding-left: 4px !important; padding-right: 4px !important; text-align: center !important; }'
+        'body.nd-parent-child-page #datatable th:nth-child(6), body.nd-parent-child-page #datatable td:nth-child(6) { width: 48px !important; min-width: 48px !important; max-width: 48px !important; padding-left: 4px !important; padding-right: 4px !important; text-align: center !important; }',
+        'html:has(body.nd-create-students-page), body.nd-create-students-page { background: #f3f5fb !important; }',
+        'body.nd-create-students-page > #searchForm, body.nd-create-students-page > .white-header-block { display: none !important; }',
+        'body.nd-create-students-page > section.programs { width: 100% !important; max-width: 100% !important; margin: 0 !important; padding-bottom: 14px !important; background: #f3f5fb !important; border: none !important; }',
+        'body.nd-create-students-page > footer, body.nd-create-students-page > .footer, body.nd-create-students-page > .nd-footer-root { margin-top: 0 !important; margin-bottom: 0 !important; width: 100% !important; }',
+        'body.nd-create-students-page h4.close.page-header { display: none !important; height: 0 !important; margin: 0 !important; padding: 0 !important; }',
+        'body.nd-create-students-page form label, body.nd-create-students-page form .control-label { font-size: 12.5px !important; line-height: 1.25 !important; margin-bottom: 4px !important; }',
+        'body.nd-create-students-page form .checkbox label, body.nd-create-students-page form label:has(input[type="checkbox"]), body.nd-create-students-page form input[type="checkbox"] + label { font-size: 12px !important; line-height: 1.25 !important; font-weight: 400 !important; }'
       ].join(String.fromCharCode(10));
       if (!st.parentNode) document.head.appendChild(st);
 
@@ -3571,6 +3578,7 @@ function adaptLoginPageTask10() {
       if (document.body) { document.body.classList.toggle('nd-parent-profile-update', window.location.pathname.indexOf('/parent/profile/update') !== -1); }
       if (document.body) {
         document.body.classList.toggle('nd-parent-child-page', window.location.pathname.indexOf('/parent/child') !== -1);
+        document.body.classList.toggle('nd-create-students-page', window.location.pathname.indexOf('/create/students') !== -1);
         if (window.location.pathname.indexOf('/parent/child') !== -1) {
           var chTbl = document.getElementById('datatable');
           if (chTbl) {
