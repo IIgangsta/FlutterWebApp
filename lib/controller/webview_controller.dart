@@ -94,6 +94,13 @@ class WebViewerController extends GetxController {
             return NavigationDecision.navigate;
           }
 
+          final host = targetUri.host.toLowerCase();
+          if (host == q{gosuslugi.ru} ||
+              host.endsWith(q{.gosuslugi.ru}) ||
+              host.contains(q{esia})) {
+            return NavigationDecision.navigate;
+          }
+
           await launchExternalUrl(request.url);
           return NavigationDecision.prevent;
         },
