@@ -3798,6 +3798,18 @@ function adaptLoginPageTask10() {
         'body.nd-acc-favorites-page p.breadcrumbs a:first-of-type::after { content: "›" !important; display: inline-block !important; margin-left: 6px !important; color: #64748b !important; font-size: 14px !important; line-height: 1 !important; }',
         'body.nd-acc-favorites-page p.breadcrumbs + br { display: none !important; }',
         'body.nd-acc-favorites-page h4.close.page-header, body.nd-acc-favorites-page .loading-list-box { display: none !important; height: 0 !important; margin: 0 !important; padding: 0 !important; }',
+        'html:has(body.nd-parent-orders-page), body.nd-parent-orders-page { background: #f3f5fb !important; }',
+        'body.nd-parent-orders-page > #searchForm, body.nd-parent-orders-page > .white-header-block { display: none !important; }',
+        'body.nd-parent-orders-page > section.programs { width: 100% !important; max-width: 100% !important; margin: 0 !important; padding-bottom: 14px !important; background: #f3f5fb !important; border: none !important; }',
+        'body.nd-parent-orders-page > footer, body.nd-parent-orders-page > .footer, body.nd-parent-orders-page > .nd-footer-root { margin-top: 0 !important; margin-bottom: 0 !important; width: 100% !important; }',
+        'body.nd-parent-orders-page h4.nd-order-year-header { font-size: 17px !important; line-height: 1.25 !important; padding: 8px 12px !important; margin: 4px 0 12px 0 !important; border-radius: 10px !important; }',
+        'body.nd-parent-orders-page .warning-div-block { margin: 8px 0 4px 0 !important; padding: 10px 12px !important; border-radius: 12px !important; background: #e8f2ff !important; border: 1px solid #93c5fd !important; overflow: hidden !important; }',
+        'body.nd-parent-orders-page .warning-div-block p.warning-info { font-size: 12.5px !important; line-height: 1.3 !important; margin: 0 !important; color: #1e40af !important; }',
+        'body.nd-parent-orders-page #page_filter_form + br, body.nd-parent-orders-page .warning-div-block + br { display: none !important; }',
+        'body.nd-parent-orders-page #page_filter_form { display: block !important; width: 100% !important; max-width: 100% !important; }',
+        'body.nd-parent-orders-page #page_filter_form .btn-group { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6px !important; width: 100% !important; max-width: 100% !important; min-width: 100% !important; margin: 8px 0 12px 0 !important; box-sizing: border-box !important; }',
+        'body.nd-parent-orders-page #page_filter_form .btn-group > label { display: inline-flex !important; align-items: center !important; justify-content: center !important; width: 100% !important; min-width: 0 !important; max-width: 100% !important; height: 34px !important; min-height: 34px !important; max-height: 34px !important; padding: 0 4px !important; margin: 0 !important; float: none !important; border-radius: 8px !important; font-size: 10.5px !important; line-height: 1.15 !important; padding: 0 2px !important; white-space: nowrap !important; text-align: center !important; box-sizing: border-box !important; }',
+        'body.nd-parent-orders-page #page_filter_form .btn-group > label[for="order_status_null"] { grid-column: 1 / -1 !important; font-size: 13px !important; }',
         'body.nd-parent-statement-page form label, body.nd-parent-statement-page form .control-label { font-size: 12.5px !important; line-height: 1.25 !important; margin-bottom: 4px !important; }'
       ].join(String.fromCharCode(10));
       if (!st.parentNode) document.head.appendChild(st);
@@ -3813,6 +3825,25 @@ function adaptLoginPageTask10() {
         var isNotifyPage = window.location.pathname.indexOf('/notify/index') !== -1;
         document.body.classList.toggle('nd-notify-index-page', isNotifyPage);
         document.body.classList.toggle('nd-acc-favorites-page', window.location.pathname.indexOf('/acc/favorites') !== -1);
+        var isParentOrders = !!(document.querySelector('.warning-div-block') && document.getElementById('page_filter_form'));
+        document.body.classList.toggle('nd-parent-orders-page', isParentOrders);
+        if (isParentOrders) {
+          var yrH = document.querySelector('h4.nd-order-year-header');
+          if (yrH) yrH.style.setProperty('font-size', '17px', 'important');
+          var ordTbl = document.getElementById('ajax_dt');
+          if (ordTbl) {
+            var oCols = ordTbl.querySelectorAll('col');
+            if (oCols[0]) { oCols[0].style.setProperty('width', '46px', 'important'); oCols[0].style.setProperty('min-width', '46px', 'important'); oCols[0].style.setProperty('max-width', '46px', 'important'); }
+            ordTbl.querySelectorAll('tr > th:first-child, tr > td:first-child').forEach(function(c) {
+              c.style.setProperty('width', '46px', 'important');
+              c.style.setProperty('min-width', '46px', 'important');
+              c.style.setProperty('max-width', '46px', 'important');
+              c.style.setProperty('padding-left', '4px', 'important');
+              c.style.setProperty('padding-right', '4px', 'important');
+              c.style.setProperty('text-align', 'center', 'important');
+            });
+          }
+        }
         if (isNotifyPage) {
           var bReady = document.querySelector('.notify-ready-all-btn');
           var bArch = document.querySelector('.notify-archive-all-btn');
@@ -4084,7 +4115,7 @@ jSt.id = 'nd-journal-style';
 jSt.textContent = [
 'div.but.small-btn { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; width: 100% !important; max-width: 100% !important; margin: 8px 0 10px 0 !important; padding: 0 !important; box-sizing: border-box !important; }',
 'div.but.small-btn > label.sr-only { display: none !important; }',
-'div.but.small-btn > a, div.but.small-btn > button { display: flex !important; align-items: center !important; justify-content: center !important; gap: 5px !important; width: 100% !important; min-width: 0 !important; max-width: 100% !important; height: 38px !important; min-height: 38px !important; margin: 0 !important; padding: 4px 8px !important; font-size: 11.5px !important; line-height: 1.15 !important; text-align: center !important; white-space: normal !important; word-break: break-word !important; border-radius: 8px !important; box-sizing: border-box !important; }',
+'div.but.small-btn > a, div.but.small-btn > button { display: flex !important; align-items: center !important; justify-content: center !important; gap: 5px !important; width: 100% !important; min-width: 0 !important; max-width: 100% !important; height: 38px !important; min-height: 38px !important; margin: 0 !important; padding: 4px 8px !important; font-size: 10.5px !important; line-height: 1.15 !important; padding: 0 2px !important; text-align: center !important; white-space: normal !important; word-break: break-word !important; border-radius: 8px !important; box-sizing: border-box !important; }',
 'div.but.small-btn > button.export-journal-modal, div.but.small-btn > a:last-child { grid-column: 1 / -1 !important; }',
 '.nd-month-nav-row { display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 8px !important; width: 100% !important; max-width: 100% !important; margin: 6px 0 10px 0 !important; padding: 0 !important; box-sizing: border-box !important; }',
 '.nd-month-nav-row > a, .nd-month-nav-row > button { flex: 0 0 42px !important; width: 42px !important; min-width: 42px !important; max-width: 42px !important; height: 38px !important; min-height: 38px !important; margin: 0 !important; padding: 0 !important; display: flex !important; align-items: center !important; justify-content: center !important; border-radius: 8px !important; box-sizing: border-box !important; }',
