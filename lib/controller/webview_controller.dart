@@ -95,9 +95,9 @@ class WebViewerController extends GetxController {
           }
 
           final host = targetUri.host.toLowerCase();
-          if (host == q{gosuslugi.ru} ||
-              host.endsWith(q{.gosuslugi.ru}) ||
-              host.contains(q{esia})) {
+          if (host == 'gosuslugi.ru' ||
+              host.endsWith('.gosuslugi.ru') ||
+              host.contains('esia')) {
             return NavigationDecision.navigate;
           }
 
