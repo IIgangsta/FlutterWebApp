@@ -3713,10 +3713,24 @@ function adaptLoginPageTask10() {
         '.nd-is-group-view table.detail-view tr.nd-profile-field-row { display: flex !important; flex-direction: column !important; width: 100% !important; padding: 8px 12px !important; box-sizing: border-box !important; }',
         '.nd-is-group-view table.detail-view td.nd-profile-field-label { display: block !important; width: 100% !important; padding: 0 0 3px 0 !important; font-size: 11.5px !important; color: #64748b !important; white-space: normal !important; text-align: left !important; }',
         '.nd-is-group-view table.detail-view td.nd-profile-field-val { display: block !important; width: 100% !important; padding: 0 !important; font-size: 13.5px !important; color: #0f172a !important; white-space: normal !important; word-break: break-word !important; text-align: left !important; }',
-        '.nd-is-group-view table.detail-view td.nd-profile-field-val a, .nd-is-group-view table.detail-view td.nd-profile-field-val * { width: auto !important; min-width: 0 !important; max-width: 100% !important; height: auto !important; font-size: 13.5px !important; line-height: 1.3 !important; color: #1d4ed8 !important; margin-left: 0 !important; padding-left: 0 !important; text-align: left !important; display: inline !important; visibility: visible !important; opacity: 1 !important; }'
+        '.nd-is-group-view table.detail-view td.nd-profile-field-val a, .nd-is-group-view table.detail-view td.nd-profile-field-val * { width: auto !important; min-width: 0 !important; max-width: 100% !important; height: auto !important; font-size: 13.5px !important; line-height: 1.3 !important; color: #1d4ed8 !important; margin-left: 0 !important; padding-left: 0 !important; text-align: left !important; display: inline !important; visibility: visible !important; opacity: 1 !important; }',
+        'html:has(body.nd-acc-home-page) { min-height: 100vh !important; height: auto !important; background: #eef3f8 !important; }',
+        'body.nd-acc-home-page { min-height: 100vh !important; min-height: 100dvh !important; display: flex !important; flex-direction: column !important; background: #eef3f8 !important; }',
+        'body.nd-acc-home-page > #searchForm, body.nd-acc-home-page > .white-header-block { display: none !important; }',
+        'body.nd-acc-home-page > section.personal_account { flex: 1 0 auto !important; width: 100% !important; max-width: 100% !important; margin: 0 !important; padding-bottom: 16px !important; background: #eef3f8 !important; border: none !important; }',
+        'body.nd-acc-home-page #services.personal_account_icons { background: #eef3f8 !important; }',
+        'body.nd-acc-home-page > footer, body.nd-acc-home-page > .footer, body.nd-acc-home-page > .nd-footer-root { margin-top: auto !important; margin-bottom: 0 !important; flex-shrink: 0 !important; width: 100% !important; }',
+        'body.nd-acc-home-page .nd-scroll-top-btn { display: none !important; opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }',
+        '#user_dtl { display: table !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; table-layout: fixed !important; border-collapse: collapse !important; }',
+        '#user_dtl colgroup { display: none !important; }',
+        '#user_dtl tr > td:first-child:not([colspan]), #user_dtl td.nd-profile-field-label:not([colspan]) { width: 46% !important; max-width: 46% !important; min-width: 0 !important; white-space: normal !important; word-break: normal !important; overflow-wrap: break-word !important; line-height: 1.25 !important; padding: 7px 8px !important; vertical-align: middle !important; }',
+        '#user_dtl tr > td:last-child:not([colspan]), #user_dtl td.nd-profile-field-val:not([colspan]) { width: 54% !important; max-width: 54% !important; min-width: 0 !important; white-space: normal !important; word-break: normal !important; overflow-wrap: break-word !important; line-height: 1.25 !important; padding: 7px 8px !important; vertical-align: middle !important; }',
+        '#user_dtl td[colspan] { width: 100% !important; white-space: normal !important; padding: 8px !important; }'
       ].join(String.fromCharCode(10));
       if (!st.parentNode) document.head.appendChild(st);
 
+      var accServices = document.querySelector('section.personal_account #services.personal_account_icons');
+      if (document.body) { document.body.classList.toggle('nd-acc-home-page', !!accServices); }
       var orgRoot = document.querySelector('.org3');
       if (orgRoot) {
         orgRoot.style.setProperty('display', 'block', 'important');
