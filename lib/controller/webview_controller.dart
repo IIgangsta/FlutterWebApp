@@ -3786,6 +3786,15 @@ function adaptLoginPageTask10() {
         document.body.classList.toggle('nd-create-students-page', window.location.pathname.indexOf('/create/students') !== -1);
         document.body.classList.toggle('nd-parent-cert-page', window.location.pathname.indexOf('/personal/parent/index') !== -1);
         document.body.classList.toggle('nd-parent-statement-page', window.location.pathname.indexOf('/personal/parent/statement/') !== -1);
+        if (window.location.pathname.indexOf('/personal/parent/statement/issue/') !== -1) {
+          var docSel = document.getElementById('DOCUMENTTYPEFK');
+          if (docSel && docSel.dataset.ndBirthCertInit !== '1') {
+            docSel.dataset.ndBirthCertInit = '1';
+            docSel.value = '4';
+            docSel.dispatchEvent(new Event('change', { bubbles: true }));
+            if (window.jQuery) { try { window.jQuery(docSel).trigger('change'); } catch (eJq) {} }
+          }
+        }
         if (window.location.pathname.indexOf('/parent/child') !== -1) {
           var chTbl = document.getElementById('datatable');
           if (chTbl) {
