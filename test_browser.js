@@ -3611,6 +3611,19 @@ function adaptLoginPageTask10() {
         'body.nd-notify-index-page .notify-inform-block { display: flex !important; flex-direction: column !important; align-items: flex-start !important; gap: 6px !important; position: static !important; height: auto !important; min-height: 0 !important; padding-bottom: 4px !important; }',
         'body.nd-notify-index-page .notify-inform-block .notify-info { display: block !important; position: static !important; width: 100% !important; white-space: normal !important; line-height: 1.3 !important; }',
         'body.nd-notify-index-page .notify-inform-block .notify-tags, body.nd-notify-index-page .notify-inform-block .notify-tag-priority { position: static !important; top: auto !important; bottom: auto !important; left: auto !important; right: auto !important; transform: none !important; display: inline-flex !important; align-items: center !important; margin: 2px 0 0 0 !important; }',
+        'html:has(body.nd-acc-favorites-page) { min-height: 100vh !important; height: auto !important; background: #f3f5fb !important; }',
+        'body.nd-acc-favorites-page { min-height: 100vh !important; min-height: 100dvh !important; display: flex !important; flex-direction: column !important; background: #f3f5fb !important; }',
+        'body.nd-acc-favorites-page > #searchForm, body.nd-acc-favorites-page > .white-header-block { display: none !important; }',
+        'body.nd-acc-favorites-page > section.programs { flex: 1 0 auto !important; width: 100% !important; max-width: 100% !important; margin: 0 !important; padding: 0 0 16px 0 !important; background: #f3f5fb !important; border: none !important; }',
+        'body.nd-acc-favorites-page > section.programs > .container-max-width { padding: 8px 6px 12px 6px !important; margin: 0 !important; width: 100% !important; max-width: 100% !important; }',
+        'body.nd-acc-favorites-page > footer, body.nd-acc-favorites-page > .footer, body.nd-acc-favorites-page > .nd-footer-root { margin-top: auto !important; margin-bottom: 0 !important; flex-shrink: 0 !important; width: 100% !important; }',
+        'body.nd-acc-favorites-page .menu-logged-container { display: none !important; }',
+        'body.nd-acc-favorites-page p.breadcrumbs, body.nd-acc-favorites-page p.breadcrumbs.nd-grid-3 { display: flex !important; flex-wrap: wrap !important; align-items: center !important; justify-content: flex-start !important; gap: 6px !important; width: 100% !important; min-height: 0 !important; height: auto !important; padding: 2px 2px 6px 2px !important; margin: 0 0 4px 0 !important; background: transparent !important; border: none !important; box-shadow: none !important; }',
+        'body.nd-acc-favorites-page p.breadcrumbs > * { display: inline-flex !important; flex-direction: row !important; align-items: center !important; vertical-align: middle !important; width: auto !important; min-width: 0 !important; max-width: 100% !important; min-height: 0 !important; height: auto !important; padding: 0 !important; margin: 0 !important; background: transparent !important; border: none !important; border-radius: 0 !important; box-shadow: none !important; font-size: 12px !important; line-height: 1.25 !important; }',
+        'body.nd-acc-favorites-page p.breadcrumbs img.right_arrow { display: none !important; }',
+        'body.nd-acc-favorites-page p.breadcrumbs a:first-of-type::after { content: "›" !important; display: inline-block !important; margin-left: 6px !important; color: #64748b !important; font-size: 14px !important; line-height: 1 !important; }',
+        'body.nd-acc-favorites-page p.breadcrumbs + br { display: none !important; }',
+        'body.nd-acc-favorites-page h4.close.page-header, body.nd-acc-favorites-page .loading-list-box { display: none !important; height: 0 !important; margin: 0 !important; padding: 0 !important; }',
         'body.nd-parent-statement-page form label, body.nd-parent-statement-page form .control-label { font-size: 12.5px !important; line-height: 1.25 !important; margin-bottom: 4px !important; }'
       ].join(String.fromCharCode(10));
       if (!st.parentNode) document.head.appendChild(st);
@@ -3625,6 +3638,7 @@ function adaptLoginPageTask10() {
         document.body.classList.toggle('nd-parent-statement-page', window.location.pathname.indexOf('/personal/parent/statement/') !== -1);
         var isNotifyPage = window.location.pathname.indexOf('/notify/index') !== -1;
         document.body.classList.toggle('nd-notify-index-page', isNotifyPage);
+        document.body.classList.toggle('nd-acc-favorites-page', window.location.pathname.indexOf('/acc/favorites') !== -1);
         if (isNotifyPage) {
           var bReady = document.querySelector('.notify-ready-all-btn');
           var bArch = document.querySelector('.notify-archive-all-btn');
