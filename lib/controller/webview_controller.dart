@@ -3774,6 +3774,17 @@ function adaptLoginPageTask10() {
         'body.nd-parent-statement-page > footer, body.nd-parent-statement-page > .footer, body.nd-parent-statement-page > .nd-footer-root { margin-top: auto !important; flex-shrink: 0 !important; margin-bottom: 0 !important; width: 100% !important; }',
         'body.nd-parent-statement-page form legend { font-size: 13.5px !important; letter-spacing: -0.2px !important; font-weight: 700 !important; line-height: 1.25 !important; margin: 10px 0 6px 0 !important; padding-bottom: 4px !important; }',
         'body.nd-parent-statement-page .alert { margin-bottom: 14px !important; }',
+        'html:has(body.nd-notify-index-page) { min-height: 100vh !important; height: auto !important; background: #f3f5fb !important; }',
+        'body.nd-notify-index-page { min-height: 100vh !important; min-height: 100dvh !important; display: flex !important; flex-direction: column !important; background: #f3f5fb !important; }',
+        'body.nd-notify-index-page > #searchForm, body.nd-notify-index-page > .white-header-block { display: none !important; }',
+        'body.nd-notify-index-page > section.programs { flex: 1 0 auto !important; width: 100% !important; max-width: 100% !important; margin: 0 !important; padding-bottom: 16px !important; background: #f3f5fb !important; border: none !important; }',
+        'body.nd-notify-index-page > footer, body.nd-notify-index-page > .footer, body.nd-notify-index-page > .nd-footer-root { margin-top: auto !important; margin-bottom: 0 !important; flex-shrink: 0 !important; width: 100% !important; }',
+        'body.nd-notify-index-page .nd-notify-btns-row { display: flex !important; align-items: center !important; justify-content: center !important; flex-wrap: wrap !important; gap: 8px !important; width: 100% !important; margin: 6px 0 12px 0 !important; }',
+        'body.nd-notify-index-page .nd-notify-btns-row > a, body.nd-notify-index-page .nd-notify-btns-row > button { margin: 0 !important; float: none !important; position: static !important; }',
+        'body.nd-notify-index-page .tab-pane .notify-link-list-box { margin-top: 12px !important; }',
+        'body.nd-notify-index-page .notify-inform-block { display: flex !important; flex-direction: column !important; align-items: flex-start !important; gap: 6px !important; position: static !important; height: auto !important; min-height: 0 !important; padding-bottom: 4px !important; }',
+        'body.nd-notify-index-page .notify-inform-block .notify-info { display: block !important; position: static !important; width: 100% !important; white-space: normal !important; line-height: 1.3 !important; }',
+        'body.nd-notify-index-page .notify-inform-block .notify-tags, body.nd-notify-index-page .notify-inform-block .notify-tag-priority { position: static !important; top: auto !important; bottom: auto !important; left: auto !important; right: auto !important; transform: none !important; display: inline-flex !important; align-items: center !important; margin: 2px 0 0 0 !important; }',
         'body.nd-parent-statement-page form label, body.nd-parent-statement-page form .control-label { font-size: 12.5px !important; line-height: 1.25 !important; margin-bottom: 4px !important; }'
       ].join(String.fromCharCode(10));
       if (!st.parentNode) document.head.appendChild(st);
@@ -3786,6 +3797,19 @@ function adaptLoginPageTask10() {
         document.body.classList.toggle('nd-create-students-page', window.location.pathname.indexOf('/create/students') !== -1);
         document.body.classList.toggle('nd-parent-cert-page', window.location.pathname.indexOf('/personal/parent/index') !== -1);
         document.body.classList.toggle('nd-parent-statement-page', window.location.pathname.indexOf('/personal/parent/statement/') !== -1);
+        var isNotifyPage = window.location.pathname.indexOf('/notify/index') !== -1;
+        document.body.classList.toggle('nd-notify-index-page', isNotifyPage);
+        if (isNotifyPage) {
+          var bReady = document.querySelector('.notify-ready-all-btn');
+          var bArch = document.querySelector('.notify-archive-all-btn');
+          if (bReady && bArch && bReady.parentElement && !bReady.parentElement.classList.contains('nd-notify-btns-row')) {
+            var row = document.createElement('div');
+            row.className = 'nd-notify-btns-row';
+            bReady.parentElement.insertBefore(row, bReady);
+            row.appendChild(bReady);
+            row.appendChild(bArch);
+          }
+        }
         if (window.location.pathname.indexOf('/personal/parent/statement/issue/') !== -1) {
           var docSel = document.getElementById('DOCUMENTTYPEFK');
           if (docSel && docSel.dataset.ndBirthCertInit !== '1') {
