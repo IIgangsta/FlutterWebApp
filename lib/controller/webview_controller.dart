@@ -175,7 +175,37 @@ class WebViewerController extends GetxController {
   }
 
   Future<void> _injectMobileAdaptation(WebViewController controller) async {
-    if (currentUrl.value.contains('gosuslugi.ru')) return;
+    if (currentUrl.value.contains('gosuslugi.ru')) {
+      try {
+        await controller.runJavaScript(r'''
+(function() {
+  var meta = document.querySelector('meta[name="viewport"]');
+  if (!meta) {
+    meta = document.createElement('meta');
+    meta.name = 'viewport';
+    document.head.appendChild(meta);
+  }
+  meta.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes');
+
+  if (!document.getElementById('gosuslugi-mobile-fix')) {
+    var style = document.createElement('style');
+    style.id = 'gosuslugi-mobile-fix';
+    style.textContent = [
+      'html, body { max-width: 100vw !important; overflow-x: hidden !important; -webkit-text-size-adjust: 100% !important; }',
+      '*, *::before, *::after { box-sizing: border-box !important; }',
+      'main, .container, .auth-container, [class*="layout"], [class*="card"], [class*="form"] { max-width: 100% !important; }',
+      'body { padding-left: 10px !important; padding-right: 10px !important; }',
+      'input, select, textarea { font-size: 16px !important; max-width: 100% !important; }',
+      'button, [type="submit"] { max-width: 100% !important; }'
+    ].join('\n');
+    (document.head || document.documentElement).appendChild(style);
+  }
+})();
+''');
+      } catch (_) {}
+      return;
+    }
+
 
     try {
       await controller.runJavaScript(r'''
