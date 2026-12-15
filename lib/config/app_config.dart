@@ -5,7 +5,7 @@ class AppConfig {
   static const bool enableDoubleTapExit = true;
   static const Duration doubleTapExitDuration = Duration(seconds: 2);
   static const bool enableQuickActionsBar = true;
-  static const List<String> additionalAllowedHosts = <String>[];
+  static const List<String> additionalAllowedHosts = <String>['orb.ru', 'gosuslugi.ru'];
   static bool isInternalUrl(Uri targetUri, Uri baseUri) {
     if (targetUri.scheme != 'http' && targetUri.scheme != 'https') {
       return false;
