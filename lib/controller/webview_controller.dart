@@ -62,6 +62,10 @@ class WebViewerController extends GetxController {
       ..addJavaScriptChannel(
         'FlutterBridge',
         onMessageReceived: (JavaScriptMessage message) {
+          if (message.message == 'LOGOUT') {
+            WebViewCookieManager().clearCookies();
+            return;
+          }
           Get.snackbar(
             AppConfig.appName,
             message.message,
@@ -105,6 +109,9 @@ class WebViewerController extends GetxController {
           return NavigationDecision.prevent;
         },
         onPageStarted: (startedUrl) {
+          if (startedUrl.toLowerCase().contains('logout') || startedUrl.toLowerCase().contains('signout')) {
+            WebViewCookieManager().clearCookies();
+          }
           isLoading.value = true;
           hasInternetConnection.value = true;
           currentUrl.value = startedUrl;
@@ -217,6 +224,22 @@ class WebViewerController extends GetxController {
     document.head.appendChild(meta);
   }
   meta.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes');
+
+  if (!window.__ndLogoutHooked) {
+    window.__ndLogoutHooked = true;
+    document.addEventListener('click', function(e) {
+      var el = e.target && e.target.closest ? e.target.closest('a, button, [role="button"], li') : null;
+      if (!el) return;
+      var href = (el.getAttribute('href') || '').toLowerCase();
+      var txt = (el.textContent || '').trim().toLowerCase();
+      if (href.indexOf('logout') !== -1 || txt === 'выйти' || txt === 'выход') {
+        try { localStorage.clear(); sessionStorage.clear(); } catch(_) {}
+        if (window.FlutterBridge && window.FlutterBridge.postMessage) {
+          window.FlutterBridge.postMessage('LOGOUT');
+        }
+      }
+    }, true);
+  }
 
   var styleId = 'navigator-do-mobile-fix-v55';
   for (var v = 4; v <= 54; v++) {
