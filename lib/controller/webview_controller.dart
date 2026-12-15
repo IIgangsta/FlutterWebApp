@@ -94,6 +94,12 @@ class WebViewerController extends GetxController {
             return NavigationDecision.prevent;
           }
 
+          if (targetUri.path.toLowerCase().contains('logout') || targetUri.path.toLowerCase().contains('signout')) {
+            await WebViewCookieManager().clearCookies();
+            controller.loadRequest(Uri.parse(url));
+            return NavigationDecision.prevent;
+          }
+
           if (AppConfig.isInternalUrl(targetUri, baseUri)) {
             return NavigationDecision.navigate;
           }
@@ -200,18 +206,43 @@ class WebViewerController extends GetxController {
     style.textContent = [
       'html, body { max-width: 100vw !important; overflow-x: hidden !important; -webkit-text-size-adjust: 100% !important; }',
       '*, *::before, *::after { box-sizing: border-box !important; }',
-      'main, .container, .auth-container, [class*="layout"], [class*="card"], [class*="form"] { max-width: 100% !important; }',
       'body { padding-left: 10px !important; padding-right: 10px !important; }',
-      'input, select, textarea { font-size: 16px !important; max-width: 100% !important; }',
-      'button, [type="submit"] { max-width: 100% !important; }'
+      'main, .container, .auth-container, [class*="layout"], [class*="card"], [class*="form"] { max-width: 100% !important; }',
+      '.nd-esia-hide-promo { display: none !important; height: 0 !important; margin: 0 !important; padding: 0 !important; }',
+      'input[type="text"], input[type="password"], input[type="tel"], input[type="email"], input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]) { height: 42px !important; min-height: 42px !important; padding-top: 8px !important; padding-bottom: 8px !important; font-size: 16px !important; max-width: 100% !important; }',
+      'button, [type="submit"] { max-width: 100% !important; margin-top: 8px !important; margin-bottom: 8px !important; }',
+      '[class*="form"] > div, form > div { margin-bottom: 10px !important; }',
+      '[class*="card"] { padding-bottom: 14px !important; margin-bottom: 10px !important; }'
     ].join('\n');
     (document.head || document.documentElement).appendChild(style);
+  }
+
+  function hideEsiaPromo() {
+    var nodes = document.querySelectorAll('div, section, aside, article, a');
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      if (el.classList && el.classList.contains('nd-esia-hide-promo')) continue;
+      var txt = (el.textContent || '').replace(/\s+/g, ' ').trim();
+      if (txt.indexOf('Куда ещё можно войти') !== -1 && txt.length < 180) {
+        var box = el.closest('[class*="card"], [class*="banner"], [class*="info"], [class*="block"], section, aside') || el;
+        if (box && box.tagName !== 'BODY' && box.tagName !== 'MAIN') {
+          box.classList.add('nd-esia-hide-promo');
+        }
+      }
+    }
+  }
+
+  hideEsiaPromo();
+  if (!window.__esiaObserver) {
+    window.__esiaObserver = new MutationObserver(hideEsiaPromo);
+    window.__esiaObserver.observe(document.documentElement, { childList: true, subtree: true });
   }
 })();
 ''');
       } catch (_) {}
       return;
     }
+
 
 
     try {
