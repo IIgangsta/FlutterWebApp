@@ -2746,6 +2746,39 @@ function adaptJournalScheduleTablePage() {
   }
 }
 
+// === ЗАДАЧА 3.1: Страница Журналы архивных групп (/journal/archive/) ===
+function adaptJournalArchivePage() {
+  if (!/^\/journal\/archive\/?$/i.test(window.location.pathname)) {
+    document.body.classList.remove('nd-journal-archive-page');
+    return;
+  }
+  document.body.classList.add('nd-journal-archive-page');
+
+  if (!document.getElementById('nd-journal-archive-fix')) {
+    var st = document.createElement('style');
+    st.id = 'nd-journal-archive-fix';
+    st.textContent =
+      'html, body.nd-journal-archive-page { min-height: 100vh !important; background-color: #e6edf7 !important; }' +
+      'body.nd-journal-archive-page { display: flex !important; flex-direction: column !important; }' +
+      'body.nd-journal-archive-page main, body.nd-journal-archive-page .nd-ja-wrap { background-color: #e6edf7 !important; margin-bottom: 0 !important; padding-bottom: 0 !important; flex: 1 0 auto !important; }' +
+      'body.nd-journal-archive-page .nd-ja-scroll { display: block !important; width: calc(100vw - 12px) !important; max-width: calc(100vw - 12px) !important; margin-left: calc(50% - 50vw + 6px) !important; margin-right: calc(50% - 50vw + 6px) !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch !important; background: #fff !important; }' +
+      'body.nd-journal-archive-page footer, body.nd-journal-archive-page .footer, body.nd-journal-archive-page .nd-footer-root { margin-top: auto !important; }';
+    document.head.appendChild(st);
+  }
+
+  var mainEl = document.querySelector('main') || document.querySelector('.content-create-page') || document.querySelector('.container');
+  if (mainEl && mainEl.parentElement === document.body) {
+    mainEl.classList.add('nd-ja-wrap');
+  }
+  var tbl = document.querySelector('table');
+  if (tbl && !tbl.parentElement.classList.contains('nd-ja-scroll')) {
+    var w = document.createElement('div');
+    w.className = 'nd-ja-scroll';
+    tbl.parentNode.insertBefore(w, tbl);
+    w.appendChild(tbl);
+  }
+}
+
 // === ЗАДАЧА 3: Страница Журналы (/journal/) ===
 function adaptJournalListPage() {
   if (!/^\/journal\/?$/i.test(window.location.pathname)) {
@@ -3913,6 +3946,7 @@ function adaptLoginPageTask10() {
     try { adaptAccIndexTilesTask6(); } catch (e) {}
     try { adaptReportsPageTask5(); } catch (e) {}
     try { adaptOrdersPageTask4(); } catch (e) {}
+    try { adaptJournalArchivePage(); } catch (e) {}
     try { adaptJournalListPage(); } catch (e) {}
     try { adaptJournalScheduleTablePage(); } catch (e) {}
     try { adaptJournalTopicsPage(); } catch (e) {}
