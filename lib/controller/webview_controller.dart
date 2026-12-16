@@ -326,7 +326,7 @@ class WebViewerController extends GetxController {
     if (old) old.remove();
   }
 
-  if (!document.getElementById(styleId)) {
+  if (true) {
     var style = document.createElement('style');
     style.id = styleId;
     style.textContent = [
@@ -2057,7 +2057,7 @@ dd.style.setProperty('font-weight', '600', 'important');
     var st = document.getElementById("nd-final-v109") || document.createElement("style");
     st.id = "nd-final-v109";
     st.textContent = "body .org3, body .program_entry, body .org3 .grid-item, body .program_entry .grid-item, body .org3 .panel, body .program_entry .panel, body [id^=\"view_grp_\"] { height: auto !important; max-height: none !important; overflow: visible !important; position: static !important; } body .org3 .panel, body .program_entry .panel, body [id^=\"view_grp_\"] { position: relative !important; margin-bottom: 6px !important; } body .org3 .panel-heading::after, body .program_entry .panel-heading::after, body [id^=\"view_grp_\"] .panel-heading::after { position: absolute !important; right: 14px !important; left: auto !important; top: 50% !important; bottom: auto !important; margin: 0 !important; padding: 0 !important; transform: translateY(-50%) !important; display: flex !important; align-items: center !important; justify-content: center !important; } #datatable_wrapper, #datatable_sch_templates_schedule_wrapper { width: 100% !important; max-width: 100% !important; margin: 0 !important; padding: 0 !important; box-sizing: border-box !important; } #datatable_wrapper .row, #datatable_sch_templates_schedule_wrapper .row { display: block !important; width: 100% !important; max-width: 100% !important; margin: 0 !important; } #datatable_wrapper .row > div, #datatable_sch_templates_schedule_wrapper .row > div { display: block !important; float: none !important; width: 100% !important; max-width: 100% !important; padding: 0 !important; margin: 0 !important; } #datatable_filter, #datatable_sch_templates_schedule_filter { display: block !important; width: calc(100vw - 44px) !important; max-width: 100% !important; float: none !important; padding: 0 10px !important; margin: 4px 0 8px 0 !important; box-sizing: border-box !important; } #datatable_filter label, #datatable_sch_templates_schedule_filter label { display: flex !important; align-items: center !important; gap: 6px !important; width: 100% !important; max-width: 100% !important; margin: 0 !important; box-sizing: border-box !important; } #datatable_filter input, #datatable_sch_templates_schedule_filter input { flex: 1 1 auto !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; margin: 0 !important; box-sizing: border-box !important; } #datatable_wrapper .dataTables_scroll, #datatable_wrapper .dataTables_scrollHead, #datatable_wrapper .dataTables_scrollBody { display: block !important; width: 100% !important; max-width: 100% !important; overflow: visible !important; } #datatable_wrapper .dataTables_scrollHeadInner, #datatable_wrapper table, #datatable { display: table !important; width: 100% !important; min-width: 100% !important; max-width: 100% !important; table-layout: auto !important; box-sizing: border-box !important; } #datatable_wrapper th:first-child, #datatable_wrapper td:first-child, #datatable th:first-child, #datatable td:first-child { width: 110px !important; min-width: 110px !important; max-width: 110px !important; text-align: left !important; } #datatable_wrapper th:last-child, #datatable_wrapper td:last-child, #datatable th:last-child, #datatable td:last-child { display: table-cell !important; visibility: visible !important; width: auto !important; text-align: right !important; padding-right: 10px !important; } #datatable_sch_templates_schedule_wrapper .dataTables_scroll, #datatable_sch_templates_schedule_wrapper .dataTables_scrollBody, #datatable_sch_templates_schedule_wrapper .table-responsive, #activeTemplates .table-wrap-account { display: block !important; width: 100% !important; max-width: 100% !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch !important; } #datatable_sch_templates_schedule_wrapper table, #datatable_sch_templates_schedule { width: max-content !important; min-width: 100% !important; table-layout: auto !important; } #datatable_sch_templates_schedule th, #datatable_sch_templates_schedule td { min-width: 85px !important; max-width: 115px !important; white-space: normal !important; word-break: break-word !important; font-size: 11px !important; padding: 6px 4px !important; text-align: center !important; } #datatable_sch_templates_schedule th:first-child, #datatable_sch_templates_schedule td:first-child { min-width: 130px !important; max-width: 150px !important; text-align: left !important; } #datatable_sch_templates_schedule th:last-child, #datatable_sch_templates_schedule td:last-child { display: table-cell !important; visibility: visible !important; opacity: 1 !important; min-width: 92px !important; width: 92px !important; text-align: right !important; white-space: nowrap !important; padding-right: 8px !important; } #datatable_sch_templates_schedule td:last-child .button-group, #datatable_sch_templates_schedule td:last-child .but { display: inline-grid !important; grid-template-columns: repeat(2, 34px) !important; gap: 4px !important; justify-content: end !important; } #datatable_info, #datatable_paginate, #datatable_sch_templates_schedule_info, #datatable_sch_templates_schedule_paginate { display: flex !important; justify-content: center !important; align-items: center !important; width: calc(100vw - 44px) !important; max-width: 100% !important; float: none !important; margin: 6px 0 2px 0 !important; padding: 0 !important; text-align: center !important; box-sizing: border-box !important; }";
-    if (!st.parentNode) document.head.appendChild(st);
+    if (!st.parentNode) if (!st.parentNode) document.head.appendChild(st);
     document.querySelectorAll(".org3, .program_entry, .org3 .grid-item, .program_entry .grid-item, .org3 .panel, .program_entry .panel, [id^=\"view_grp_\"]").forEach(function(el) { el.style.setProperty("height", "auto", "important"); el.style.setProperty("max-height", "none", "important"); el.style.setProperty("overflow", "visible", "important"); var h = el.querySelector(":scope > .panel-heading"); if (h) { h.style.setProperty("display", "flex", "important"); h.style.setProperty("align-items", "center", "important"); h.style.setProperty("justify-content", "space-between", "important"); h.style.setProperty("position", "relative", "important"); h.style.setProperty("min-height", "34px", "important"); h.style.setProperty("padding", "0 42px 0 14px", "important"); h.style.setProperty("margin", "0px", "important"); h.style.setProperty("line-height", "1.2", "important"); } });
     if (!window.__ndFinalClick109) { window.__ndFinalClick109 = true; document.addEventListener("click", function(e) { var h = e.target.closest(".org3 .panel-heading, .program_entry .panel-heading, [id^=\"view_grp_\"] .panel-heading"); if (h) { var p = h.closest(".panel") || h.parentElement; var b = p ? p.querySelector(".panel-body") : null; if (b) { e.preventDefault(); e.stopPropagation(); var open = b.classList.contains("in") || b.style.display === "block"; b.classList.toggle("in", !open); b.classList.toggle("show", !open); b.style.setProperty("display", !open ? "block" : "none", "important"); b.style.setProperty("height", !open ? "auto" : "0px", "important"); b.style.setProperty("visibility", !open ? "visible" : "hidden", "important"); p.style.setProperty("height", "auto", "important"); if (p.parentElement) p.parentElement.style.setProperty("height", "auto", "important"); h.classList.toggle("collapsed", open); } return; } if (e.target.closest(".nav-pills a")) setTimeout(adaptOrgProfilePage, 150); }, true); }
     document.querySelectorAll("#datatable_wrapper col, #datatable col").forEach(function(c) { c.removeAttribute("style"); });
@@ -2077,7 +2077,7 @@ function adaptProgramsListPage() {
   if (oldSt) oldSt.remove();
 
   var styleId = 'nd-programs-list-fix-v77';
-  if (!document.getElementById(styleId)) {
+  if (true) {
     var st = document.createElement('style');
     st.id = styleId;
     st.textContent = [
@@ -3986,8 +3986,195 @@ function adaptLoginPageTask10() {
   }
 }
 
+
+// === ÐÐÐÐÐ§Ð 11: Ð¡ÑÑÐ°Ð½Ð¸ÑÐ° ÐÐµÐ´Ð°Ð³Ð¾Ð³Ð¸ (/teachers/list/_tch) ===
+function adaptTeachersListPageTask11() {
+  var p = window.location.pathname.toLowerCase();
+  var isPage = p.indexOf("/teachers/list/") === 0;
+  if (!isPage) {
+    if (document.body) document.body.classList.remove("nd-teachers-list-page");
+    return;
+  }
+  if (document.body) document.body.classList.add("nd-teachers-list-page");
+
+  var styleId = "nd-teachers-list-task11-fix";
+  if (!document.getElementById(styleId)) {
+    var oldSt = document.getElementById(styleId); if (oldSt) oldSt.remove(); var oldSt = document.getElementById(styleId); if (oldSt) oldSt.remove(); var st = document.createElement("style"); st.id = styleId;
+    st.textContent =
+      "html:has(body.nd-teachers-list-page), body.nd-teachers-list-page {" +
+        "min-height: 100vh !important;" +
+        "min-height: 100dvh !important;" +
+        "background: #e6edf7 !important;" +
+        "background-color: #e6edf7 !important;" +
+        "margin: 0 !important;" +
+        "padding: 0 !important;" +
+      "}" +
+      "body.nd-teachers-list-page {" +
+        "display: flex !important;" +
+        "flex-direction: column !important;" +
+      "}" +
+      "body.nd-teachers-list-page > section, body.nd-teachers-list-page > main, body.nd-teachers-list-page > .container, body.nd-teachers-list-page > .container-fluid, body.nd-teachers-list-page .nd-tch-bg-wrap {" +
+        "flex: 1 0 auto !important;" +
+        "width: 100% !important;" +
+        "max-width: 100% !important;" +
+        "background: #e6edf7 !important;" +
+        "background-color: #e6edf7 !important;" +
+        "margin-bottom: 0 !important;" +
+        "padding-left: 0 !important;" +
+        "padding-right: 0 !important;" +
+        "padding-bottom: 12px !important;" +
+        "border: none !important;" +
+        "box-sizing: border-box !important;" +
+      "}" +
+      "body.nd-teachers-list-page > #searchForm, body.nd-teachers-list-page > .white-header-block {" +
+        "display: none !important;" +
+      "}" +
+      "body.nd-teachers-list-page .breadcrumbs, body.nd-teachers-list-page .breadcrumb {" +
+        "padding-left: 8px !important;" +
+        "padding-right: 8px !important;" +
+        "margin-top: 4px !important;" +
+        "margin-bottom: 8px !important;" +
+      "}" +
+      "body.nd-teachers-list-page .teachers-block-list {" +
+        "display: block !important;" +
+        "width: calc(100vw - 8px) !important;" +
+        "max-width: calc(100vw - 8px) !important;" +
+        "min-width: 0 !important;" +
+        "margin: 0 auto !important;" +
+        "padding: 0 !important;" +
+        "overflow: visible !important;" +
+        "background: transparent !important;" +
+        "box-sizing: border-box !important;" +
+      "}" +
+      "body.nd-teachers-list-page .teachers-block-list > table {" +
+        "display: block !important;" +
+        "width: 100% !important;" +
+        "max-width: 100% !important;" +
+        "min-width: 0 !important;" +
+        "margin: 0 !important;" +
+        "padding: 0 !important;" +
+        "border: none !important;" +
+        "background: transparent !important;" +
+        "overflow: visible !important;" +
+        "box-sizing: border-box !important;" +
+      "}" +
+      "body.nd-teachers-list-page .teachers-block-list > table > thead {" +
+        "display: none !important;" +
+      "}" +
+      "body.nd-teachers-list-page .teachers-block-list > table > tbody {" +
+        "display: flex !important;" +
+        "flex-direction: column !important;" +
+        "gap: 10px !important;" +
+        "width: 100% !important;" +
+        "max-width: 100% !important;" +
+        "box-sizing: border-box !important;" +
+      "}" +
+      "body.nd-teachers-list-page .teachers-block-list > table > tbody > tr {" +
+        "display: flex !important;" +
+        "flex-direction: column !important;" +
+        "align-items: stretch !important;" +
+        "width: 100% !important;" +
+        "max-width: 100% !important;" +
+        "margin: 0 !important;" +
+        "padding: 10px 12px !important;" +
+        "background: #ffffff !important;" +
+        "border: 1px solid #dbe4ee !important;" +
+        "border-radius: 12px !important;" +
+        "box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05) !important;" +
+        "box-sizing: border-box !important;" +
+      "}" +
+      "body.nd-teachers-list-page .teachers-block-list > table > tbody > tr > td {" +
+        "display: block !important;" +
+        "width: 100% !important;" +
+        "max-width: 100% !important;" +
+        "min-width: 0 !important;" +
+        "padding: 6px 0 !important;" +
+        "margin: 0 !important;" +
+        "border: none !important;" +
+        "border-bottom: 1px solid #f1f5f9 !important;" +
+        "background: transparent !important;" +
+        "font-size: 13px !important;" +
+        "line-height: 1.32 !important;" +
+        "color: #0f172a !important;" +
+        "text-align: left !important;" +
+        "white-space: normal !important;" +
+        "word-break: break-word !important;" +
+        "overflow-wrap: anywhere !important;" +
+        "box-sizing: border-box !important;" +
+      "}" +
+      "body.nd-teachers-list-page .teachers-block-list > table > tbody > tr > td:last-child {" +
+        "border-bottom: none !important;" +
+        "padding-bottom: 2px !important;" +
+      "}body.nd-teachers-list-page .teachers-block-list > table > tbody > tr > td[data-nd-has-el] {display: flex !important;flex-direction: row !important;flex-wrap: wrap !important;justify-content: flex-end !important;align-items: center !important;gap: 6px !important;text-align: right !important;}body.nd-teachers-list-page .teachers-block-list > table > tbody > tr > td[data-nd-has-el]::before {flex: 0 0 100% !important;width: 100% !important;text-align: right !important;margin-bottom: 4px !important;}body.nd-teachers-list-page .teachers-block-list > table > tbody > tr > td[data-nd-has-el] > * {display: inline-flex !important;flex-direction: row !important;align-items: center !important;justify-content: flex-end !important;gap: 6px !important;margin: 0 !important;width: auto !important;}" +
+      "body.nd-teachers-list-page .teachers-block-list > table > tbody > tr > td::before {" +
+        "content: attr(data-nd-label);" +
+        "display: block !important;" +
+        "width: 100% !important;" +
+        "font-size: 11px !important;" +
+        "font-weight: 600 !important;" +
+        "line-height: 1.2 !important;" +
+        "color: #64748b !important;" +
+        "margin: 0 0 2px 0 !important;" +
+        "white-space: normal !important;" +
+      "}" +
+      "body.nd-teachers-list-page .teachers-block-list > table > tbody > tr > td:empty:not([data-nd-has-el]) {" +
+        "color: #94a3b8 !important;" +
+      "}" +
+      "body.nd-teachers-list-page .teachers-block-list > table > tbody > tr > td:empty:not([data-nd-has-el])::after {content: \"\\2014\";font-size: 12.5px !important;color: #94a3b8 !important;}" +
+      "body.nd-teachers-list-page > footer, body.nd-teachers-list-page > .footer, body.nd-teachers-list-page > .nd-footer-root {" +
+        "margin-top: auto !important;" +
+        "margin-bottom: 0 !important;" +
+        "flex-shrink: 0 !important;" +
+        "width: 100% !important;" +
+      "}" +
+      "body.nd-teachers-list-page .nd-scroll-top-btn {" +
+        "display: none !important;" +
+      "}";
+    document.head.appendChild(st);
+  }
+
+  var tbl = document.querySelector(".teachers-block-list table");
+  if (tbl) {
+    var headers = Array.prototype.map.call(tbl.querySelectorAll("thead th"), function(th) {
+      return (th.textContent || "").replace(/\s+/g, " ").trim();
+    });
+    tbl.querySelectorAll("tbody tr").forEach(function(tr) {
+      var tds = tr.querySelectorAll("td");
+      for (var i = 0; i < tds.length; i++) {
+        var lbl = headers[i] || "";
+        if (lbl && tds[i].getAttribute("data-nd-label") !== lbl) {
+          tds[i].setAttribute("data-nd-label", lbl);
+        }
+        if (tds[i].children.length > 0) {
+          tds[i].setAttribute("data-nd-has-el", "1");
+        }
+      }
+    });
+
+    var wrap = tbl.parentElement;
+    while (wrap && wrap !== document.body && !wrap.matches("header, nav, .nd-header-root, footer, .footer, .nd-footer-root")) {
+      wrap.classList.add("nd-tch-bg-wrap");
+      wrap.style.setProperty("background", "#e6edf7", "important");
+      wrap.style.setProperty("background-color", "#e6edf7", "important");
+      wrap = wrap.parentElement;
+    }
+  }
+
+  var footerEl = document.querySelector("footer, .footer, .nd-footer-root");
+  if (footerEl) {
+    var topWrap = footerEl;
+    while (topWrap.parentElement && topWrap.parentElement !== document.body) {
+      topWrap = topWrap.parentElement;
+    }
+    if (topWrap && topWrap !== document.body) {
+      topWrap.style.setProperty("margin-top", "auto", "important");
+    }
+  }
+}
+
 (function ndCleanMasterFix() {
   function runAll() {
+    try { adaptTeachersListPageTask11(); } catch (e) {}
     try { adaptLoginPageTask10(); } catch (e) {}
     try { adaptPublicHomePageTask9(); } catch (e) {}
     try { adaptAuthBurgerModalTask8(); var mt = document.getElementById('nd-lk-modal-title'); if (mt) { mt.style.setProperty('font-size', '14px', 'important'); mt.querySelectorAll('*').forEach(function(x){ x.style.setProperty('font-size', '14px', 'important'); }); } var mc = document.getElementById('nd-lk-modal-close'); if (mc) { mc.style.setProperty('width', '32px', 'important'); mc.style.setProperty('height', '32px', 'important'); mc.style.setProperty('font-size', '15px', 'important'); } } catch (e) {}
