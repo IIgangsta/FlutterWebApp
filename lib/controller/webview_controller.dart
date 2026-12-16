@@ -2748,7 +2748,11 @@ function adaptJournalScheduleTablePage() {
 
 // === ЗАДАЧА 3: Страница Журналы (/journal/) ===
 function adaptJournalListPage() {
-  if (!/^\/journal\/?$/i.test(window.location.pathname)) return;
+  if (!/^\/journal\/?$/i.test(window.location.pathname)) {
+    document.body.classList.remove('nd-journal-list-page');
+    return;
+  }
+  document.body.classList.add('nd-journal-list-page');
 
   var styleId = 'nd-journal-list-fix';
   if (!document.getElementById(styleId)) {
@@ -2841,7 +2845,15 @@ function adaptJournalListPage() {
         'width: 151px !important;' +
         'min-width: 151px !important;' +
         'max-width: 151px !important;' +
-      '}';
+      '}' +
+      'body.nd-journal-list-page #datatable_wrapper, body.nd-journal-list-page .dataTables_wrapper, body.nd-journal-list-page .nd-jl-unclip { overflow: visible !important; overflow-x: visible !important; background: transparent !important; }' +
+      'body.nd-journal-list-page .nd-jl-scroll, body.nd-journal-list-page .table-responsive, body.nd-journal-list-page .dataTables_scrollBody { display: block !important; width: calc(100vw - 12px) !important; max-width: calc(100vw - 12px) !important; margin-left: calc(50% - 50vw + 6px) !important; margin-right: calc(50% - 50vw + 6px) !important; padding: 0 !important; overflow-x: auto !important; overflow-y: visible !important; -webkit-overflow-scrolling: touch !important; touch-action: pan-x pan-y !important; border-top: 1px solid #e2e8f0 !important; border-bottom: 1px solid #e2e8f0 !important; background: #fff !important; box-sizing: border-box !important; }' +
+      'body.nd-journal-list-page #datatable.nd-journal-list-table { width: 610px !important; min-width: 610px !important; max-width: none !important; margin: 0 !important; }' +
+      'body.nd-journal-list-page .dataTables_info { display: block !important; margin-top: 10px !important; padding-top: 4px !important; clear: both !important; text-align: center !important; font-size: 12px !important; }' +
+      'html, body.nd-journal-list-page { min-height: 100vh !important; background-color: #e6edf7 !important; }' +
+      'body.nd-journal-list-page { display: flex !important; flex-direction: column !important; }' +
+      'body.nd-journal-list-page main, body.nd-journal-list-page .nd-jl-unclip { background-color: #e6edf7 !important; margin-bottom: 0 !important; padding-bottom: 0 !important; }' +
+      'body.nd-journal-list-page footer, body.nd-journal-list-page .footer, body.nd-journal-list-page .nd-footer-root { margin-top: auto !important; }';
     document.head.appendChild(st);
   }
 
@@ -2861,6 +2873,74 @@ function adaptJournalListPage() {
   var tbl = document.getElementById('datatable');
   if (tbl) {
     tbl.classList.add('nd-journal-list-table');
+    if (!tbl.parentElement.classList.contains('nd-jl-scroll') && !tbl.closest('.table-responsive, .dataTables_scrollBody')) {
+      var jlWrap = document.createElement('div');
+      jlWrap.className = 'nd-jl-scroll';
+      tbl.parentNode.insertBefore(jlWrap, tbl);
+      jlWrap.appendChild(tbl);
+    }
+    var jlAnc = (tbl.closest('.nd-jl-scroll, .table-responsive, .dataTables_scrollBody') || tbl).parentElement;
+    while (jlAnc && jlAnc !== document.body && jlAnc !== document.documentElement) {
+      jlAnc.classList.add('nd-jl-unclip');
+      jlAnc = jlAnc.parentElement;
+    }
+
+    window.__ndJournalTeachersCache = window.__ndJournalTeachersCache || {};
+    tbl.querySelectorAll('tbody tr').forEach(function(tr) {
+      var tds = tr.querySelectorAll('td');
+      if (tds.length < 5) return;
+      var teacherTd = tds[3];
+      if ((teacherTd.textContent || '').trim() !== '' || teacherTd.dataset.ndTeachersLoading) return;
+      var link = tds[4].querySelector('a[href*="/schedule/"], a[href*="/topics/"], a[href*="/students/"]');
+      if (!link) return;
+      var m = (link.getAttribute('href') || '').match(/([A-F0-9]{32})/i);
+      if (!m) return;
+      var guid = m[1];
+      teacherTd.dataset.ndTeachersLoading = '1';
+
+      function renderTeachers(list) {
+        if (!list || !list.length) return;
+        teacherTd.innerHTML = '';
+        list.forEach(function(name, idx) {
+          var line = document.createElement('div');
+          line.style.cssText = 'font-size: 11.5px; line-height: 1.25; margin-bottom: ' + (idx < list.length - 1 ? '4px' : '0') + ';';
+          line.textContent = name;
+          teacherTd.appendChild(line);
+        });
+      }
+
+      if (window.__ndJournalTeachersCache[guid]) {
+        renderTeachers(window.__ndJournalTeachersCache[guid]);
+        return;
+      }
+
+      fetch('/programs/subgroups_view/' + guid, { credentials: 'same-origin' })
+        .then(function(r) { return r.ok ? r.text() : ''; })
+        .then(function(html) {
+          if (!html) return;
+          var doc = new DOMParser().parseFromString(html, 'text/html');
+          var odList = [], mainList = [];
+          doc.querySelectorAll('tr').forEach(function(row) {
+            var cells = row.querySelectorAll('td, th');
+            if (cells.length < 2) return;
+            var label = (cells[0].textContent || '').trim();
+            if (/^Преподаватели\s*\(ОД\)$/i.test(label)) {
+              var links = cells[1].querySelectorAll('a');
+              if (links.length) {
+                links.forEach(function(a) { var t = (a.textContent || '').trim(); if (t) odList.push(t); });
+              } else {
+                (cells[1].textContent || '').split(';').forEach(function(s) { var t = s.trim(); if (t) odList.push(t); });
+              }
+            } else if (/^Преподаватели$/i.test(label)) {
+              (cells[1].textContent || '').split(/;|\n/).forEach(function(s) { var t = s.trim(); if (t) mainList.push(t); });
+            }
+          });
+          var result = odList.length ? odList : mainList;
+          window.__ndJournalTeachersCache[guid] = result;
+          renderTeachers(result);
+        })
+        .catch(function() {});
+    });
     tbl.style.setProperty('table-layout', 'fixed', 'important');
     var firstTh = tbl.querySelector('thead th:nth-child(1)');
     if (firstTh) {
