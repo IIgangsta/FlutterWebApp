@@ -2746,6 +2746,55 @@ function adaptJournalScheduleTablePage() {
   }
 }
 
+// === ЗАДАЧА 3.2: Страница Список организаций (/org/tch_list) ===
+function adaptOrgsListPage() {
+  var p = window.location.pathname.toLowerCase();
+  var tbl = document.getElementById('datatable');
+  var isOrgsPage = p.indexOf('/org/tch_list') === 0 || (p.indexOf('/org/') === 0 && tbl && (tbl.textContent || '').indexOf('Код ОО') !== -1);
+  if (!isOrgsPage) {
+    document.body.classList.remove('nd-orgs-list-page');
+    return;
+  }
+  document.body.classList.add('nd-orgs-list-page');
+
+  if (!document.getElementById('nd-orgs-list-fix')) {
+    var st = document.createElement('style');
+    st.id = 'nd-orgs-list-fix';
+    st.textContent =
+      'html, body.nd-orgs-list-page { min-height: 100vh !important; background-color: #e6edf7 !important; }' +
+      'body.nd-orgs-list-page { display: flex !important; flex-direction: column !important; }' +
+      'body.nd-orgs-list-page main, body.nd-orgs-list-page .nd-ol-unclip { width: 100% !important; max-width: 100% !important; min-width: 0 !important; background-color: #e6edf7 !important; margin: 0 !important; padding-left: 0 !important; padding-right: 0 !important; padding-bottom: 0 !important; flex: 1 0 auto !important; overflow: visible !important; overflow-x: visible !important; box-sizing: border-box !important; }' +
+      'body.nd-orgs-list-page .breadcrumbs, body.nd-orgs-list-page .dataTables_length, body.nd-orgs-list-page .dataTables_filter { padding-left: 12px !important; padding-right: 12px !important; }' +
+      'body.nd-orgs-list-page #datatable_wrapper, body.nd-orgs-list-page .dataTables_wrapper { width: 100% !important; max-width: 100% !important; min-width: 0 !important; margin: 0 !important; padding: 0 !important; overflow: visible !important; overflow-x: visible !important; background: transparent !important; box-sizing: border-box !important; }' +
+      'body.nd-orgs-list-page .nd-ol-scroll, body.nd-orgs-list-page .table-responsive, body.nd-orgs-list-page .dataTables_scrollBody { display: block !important; width: calc(100% - 8px) !important; max-width: calc(100% - 8px) !important; min-width: 0 !important; margin: 0 auto !important; padding: 0 0 4px 0 !important; overflow-x: scroll !important; overflow-y: visible !important; -webkit-overflow-scrolling: touch !important; touch-action: pan-x pan-y !important; scrollbar-width: thin !important; border-top: 1px solid #e2e8f0 !important; border-bottom: 1px solid #e2e8f0 !important; background: #fff !important; box-sizing: border-box !important; }' +
+      'body.nd-orgs-list-page .nd-ol-scroll::-webkit-scrollbar { height: 6px !important; display: block !important; }' +
+      'body.nd-orgs-list-page .nd-ol-scroll::-webkit-scrollbar-thumb { background: #94a3b8 !important; border-radius: 3px !important; }' +
+      'html body.nd-orgs-list-page #datatable, html body.nd-orgs-list-page table.dataTable { width: max-content !important; min-width: 100% !important; max-width: none !important; table-layout: auto !important; margin: 0 !important; border-collapse: collapse !important; }' +
+      'html body.nd-orgs-list-page #datatable th:nth-child(-n+9), html body.nd-orgs-list-page #datatable td:nth-child(-n+9) { display: table-cell !important; width: auto !important; min-width: 86px !important; max-width: 240px !important; white-space: normal !important; word-break: normal !important; overflow-wrap: break-word !important; padding: 8px 8px !important; font-size: 12px !important; text-align: left !important; vertical-align: middle !important; }' +
+      'html body.nd-orgs-list-page #datatable th:nth-child(n+10), html body.nd-orgs-list-page #datatable td:nth-child(n+10) { display: none !important; }' +
+      'html body.nd-orgs-list-page #datatable th:nth-child(2), html body.nd-orgs-list-page #datatable td:nth-child(2) { min-width: 72px !important; text-align: center !important; white-space: nowrap !important; }' +
+      'html body.nd-orgs-list-page #datatable th:nth-child(3), html body.nd-orgs-list-page #datatable td:nth-child(3), html body.nd-orgs-list-page #datatable th:nth-child(4), html body.nd-orgs-list-page #datatable td:nth-child(4) { min-width: 185px !important; max-width: 260px !important; }' +
+      'html body.nd-orgs-list-page #datatable th:nth-child(9), html body.nd-orgs-list-page #datatable td:nth-child(9) { min-width: 96px !important; max-width: none !important; text-align: center !important; white-space: nowrap !important; padding-right: 14px !important; }' +
+      'body.nd-orgs-list-page .dataTables_info { display: block !important; margin-top: 10px !important; padding-top: 4px !important; clear: both !important; text-align: center !important; font-size: 12px !important; }' +
+      'body.nd-orgs-list-page footer, body.nd-orgs-list-page .footer, body.nd-orgs-list-page .nd-footer-root { margin-top: auto !important; }';
+    document.head.appendChild(st);
+  }
+
+  if (tbl) {
+    if (!tbl.parentElement.classList.contains('nd-ol-scroll') && !tbl.closest('.table-responsive, .dataTables_scrollBody')) {
+      var olWrap = document.createElement('div');
+      olWrap.className = 'nd-ol-scroll';
+      tbl.parentNode.insertBefore(olWrap, tbl);
+      olWrap.appendChild(tbl);
+    }
+    var olAnc = (tbl.closest('.nd-ol-scroll, .table-responsive, .dataTables_scrollBody') || tbl).parentElement;
+    while (olAnc && olAnc !== document.body && olAnc !== document.documentElement) {
+      olAnc.classList.add('nd-ol-unclip');
+      olAnc = olAnc.parentElement;
+    }
+  }
+}
+
 // === ЗАДАЧА 3.1: Страница Журналы архивных групп (/journal/archive/) ===
 function adaptJournalArchivePage() {
   if (!/^\/journal\/archive\/?$/i.test(window.location.pathname)) {
@@ -3946,6 +3995,7 @@ function adaptLoginPageTask10() {
     try { adaptAccIndexTilesTask6(); } catch (e) {}
     try { adaptReportsPageTask5(); } catch (e) {}
     try { adaptOrdersPageTask4(); } catch (e) {}
+    try { adaptOrgsListPage(); } catch (e) {}
     try { adaptJournalArchivePage(); } catch (e) {}
     try { adaptJournalListPage(); } catch (e) {}
     try { adaptJournalScheduleTablePage(); } catch (e) {}
